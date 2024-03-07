@@ -1,0 +1,42 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using PRBD_Framework;
+
+namespace prbd_2324_a02.Model
+{
+    public class Tricount : EntityBase<PridContext>
+    {
+        [Key]
+        public int TricountId { get; set; }
+
+        [Required]
+        public string TitleTricount { get; set; }
+        public string Description {  get; set; }
+        public DateTime CreateAtTricount { get; set; } = DateTime.Now;
+
+        [Required, ForeignKey(nameof(Creator))]
+        public int CreatorUserId {  get; set; }
+        [Required]
+        public virtual User Creator { get; set; }
+
+        public virtual ICollection<Operation> Operations { get; set; } = new HashSet<Operation>();
+
+        public Tricount(string titleTricount, 
+                        string description, 
+                        User creator, 
+                        DateTime? dateTime = null) {
+            TitleTricount = titleTricount;
+            Description = description;
+            Creator = creator;
+            CreateAtTricount = dateTime ?? DateTime.Now;
+        }
+        public Tricount() {  }
+
+
+    }
+}

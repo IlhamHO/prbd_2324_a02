@@ -6,5 +6,6 @@ public partial class MainView : WindowBase
 {
     public MainView() {
         InitializeComponent();
+        
     }
 }

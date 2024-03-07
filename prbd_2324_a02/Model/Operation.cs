@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using PRBD_Framework;
+
+namespace prbd_2324_a02.Model
+{
+    public class Operation : EntityBase<PridContext>
+    {
+        [Key]
+        public int OperationId { get; set; }
+
+        [Required]
+        public string TitleOperation { get; set; }
+        [Required]
+        public double Amount { get; set; }
+        [Required]
+        public DateTime OperationDate {  get; set; }
+        [Required]
+        public DateTime OperationCreatedAt {  get; set; }
+
+        [Required]
+        public  virtual User Initiator { get; set; }
+
+
+        [Required, ForeignKey(nameof(Tricount))]
+        public int TricountId {  get; set; }
+        [Required]
+        public virtual Tricount Tricount { get; set; }
+
+        public Operation(string titleOperation,
+                        int amount,
+                        User initiator,
+                        Tricount tricount,
+                        DateTime? operationDate = null,
+                        DateTime? operationCreateAt = null) {
+            TitleOperation = titleOperation;
+            Amount = amount;
+            Initiator = initiator;
+            Tricount = tricount;
+            OperationDate = operationDate ?? DateTime.Now;
+            OperationCreatedAt = operationCreateAt ?? DateTime.Now;
+        }
+        public Operation() { }
+        
+
+    }
+}
