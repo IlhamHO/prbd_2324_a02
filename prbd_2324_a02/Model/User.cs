@@ -17,6 +17,7 @@ public class User : EntityBase<PridContext>
     public string Iban {  get; set; }
 
     public virtual ICollection<Tricount> Tricounts { get; set; } = new HashSet<Tricount>();
+    public virtual ICollection<Subscription> SubscriptionsUser { get; set; } = new HashSet<Subscription>();
 
     public User (string email, string hashedPassword, string fullName, Role role) {
         Email = email;

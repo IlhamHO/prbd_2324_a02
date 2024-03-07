@@ -32,6 +32,8 @@ namespace prbd_2324_a02.Model
         [Required]
         public virtual Tricount Tricount { get; set; }
 
+        
+
         public Operation(string titleOperation,
                         int amount,
                         User initiator,

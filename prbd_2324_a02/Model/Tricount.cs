@@ -25,6 +25,9 @@ namespace prbd_2324_a02.Model
         public virtual User Creator { get; set; }
 
         public virtual ICollection<Operation> Operations { get; set; } = new HashSet<Operation>();
+        public virtual ICollection<Subscription> SubscriptionsTricount { get; set; } = new HashSet<Subscription>();
+
+
 
         public Tricount(string titleTricount, 
                         string description, 

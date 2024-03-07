@@ -50,6 +50,9 @@ public class PridContext : DbContextBase
             .WithOne(operation => operation.Tricount)
             .OnDelete(DeleteBehavior.ClientCascade);
 
+        modelBuilder.Entity<Subscription>()
+            .HasKey(subcription => new { subcription.UserId, subcription.TricountId });
+        
 
         SeedDate(modelBuilder);
         Console.WriteLine("Test pour voir");
@@ -117,4 +120,6 @@ public class PridContext : DbContextBase
     public DbSet<User> Users => Set<User>();
     public DbSet<Tricount> Tricounts => Set<Tricount>();
     public DbSet<Operation> Operations => Set<Operation>();
+    public DbSet<Subscription> Subscriptions => Set<Subscription>();
+    public DbSet<Template> Templates => Set<Template>();
 }
