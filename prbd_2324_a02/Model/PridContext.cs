@@ -51,6 +51,16 @@ public class PridContext : DbContextBase
             .OnDelete(DeleteBehavior.ClientCascade);
 
         modelBuilder.Entity<User>()
+            .HasMany(user => user.Repartitions)
+            .WithOne(repartition => repartition.User)
+            .OnDelete(DeleteBehavior.ClientCascade);
+
+        modelBuilder.Entity<Operation>()
+            .HasMany(operation => operation.Repartitions)
+            .WithOne(repartition => repartition.Operation)
+            .OnDelete(DeleteBehavior.ClientCascade);
+
+        modelBuilder.Entity<User>()
             .HasMany(user => user.OtherTricounts)
             .WithMany(tricount => tricount.Participants).
             UsingEntity<Subscription>(
@@ -62,6 +72,8 @@ public class PridContext : DbContextBase
                 joinEntity => {
                     joinEntity.HasKey(f => new { f.UserId, f.TricountId });
                 });
+
+        modelBuilder.Entity<Repartition>().HasKey(Repartition => new { Repartition.UserId, Repartition.OperationId });
     
 
         SeedDate(modelBuilder);

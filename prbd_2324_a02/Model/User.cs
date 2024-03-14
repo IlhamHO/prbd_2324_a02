@@ -18,8 +18,9 @@ public class User : EntityBase<PridContext>
 
     public virtual ICollection<Tricount> MyTricounts { get; set; } = new HashSet<Tricount>();
     public virtual ICollection<Tricount> OtherTricounts { get; set; } = new HashSet<Tricount>();
-    //public virtual ICollection<Subscription> SubscriptionsUser { get; set; } = new HashSet<Subscription>();
+    public virtual ICollection<Operation> Operations { get; set; } = new HashSet<Operation>();  
 
+    public virtual ICollection<Repartition> Repartitions { get; set; } = new HashSet<Repartition>();
     public User (string email, string hashedPassword, string fullName, Role role) {
         Email = email;
         HashedPassword = hashedPassword;

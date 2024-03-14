@@ -23,7 +23,8 @@ namespace prbd_2324_a02.Model
         [Required]
         public DateTime OperationCreatedAt {  get; set; }
 
-        [Required]
+        [Required, ForeignKey(nameof(Initiator))]
+        public int InitiatorId { get; set; }
         public  virtual User Initiator { get; set; }
 
 
@@ -31,6 +32,8 @@ namespace prbd_2324_a02.Model
         public int TricountId {  get; set; }
         [Required]
         public virtual Tricount Tricount { get; set; }
+
+        public virtual ICollection<Repartition> Repartitions { get; set; }  = new HashSet<Repartition>();   
 
         
 
