@@ -59,6 +59,16 @@ public class PridContext : DbContextBase
             .HasMany(operation => operation.Repartitions)
             .WithOne(repartition => repartition.Operation)
             .OnDelete(DeleteBehavior.ClientCascade);
+       
+        modelBuilder.Entity<User>()
+          .HasMany(user => user.Template_Items)
+          .WithOne(item=> item.User)
+          .OnDelete(DeleteBehavior.ClientCascade);
+
+        modelBuilder.Entity<Template>()
+          .HasMany(template => template.Template_Items)
+          .WithOne(item => item.Template)
+          .OnDelete(DeleteBehavior.ClientCascade);
 
         modelBuilder.Entity<User>()
             .HasMany(user => user.OtherTricounts)
@@ -74,7 +84,8 @@ public class PridContext : DbContextBase
                 });
 
         modelBuilder.Entity<Repartition>().HasKey(Repartition => new { Repartition.UserId, Repartition.OperationId });
-    
+        modelBuilder.Entity<Template_Item>().HasKey(Template_Item => new { Template_Item.UserId, Template_Item.TemplateId });
+
 
         SeedDate(modelBuilder);
         Console.WriteLine("Test pour voir");
@@ -116,21 +127,21 @@ public class PridContext : DbContextBase
         modelBuilder.Entity<Tricount>()
             .HasData(
                 new Tricount {
-                    TricountId = ++countTricount,
+                    TricountId = 1,
                     TitleTricount = "Tricount 1",
                     Description = "Description Tricount 1",
                     CreateAtTricount = DateTime.Now,
                     CreatorUserId = 1
                 },
                 new Tricount {
-                    TricountId = ++countTricount,
+                    TricountId = 2,
                     TitleTricount = "Tricount 2",
                     Description = "Admin tricount",
                     CreateAtTricount = DateTime.Now,
                     CreatorUserId = 5
                 },
                 new Tricount {
-                    TricountId = ++countTricount,
+                    TricountId = 4,
                     TitleTricount = "Tricount 3",
                     Description = "Test avec un CreatorUserID hors zone - ça marche pas",
                     CreateAtTricount = DateTime.Now,
@@ -144,6 +155,50 @@ public class PridContext : DbContextBase
                     TricountId = 1
                 }
              );
+        modelBuilder.Entity<Template>()
+           .HasData(
+               new Template {
+                   TemplateId = 1,
+                   TitleTemplate ="Boris paye double",
+                   TemplateTricountId= 4,
+               },
+                new Template {
+                    TemplateId = 2,
+                    TitleTemplate = "Benoit ne paye rien",
+                    TemplateTricountId = 4,
+                }
+            );
+        modelBuilder.Entity<Template_Item>()
+              .HasData(
+                  new Template_Item {
+                      TemplateId = 1,
+                      UserId = 1,
+                      Weight = 2,
+                  },
+                  new Template_Item {
+                      TemplateId = 1,
+                      UserId = 2,
+                      Weight = 1,
+                  },
+                  new Template_Item {
+                      TemplateId = 1,
+                      UserId = 3,
+                      Weight = 1,
+                  },
+                  new Template_Item {
+                      TemplateId = 2,
+                      UserId = 1,
+                      Weight = 1,
+                  },
+                  new Template_Item {
+                      TemplateId = 2,
+                      UserId = 3,
+                      Weight = 1,
+                  }
+            );
+      
+
+
     }
     
     public DbSet<User> Users => Set<User>();
