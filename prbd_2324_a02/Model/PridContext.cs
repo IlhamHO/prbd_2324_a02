@@ -36,12 +36,12 @@ public class PridContext : DbContextBase
             .EnableDetailedErrors() // attention : ralentit les requêtes
             ;
     }
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder) {
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<User>()
-        .HasMany(user => user.Tricounts)
+        .HasMany(user => user.MyTricounts)
         .WithOne(tricount => tricount.Creator)
         .OnDelete(DeleteBehavior.ClientCascade);
 
@@ -50,9 +50,19 @@ public class PridContext : DbContextBase
             .WithOne(operation => operation.Tricount)
             .OnDelete(DeleteBehavior.ClientCascade);
 
-        modelBuilder.Entity<Subscription>()
-            .HasKey(subcription => new { subcription.UserId, subcription.TricountId });
-        
+        modelBuilder.Entity<User>()
+            .HasMany(user => user.OtherTricounts)
+            .WithMany(tricount => tricount.Participants).
+            UsingEntity<Subscription>(
+                
+                right => right.HasOne(f => f.Tricount).WithMany().HasForeignKey(nameof(Tricount.TricountId))
+                .OnDelete(DeleteBehavior.ClientCascade),
+                 left => left.HasOne(f => f.User).WithMany().HasForeignKey(nameof(User.UserId))
+                .OnDelete(DeleteBehavior.ClientCascade),
+                joinEntity => {
+                    joinEntity.HasKey(f => new { f.UserId, f.TricountId });
+                });
+    
 
         SeedDate(modelBuilder);
         Console.WriteLine("Test pour voir");
@@ -114,7 +124,14 @@ public class PridContext : DbContextBase
                     CreateAtTricount = DateTime.Now,
                     CreatorUserId = 2
                 }
-            ) ; 
+            ) ;
+        modelBuilder.Entity<Subscription>()
+            .HasData(
+                new Subscription {
+                    UserId = 1,
+                    TricountId = 1
+                }
+             );
     }
     
     public DbSet<User> Users => Set<User>();
