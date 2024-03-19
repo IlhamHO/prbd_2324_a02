@@ -39,14 +39,15 @@ namespace prbd_2324_a02.Model
 
         public Operation(string titleOperation,
                         int amount,
-                        User initiator,
-                        Tricount tricount,
+                        int initiatorId,
+                        int tricountId,
                         DateTime? operationDate = null,
-                        DateTime? operationCreateAt = null) {
+                        DateTime? operationCreateAt = null
+                        ) {
             TitleOperation = titleOperation;
             Amount = amount;
-            Initiator = initiator;
-            Tricount = tricount;
+            InitiatorId = initiatorId;
+            TricountId = tricountId;
             OperationDate = operationDate ?? DateTime.Now;
             OperationCreatedAt = operationCreateAt ?? DateTime.Now;
         }

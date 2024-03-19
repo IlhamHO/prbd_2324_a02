@@ -1,9 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
 using PRBD_Framework;
 using System.Configuration;
-using System.Windows.Xps.Serialization;
 
 namespace prbd_2324_a02.Model;
 
@@ -16,8 +14,8 @@ public class PridContext : DbContextBase
          * SQLite
          */
 
-         //var connectionString = ConfigurationManager.ConnectionStrings["SqliteConnectionString"].ConnectionString;
-         //optionsBuilder.UseSqlite(connectionString);
+        //var connectionString = ConfigurationManager.ConnectionStrings["SqliteConnectionString"].ConnectionString;
+        //optionsBuilder.UseSqlite(connectionString);
 
         /*
          * SQL Server
@@ -59,10 +57,10 @@ public class PridContext : DbContextBase
             .HasMany(operation => operation.Repartitions)
             .WithOne(repartition => repartition.Operation)
             .OnDelete(DeleteBehavior.ClientCascade);
-       
+
         modelBuilder.Entity<User>()
           .HasMany(user => user.Template_Items)
-          .WithOne(item=> item.User)
+          .WithOne(item => item.User)
           .OnDelete(DeleteBehavior.ClientCascade);
 
         modelBuilder.Entity<Template>()
@@ -74,7 +72,7 @@ public class PridContext : DbContextBase
             .HasMany(user => user.OtherTricounts)
             .WithMany(tricount => tricount.Participants).
             UsingEntity<Subscription>(
-                
+
                 right => right.HasOne(f => f.Tricount).WithMany().HasForeignKey(nameof(Tricount.TricountId))
                 .OnDelete(DeleteBehavior.ClientCascade),
                  left => left.HasOne(f => f.User).WithMany().HasForeignKey(nameof(User.UserId))
@@ -124,43 +122,340 @@ public class PridContext : DbContextBase
         modelBuilder.Entity<User>().HasData(boris, benoit, xavier, michel, admin);
 
         int countTricount = 0;
+        
+        
         modelBuilder.Entity<Tricount>()
             .HasData(
                 new Tricount {
                     TricountId = 1,
-                    TitleTricount = "Tricount 1",
-                    Description = "Description Tricount 1",
+                    TitleTricount = "Gers 2023",
+                    Description = "",
                     CreateAtTricount = DateTime.Now,
-                    CreatorUserId = 1
+                    CreatorUserId = 1,
                 },
                 new Tricount {
                     TricountId = 2,
-                    TitleTricount = "Tricount 2",
-                    Description = "Admin tricount",
+                    TitleTricount = "Resto badminton",
+                    Description = "",
                     CreateAtTricount = DateTime.Now,
-                    CreatorUserId = 5
+                    CreatorUserId = 1,
                 },
                 new Tricount {
                     TricountId = 4,
-                    TitleTricount = "Tricount 3",
-                    Description = "Test avec un CreatorUserID hors zone - ça marche pas",
+                    TitleTricount = "Vacances",
+                    Description = "A la mer du nord",
                     CreateAtTricount = DateTime.Now,
-                    CreatorUserId = 2
+                    CreatorUserId = 1,
+                },
+                new Tricount {
+                    TricountId = 5,
+                    TitleTricount = "Grosse virée",
+                    Description = "A Torremolinos",
+                    CreateAtTricount = DateTime.Now,
+                    CreatorUserId = 2,
+                },
+                new Tricount {
+                    TricountId = 6,
+                    TitleTricount = "Torhout Werchter",
+                    Description = "Memorabile",
+                    CreateAtTricount = DateTime.Now,
+                    CreatorUserId = 3,
                 }
-            ) ;
+
+
+            );
         modelBuilder.Entity<Subscription>()
             .HasData(
                 new Subscription {
                     UserId = 1,
-                    TricountId = 1
+                    TricountId = 1,
+                },
+                new Subscription {
+                    UserId = 1,
+                    TricountId = 2,
+                },
+                new Subscription {
+                    UserId = 1,
+                    TricountId = 4,
+                },
+                new Subscription {
+                    UserId = 1,
+                    TricountId = 6,
+                },
+                new Subscription {
+                    UserId = 2,
+                    TricountId = 2,
+                },
+                new Subscription {
+                    UserId = 2,
+                    TricountId = 4,
+                },
+                new Subscription {
+                    UserId = 2,
+                    TricountId = 5,
+                },
+                new Subscription {
+                    UserId = 2,
+                    TricountId = 6,
+                },
+                new Subscription {
+                    UserId = 3,
+                    TricountId = 4,
+                },
+                new Subscription {
+                    UserId = 3,
+                    TricountId = 5,
+                },
+                new Subscription {
+                    UserId = 3,
+                    TricountId = 6,
+                },
+                new Subscription {
+                    UserId = 4,
+                    TricountId = 4,
+                },
+                new Subscription {
+                    UserId = 4,
+                    TricountId = 5,
+                },
+                new Subscription {
+                    UserId = 4,
+                    TricountId = 6,
                 }
              );
+
+        modelBuilder.Entity<Operation>()
+            .HasData(
+                new Operation {
+                    OperationId = 1,
+                    TitleOperation = "Colruyt",
+                    TricountId = 4,
+                    Amount = 100,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 2,
+                },
+                new Operation {
+                    OperationId = 2,
+                    TitleOperation = "Plein essence",
+                    TricountId = 4,
+                    Amount = 75,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 1,
+                },
+                new Operation {
+                    OperationId = 3,
+                    TitleOperation = "Grosses courses LIDL\r\n",
+                    TricountId = 4,
+                    Amount = 212.45,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 3,
+                },
+                new Operation {
+                    OperationId = 4,
+                    TitleOperation = "Apéros",
+                    TricountId = 4,
+                    Amount = 31.89745622,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 1,
+                },
+                new Operation {
+                    OperationId = 5,
+                    TitleOperation = "Boucherie\r\n",
+                    TricountId = 4,
+                    Amount = 25.5,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 2,
+                },
+                new Operation {
+                    OperationId = 6,
+                    TitleOperation = "Loterie",
+                    TricountId = 4,
+                    Amount = 34,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 1,
+                },
+                new Operation {
+                    OperationId = 7,
+                    TitleOperation = "Sangria",
+                    TricountId = 5,
+                    Amount = 42,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 2,
+                },
+                new Operation {
+                    OperationId = 8,
+                    TitleOperation = "Jet Ski",
+                    TricountId = 5,
+                    Amount = 250,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 3,
+                },
+                new Operation {
+                    OperationId = 9,
+                    TitleOperation = "PV parking",
+                    TricountId = 5,
+                    Amount = 15.5,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 3,
+                },
+                new Operation {
+                    OperationId = 10,
+                    TitleOperation = "Tickets",
+                    TricountId = 6,
+                    Amount = 220,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 1,
+                },
+                new Operation {
+                    OperationId = 11,
+                    TitleOperation = "Décathlon\r\n",
+                    TricountId = 6,
+                    Amount = 199.99,
+                    OperationDate = DateTime.Now,
+                    InitiatorId = 2,
+                }
+            );
+
+        modelBuilder.Entity<Repartition>()
+            .HasData(
+                new Repartition {
+                    OperationId = 1,
+                    UserId = 1,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 1,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 2,
+                    UserId = 1,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 2,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 3,
+                    UserId = 1,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 3,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 3,
+                    UserId = 3,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 4,
+                    UserId = 1,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 4,
+                    UserId = 2,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 4,
+                    UserId = 3,
+                    Weight = 3,
+                },
+                new Repartition {
+                    OperationId = 5,
+                    UserId = 1,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 5,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 5,
+                    UserId = 3,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 6,
+                    UserId = 1,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 6,
+                    UserId = 3,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 7,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 7,
+                    UserId = 3,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 7,
+                    UserId = 4,
+                    Weight = 3,
+                },
+                new Repartition {
+                    OperationId = 8,
+                    UserId = 3,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 8,
+                    UserId = 4,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 9,
+                    UserId = 2,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 9,
+                    UserId = 4,
+                    Weight = 5,
+                },
+                new Repartition {
+                    OperationId = 10,
+                    UserId = 1,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 10,
+                    UserId = 3,
+                    Weight = 1,
+                },
+                new Repartition {
+                    OperationId = 11,
+                    UserId = 2,
+                    Weight = 2,
+                },
+                new Repartition {
+                    OperationId = 11,
+                    UserId = 4,
+                    Weight = 2,
+                }
+            );
+
         modelBuilder.Entity<Template>()
            .HasData(
                new Template {
                    TemplateId = 1,
-                   TitleTemplate ="Boris paye double",
-                   TemplateTricountId= 4,
+                   TitleTemplate = "Boris paye double",
+                   TemplateTricountId = 4,
                },
                 new Template {
                     TemplateId = 2,
@@ -196,14 +491,16 @@ public class PridContext : DbContextBase
                       Weight = 1,
                   }
             );
-      
+
 
 
     }
-    
+
     public DbSet<User> Users => Set<User>();
     public DbSet<Tricount> Tricounts => Set<Tricount>();
     public DbSet<Operation> Operations => Set<Operation>();
     public DbSet<Subscription> Subscriptions => Set<Subscription>();
     public DbSet<Template> Templates => Set<Template>();
+    public DbSet<Repartition> Repartitions => Set<Repartition>();
+    public DbSet<Template_Item> Template_Items => Set<Template_Item>();
 }
