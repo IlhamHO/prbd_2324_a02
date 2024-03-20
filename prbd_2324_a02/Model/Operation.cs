@@ -52,7 +52,32 @@ namespace prbd_2324_a02.Model
             OperationCreatedAt = operationCreateAt ?? DateTime.Now;
         }
         public Operation() { }
-        
 
+        //calcul Balance
+        public double ParticipantExpenses(User user) {
+            double myExpenses = 0.0;
+            ICollection<Operation> operationList = Tricount.Operations;
+            ICollection<User> participants = Tricount.Participants;
+
+            foreach (Operation operation in operationList) {
+                int sumRepatitionWeight = 0;
+                foreach (User participant in participants) {
+                    Repartition repartition = Repartition.GetByKey(operation.OperationId, participant.UserId);
+                    if (repartition == null)
+                        continue;
+                    sumRepatitionWeight += repartition.Weight;
+                }
+
+                Repartition userRepartition = Repartition.GetByKey(operation.OperationId, user.UserId);
+                if (userRepartition == null)
+                    continue;
+
+                double userWeight = userRepartition.Weight;
+                double userExpenseRatio = userWeight / sumRepatitionWeight;
+                myExpenses += operation.Amount * userExpenseRatio;
+            }
+
+            return myExpenses;
+        }
     }
 }
