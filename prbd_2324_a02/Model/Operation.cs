@@ -38,7 +38,7 @@ namespace prbd_2324_a02.Model
         
 
         public Operation(string titleOperation,
-                        int amount,
+                        double amount,
                         int initiatorId,
                         int tricountId,
                         DateTime? operationDate = null,

@@ -130,35 +130,35 @@ public class PridContext : DbContextBase
                     TricountId = 1,
                     TitleTricount = "Gers 2023",
                     Description = "",
-                    CreateAtTricount = DateTime.Now,
+                    CreateAtTricount = DateTime.Parse("2023-10-10 18:42:24"),
                     CreatorUserId = 1,
                 },
                 new Tricount {
                     TricountId = 2,
                     TitleTricount = "Resto badminton",
                     Description = "",
-                    CreateAtTricount = DateTime.Now,
+                    CreateAtTricount = DateTime.Parse("2023-10-10 19:25:10"),
                     CreatorUserId = 1,
                 },
                 new Tricount {
                     TricountId = 4,
                     TitleTricount = "Vacances",
                     Description = "A la mer du nord",
-                    CreateAtTricount = DateTime.Now,
+                    CreateAtTricount = DateTime.Parse("2023-10-10 19:31:09"),
                     CreatorUserId = 1,
                 },
                 new Tricount {
                     TricountId = 5,
                     TitleTricount = "Grosse virée",
                     Description = "A Torremolinos",
-                    CreateAtTricount = DateTime.Now,
+                    CreateAtTricount = DateTime.Parse("2023-08-15 10:00:00"),
                     CreatorUserId = 2,
                 },
                 new Tricount {
                     TricountId = 6,
                     TitleTricount = "Torhout Werchter",
                     Description = "Memorabile",
-                    CreateAtTricount = DateTime.Now,
+                    CreateAtTricount = DateTime.Parse("2023-06-02 18:30:12"),
                     CreatorUserId = 3,
                 }
 
@@ -231,7 +231,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Colruyt",
                     TricountId = 4,
                     Amount = 100,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-13"),
                     InitiatorId = 2,
                 },
                 new Operation {
@@ -239,7 +239,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Plein essence",
                     TricountId = 4,
                     Amount = 75,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-13"),
                     InitiatorId = 1,
                 },
                 new Operation {
@@ -247,7 +247,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Grosses courses LIDL\r\n",
                     TricountId = 4,
                     Amount = 212.45,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-13"),
                     InitiatorId = 3,
                 },
                 new Operation {
@@ -255,7 +255,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Apéros",
                     TricountId = 4,
                     Amount = 31.89745622,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-13"),
                     InitiatorId = 1,
                 },
                 new Operation {
@@ -263,7 +263,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Boucherie\r\n",
                     TricountId = 4,
                     Amount = 25.5,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-26"),
                     InitiatorId = 2,
                 },
                 new Operation {
@@ -271,7 +271,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Loterie",
                     TricountId = 4,
                     Amount = 34,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-10-26"),
                     InitiatorId = 1,
                 },
                 new Operation {
@@ -279,7 +279,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Sangria",
                     TricountId = 5,
                     Amount = 42,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-08-16"),
                     InitiatorId = 2,
                 },
                 new Operation {
@@ -287,7 +287,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Jet Ski",
                     TricountId = 5,
                     Amount = 250,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-08-17"),
                     InitiatorId = 3,
                 },
                 new Operation {
@@ -295,7 +295,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "PV parking",
                     TricountId = 5,
                     Amount = 15.5,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-08-16"),
                     InitiatorId = 3,
                 },
                 new Operation {
@@ -303,7 +303,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Tickets",
                     TricountId = 6,
                     Amount = 220,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-06-08"),
                     InitiatorId = 1,
                 },
                 new Operation {
@@ -311,7 +311,7 @@ public class PridContext : DbContextBase
                     TitleOperation = "Décathlon\r\n",
                     TricountId = 6,
                     Amount = 199.99,
-                    OperationDate = DateTime.Now,
+                    OperationDate = DateTime.Parse("2023-07-01"),
                     InitiatorId = 2,
                 }
             );

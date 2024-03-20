@@ -2,10 +2,13 @@
 using prbd_2324_a02.ViewModel;
 using System.Windows;
 using System.Globalization;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace prbd_2324_a02;
 
 public partial class App {
+    public static PridContext Context { get; private set; } = new PridContext();
+
     public App() {
         var ci = new CultureInfo("fr-BE") {
             DateTimeFormat = {
@@ -47,5 +50,42 @@ public partial class App {
         foreach (var repartition in Context.Repartitions) {
             Console.WriteLine("Repartition id : ");
         }
+
+
+        // Afficher les dates/heures de création des tricounts auxquels au moins deux personnes sont inscrites, triées par ordre chronologique
+        var query1 = from t in Context.Tricounts
+                     where Context.Subscriptions.Count(s => s.TricountId == t.TricountId) >= 2
+                     orderby t.CreateAtTricount
+                     select t.CreateAtTricount;
+
+        foreach (var creationDate in query1)
+        {
+            Console.WriteLine(creationDate);
+        }
+
+        //lister les noms des participants qui ne sont pas admin qui ont initié des opérations dans des tricounts auquels ils ne sont pas createur
+        var query2 = (from op in Context.Operations
+                     join user in Context.Users on op.InitiatorId equals user.UserId
+                     join tricount in Context.Tricounts on op.TricountId equals tricount.TricountId
+                     where user.Role != Role.Administrator && user.UserId != tricount.CreatorUserId
+                     select user.FullName).Distinct(); 
+
+        foreach (var participantName in query2) {
+            Console.WriteLine(participantName);
+        }
+
+
+        //afficher le titre des opérations auquel participent plus de 2 personnes
+        var query3 = from op in Context.Operations
+                     join rep in Context.Repartitions on op.OperationId equals rep.OperationId
+                     group op by op.TitleOperation into grouped
+                     where grouped.SelectMany(g => g.Repartitions.Select(r => r.UserId)).Distinct().Count() > 2
+                     select grouped.Key;
+       
+        foreach (var operationTitle in query3) {
+            Console.WriteLine(operationTitle);
+        }
+
+
     }
 }
