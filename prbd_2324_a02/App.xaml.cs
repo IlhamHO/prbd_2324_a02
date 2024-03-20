@@ -43,5 +43,9 @@ public partial class App {
 
     private static void TestQueries() {
         // Un endroit pour tester vos requêtes LINQ
+        Console.WriteLine("Test de la Répartition :");
+        foreach (var repartition in Context.Repartitions) {
+            Console.WriteLine("Repartition id : ");
+        }
     }
 }
