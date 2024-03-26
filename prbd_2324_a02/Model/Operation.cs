@@ -54,6 +54,7 @@ namespace prbd_2324_a02.Model
         public Operation() { }
 
         //calcul Balance
+        /*
         public double ParticipantExpenses(User user) {
             double myExpenses = 0.0;
             ICollection<Operation> operationList = Tricount.Operations;
@@ -78,6 +79,6 @@ namespace prbd_2324_a02.Model
             }
 
             return myExpenses;
-        }
+        }*/
     }
 }
