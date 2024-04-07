@@ -2,11 +2,17 @@
 using prbd_2324_a02.ViewModel;
 using System.Windows;
 using System.Globalization;
+using PRBD_Framework;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace prbd_2324_a02;
 
-public partial class App {
+public partial class App : ApplicationBase<User,PridContext> {
+
+    public enum Messages {
+        MSG_LOGIN
+    }
+
     public static PridContext Context { get; private set; } = new PridContext();
 
     public App() {
@@ -23,10 +29,15 @@ public partial class App {
     }
 
     protected override void OnStartup(StartupEventArgs e) {
+
+        Register<User>(this, Messages.MSG_LOGIN, user => {
+            Login(user);
+            NavigateTo<MainViewModel, User, PridContext>();
+        });
+
         PrepareDatabase();
         TestQueries();
 
-        NavigateTo<MainViewModel, User, PridContext>();
     }
 
     private static void PrepareDatabase() {

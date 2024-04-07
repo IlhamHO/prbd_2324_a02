@@ -86,42 +86,42 @@ public class PridContext : DbContextBase
 
 
         SeedDate(modelBuilder);
-        Console.WriteLine("Test pour voir");
     }
 
 
     private static void SeedDate(ModelBuilder modelBuilder) {
 
-        int countUsers = 0;
-
         var boris = new User {
-            UserId = ++countUsers, Email = "boverhaegen@epfc.eu",
+            UserId = 1, Email = "boverhaegen@epfc.eu",
             HashedPassword = "3D4AEC0A9B43782133B8120B2FDD8C6104ABB513FE0CDCD0D1D4D791AA42E338:C217604FDAEA7291C7BA5D1D525815E4:100000:SHA256",
-            FullName = "Boris2", Role = Role.Member, Iban = null
+            FullName = "Boris", Role = Role.Member, Iban = null
         };
         var benoit = new User {
-            UserId = ++countUsers, Email = "bepenelle@epfc.eu",
+            UserId = 2, Email = "bepenelle@epfc.eu",
             HashedPassword = "9E58D87797C6795D294E6762B6C05116D075BC18445AD4078C25674809DB57EF:C91E0B85B7264877C0424D52494D6296:100000:SHA256",
             FullName = "Benoît", Role = Role.Member, Iban = null
         };
         var xavier = new User {
-            UserId = ++countUsers, Email = "xapigeolet@epfc.eu",
+            UserId = 3, Email = "xapigeolet@epfc.eu",
             HashedPassword = "5B979AB86EC73B0996F439D0BC3947ECCFA0A41310C77533EA36CB409DBB1243:0CF43009110DE4B4AA6D4E749F622755:100000:SHA256",
             FullName = "Xavier", Role = Role.Member, Iban = null
         };
         var michel = new User {
-            UserId = ++countUsers, Email = "mamichel@epfc.eu",
+            UserId = 4, Email = "mamichel@epfc.eu",
             HashedPassword = "955F147CE3473774E35EE58F4233AA84AE9118C6ECD4699DD788B8D588238034:5514D1DD0A97E9BA7FE4C0B5A4E89351:100000:SHA256",
             FullName = "Marc", Role = Role.Member, Iban = null
         };
         var admin = new User {
-            UserId = ++countUsers, Email = "admin@epfc.eu",
+            UserId = 5, Email = "admin@epfc.eu",
             HashedPassword = "C9949A02A5DFBE50F1DA289DC162E3C97443AB09CE6F6EB1FD0C9D51B5241BBD:5533437973C5BC6459DB687CA5BDE76C:100000:SHA256",
             FullName = "Administrator", Role = Role.Administrator, Iban = null
         };
-        modelBuilder.Entity<User>().HasData(boris, benoit, xavier, michel, admin);
-
-        int countTricount = 0;
+        var bruno = new User {
+            UserId = 6, Email = "brgrimonpont@epfc.eu",
+            HashedPassword = "D9AC443198501C6FF4B8304392F569178793495FF9B76188CD3BB34085A81634:28722D3D370E7A14D5F186A8C0D2424D:100000:SHA256",
+            FullName = "Bruno", Role = Role.Member, Iban = null
+        };
+        modelBuilder.Entity<User>().HasData(boris, benoit, xavier, michel, admin, bruno );
         
         
         modelBuilder.Entity<Tricount>()

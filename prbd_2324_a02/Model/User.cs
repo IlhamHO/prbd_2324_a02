@@ -24,11 +24,10 @@ public class User : EntityBase<PridContext>
     public virtual ICollection<Repartition> Repartitions { get; set; } = new HashSet<Repartition>();
     public virtual ICollection<Template_Item> Template_Items { get; set; }  = new HashSet<Template_Item>();
     
-    public User (string email, string hashedPassword, string fullName, Role role) {
+    public User (string email, string hashedPassword, string fullName) {
         Email = email;
         HashedPassword = hashedPassword;
         FullName = fullName;
-        Role = role;
     }
 
     public User () { }
