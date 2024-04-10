@@ -4,6 +4,7 @@ using PRBD_Framework;
 using System.Diagnostics.Eventing.Reader;
 using System.Windows.Input;
 using System.Security.Policy;
+using System.Text.RegularExpressions;
 
 
 namespace prbd_2324_a02.ViewModel
@@ -21,7 +22,7 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _email, value, () => Validate());
         }
 
-        private string _password;
+        private string _password = "";
         public string Password {
             get => _password;
             set => SetProperty(ref _password, value, () => Validate());
@@ -53,28 +54,38 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
-        private void HashPassword() {
+        private void PrintHashPassword() {
             Console.WriteLine(SecretHasher.Hash(Password));
         }
-        
+        private void PrintEmail() {
+            Console.WriteLine(Email);
+        }
+
+
         public override bool Validate() {
-            HashPassword();
+            PrintHashPassword();
+            PrintEmail();
+
             ClearErrors();
 
             var user = Context.Users.FirstOrDefault(u => u.Email == Email);
 
+            string _goodMail = @"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$";
+
             if (string.IsNullOrEmpty(Email)) {
                 AddError(nameof(Email), "required");
-            } else if (Email.Length < 8) { 
+            } else if (Email.Length < 8) {
                 AddError(nameof(Email), "Lenght must be >= 8");
-            } else if (user == null){
+            }else if(!Regex.IsMatch(Email, _goodMail)) {
+                AddError(nameof(Email), "Email not valide");
+            }else if (user == null){
                 AddError(nameof(Email), "Doesn't exist");
             }else {
                 if (string.IsNullOrEmpty(Password))
                     AddError(nameof(Password), "required");
                 else if (Password.Length < 3)
                     AddError(nameof(Password), "length must be >= 8");
-                else if (SecretHasher.Verify(Password, user.HashedPassword))
+                else if (!SecretHasher.Verify(Password, user.HashedPassword))
                     AddError(nameof(Password), "wrong password");
             }
 
