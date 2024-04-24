@@ -12,7 +12,8 @@ public partial class App : ApplicationBase<User,PridContext> {
     public enum Messages {
         MSG_LOGIN,
         MSG_REFRESH_MESSAGES,
-        MSG_LOGOUT
+        MSG_LOGOUT,
+        MSG_SIGNUP
     }
 
     public static PridContext Context { get; private set; } = new PridContext();
@@ -42,9 +43,18 @@ public partial class App : ApplicationBase<User,PridContext> {
             NavigateTo<LoginViewModel, User, PridContext>();
         });
 
+        Register<User>(this, Messages.MSG_SIGNUP, user => {
+            Signup();
+            NavigateTo<LoginViewModel, User, PridContext>();
+        });
+
         PrepareDatabase();
         TestQueries();
 
+    }
+
+    private void Signup() {
+        throw new NotImplementedException();
     }
 
     private static void PrepareDatabase() {
