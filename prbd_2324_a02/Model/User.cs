@@ -32,6 +32,10 @@ public class User : EntityBase<PridContext>
 
     public User () { }
 
+    public static User GetByUser(int UserId) {
+        return Context.Users.SingleOrDefault(u => u.UserId == UserId);
+    }
+
 
     //code pour calculer expense (les depenses)
 

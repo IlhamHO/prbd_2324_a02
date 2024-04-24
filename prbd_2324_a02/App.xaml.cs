@@ -10,7 +10,9 @@ namespace prbd_2324_a02;
 public partial class App : ApplicationBase<User,PridContext> {
 
     public enum Messages {
-        MSG_LOGIN
+        MSG_LOGIN,
+        MSG_REFRESH_MESSAGES,
+        MSG_LOGOUT
     }
 
     public static PridContext Context { get; private set; } = new PridContext();
@@ -35,6 +37,11 @@ public partial class App : ApplicationBase<User,PridContext> {
             NavigateTo<MainViewModel, User, PridContext>();
         });
 
+        Register(this, Messages.MSG_LOGOUT, () => {
+            Logout();
+            NavigateTo<LoginViewModel, User, PridContext>();
+        });
+
         PrepareDatabase();
         TestQueries();
 
@@ -52,7 +59,8 @@ public partial class App : ApplicationBase<User,PridContext> {
     }
 
     protected override void OnRefreshData() {
-        // TODO
+        if (CurrentUser?.UserId != null)
+            CurrentUser = User.GetByUser(CurrentUser.UserId);
     }
 
     private static void TestQueries() {

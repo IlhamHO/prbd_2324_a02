@@ -7,14 +7,29 @@
               xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
               mc:Ignorable="d"
               d:DataContext="{d:DesignInstance Type=vm:MainViewModel, IsDesignTimeCreatable=True}"
-              WindowStartupLocation="CenterScreen"
-              Title="MainView" Height="400" Width="600">
+              Title="{Binding Title}" Height="768" Width="1024" WindowStartupLocation="CenterScreen"
+              KeyDown="WindowBase_KeyDown"
+              >
+              
+              
 
     <Window.DataContext>
         <vm:MainViewModel x:Name="vm" />
     </Window.DataContext>
 
-    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="32"
-           Text="{Binding Title}" />
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0">
+            <MenuItem Header="Logout" Click="MenuLogout_Click"/>
+            <MenuItem Header="Reload" Command="{Binding ReloadDataCommand}" />
+        </Menu>
+        <StackPanel Grid.Row="1">
+            <TextBlock VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="24" Text="{Binding TextProvisoire}" Background="#ffffff" />
+        </StackPanel>
+    </Grid>
+
 
 </f:WindowBase>
