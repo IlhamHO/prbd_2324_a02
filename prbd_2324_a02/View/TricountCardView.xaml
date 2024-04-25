@@ -7,9 +7,11 @@
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:TricountCardViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="450" d:DesignWidth="800">
     <StackPanel>
         <TextBlock Text="{Binding TitleTricount}"/>
         <TextBlock Text="{Binding Description}"/>
+        <TextBlock Text="{Binding CreatorFullName}"/>
     </StackPanel>
 </f:UserControlBase>

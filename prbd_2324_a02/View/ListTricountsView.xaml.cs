@@ -13,6 +13,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using PRBD_Framework;
+using prbd_2324_a02.Model;
+using prbd_2324_a02.ViewModel;
 
 namespace prbd_2324_a02.View
 {

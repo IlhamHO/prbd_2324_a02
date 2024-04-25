@@ -28,6 +28,8 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public ICommand ClearFilter { get; set; }
+        public ICommand NewTricount { get; set; }
+        public ICommand DisplayTricountDetails { get; set; }
 
         //Constructeur
 
@@ -35,6 +37,14 @@ namespace prbd_2324_a02.ViewModel
             ApplyFilterAction();
 
             ClearFilter = new RelayCommand(() => Filter = "");
+            NewTricount = new RelayCommand(() => {
+                NotifyColleagues(App.Messages.MSG_NEWTRICOUNT, new Tricount());
+                Console.WriteLine("New tricount"); 
+            });
+            DisplayTricountDetails = new RelayCommand(() => {
+                Console.WriteLine("Je double click sur un tricount");
+                
+            });
 
         }
 

@@ -1,4 +1,5 @@
-﻿using PRBD_Framework;
+﻿using prbd_2324_a02.Model;
+using PRBD_Framework;
 using System.ComponentModel;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -7,10 +8,36 @@ namespace prbd_2324_a02.View;
 
 public partial class MainView : WindowBase
 {
+    //Constructeur
     public MainView() {
         InitializeComponent();
-        
+
+
+        Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, tricount => DoDisplayTricount(tricount, true));
+        Register<Tricount>(App.Messages.MSG_TITLETRICOUNT_CHANGED, tricount => DoRenameTab(string.IsNullOrEmpty(tricount.TitleTricount) ? "<New Tricount>" : tricount.TitleTricount));
     }
+
+    //Méthode
+
+    private void DoDisplayTricount(Tricount tricount, bool isNew) {
+        if (tricount != null) {
+            OpenTab(isNew ? "<New Tricount>" : tricount.TitleTricount, tricount.TitleTricount, () => new TricountDetailView(tricount, isNew));
+        }
+    }
+    private void DoRenameTab(string header) {
+        if (tabControl.SelectedItem is TabItem tab) {
+            MyTabControl.RenameTab(tab, header);
+            tab.Tag = header;
+        }
+    }
+    private void OpenTab(string header, string tag, Func<UserControlBase> createView) {
+        var tab = tabControl.FindByTag(tag);
+        if (tab == null)
+            tabControl.Add(createView(), header, tag);
+        else
+            tabControl.SetFocus(tab);
+    }
+
 
     private void MenuLogout_Click(object sender, System.Windows.RoutedEventArgs e) {
         NotifyColleagues(App.Messages.MSG_LOGOUT);
