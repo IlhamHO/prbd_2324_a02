@@ -20,18 +20,28 @@ namespace prbd_2324_a02.ViewModel
             get => _isNew;
             set => SetProperty(ref _isNew, value);
         }
+
         public string TitleTricount {
-            get => Tricount.TitleTricount;
-            set => SetProperty(Tricount.TitleTricount, value, Tricount, (t,v) => {
-                t.TitleTricount = v;
-                NotifyColleagues(App.Messages.MSG_TITLETRICOUNT_CHANGED, Tricount.TitleTricount);
-            });
+            get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "<New Tricount>" : Tricount.TitleTricount;
+        }
+
+        public string Description {
+            get => string.IsNullOrEmpty(Tricount.Description) ? "no description" : Tricount.Description;
+        }
+
+        public string Creator {
+            get => string.IsNullOrEmpty(Tricount.Creator.FullName) ? CurrentUser.FullName : Tricount.Creator.FullName;
+        }
+
+        public string CreateAtTricount {
+            get => string.IsNullOrEmpty(Tricount.CreateAtTricount.ToString()) ? DateTime.Now.ToString() : Tricount.CreateAtTricount.ToString();
         }
 
         public TricountDetailViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
         }
+        public TricountDetailViewModel(){}
 
     }
 }

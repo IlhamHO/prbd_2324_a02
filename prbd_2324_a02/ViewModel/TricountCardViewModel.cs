@@ -8,7 +8,7 @@ using PRBD_Framework;
 
 namespace prbd_2324_a02.ViewModel
 {
-    class TricountCardViewModel : ViewModelCommon
+    public class TricountCardViewModel : ViewModelCommon
     {
         private readonly Tricount _tricount;
         public Tricount Tricount {
@@ -18,7 +18,7 @@ namespace prbd_2324_a02.ViewModel
 
         public string TitleTricount => Tricount.TitleTricount;
         public string Description => Tricount.Description;
-        public string CreatorFullName = "nom du créateur";
+        public string CreatorFullName => Tricount.Creator.FullName;
         
 
         public TricountCardViewModel(Tricount tricount) {

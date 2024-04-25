@@ -1,13 +1,6 @@
-﻿using Newtonsoft.Json;
-using prbd_2324_a02.Model;
+﻿using prbd_2324_a02.Model;
 using PRBD_Framework;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace prbd_2324_a02.ViewModel
@@ -15,8 +8,8 @@ namespace prbd_2324_a02.ViewModel
     public class ListTricountViewModel : ViewModelCommon
     {
         //Propriétés
-        private ObservableCollection<Tricount> _tricounts;
-        public ObservableCollection<Tricount> Tricounts {
+        private ObservableCollection<TricountCardViewModel> _tricounts;
+        public ObservableCollection<TricountCardViewModel> Tricounts {
             get => _tricounts;
             set=> SetProperty(ref _tricounts, value);
         }
@@ -57,7 +50,7 @@ namespace prbd_2324_a02.ViewModel
                         tricount.Operations.Any(o => o.TitleOperation.Contains(Filter)) ||
                         tricount.Participants.Any(p => p.FullName.Contains(Filter))                        
                         select tricount;
-            Tricounts = new ObservableCollection<Tricount>(query);
+            Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
             Console.WriteLine($"{query.Count()} Tricounts trouvé");
         }
 
