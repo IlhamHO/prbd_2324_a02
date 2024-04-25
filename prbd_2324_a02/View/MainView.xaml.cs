@@ -12,9 +12,12 @@ public partial class MainView : WindowBase
     public MainView() {
         InitializeComponent();
 
-
-        Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, tricount => DoDisplayTricount(tricount, true));
-        Register<Tricount>(App.Messages.MSG_TITLETRICOUNT_CHANGED, tricount => DoRenameTab(string.IsNullOrEmpty(tricount.TitleTricount) ? "<New Tricount>" : tricount.TitleTricount));
+        Register<Tricount>(App.Messages.MSG_TITLETRICOUNT_CHANGED,
+            tricount => DoRenameTab(string.IsNullOrEmpty(tricount.TitleTricount) ? "<New Tricount>" : tricount.TitleTricount));
+        Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, 
+            tricount => DoDisplayTricount(tricount, true));
+        Register<Tricount>(App.Messages.MSG_DISPLAY_TRICOUNT,
+            tricount => DoDisplayTricount(tricount, false));
     }
 
     //Méthode

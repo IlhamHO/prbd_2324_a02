@@ -34,9 +34,8 @@ namespace prbd_2324_a02.ViewModel
                 NotifyColleagues(App.Messages.MSG_NEWTRICOUNT, new Tricount());
                 Console.WriteLine("New tricount"); 
             });
-            DisplayTricountDetails = new RelayCommand(() => {
-                Console.WriteLine("Je double click sur un tricount");
-                
+            DisplayTricountDetails = new RelayCommand<TricountCardViewModel>(vm => {
+                NotifyColleagues(App.Messages.MSG_DISPLAY_TRICOUNT, vm.Tricount);
             });
 
         }

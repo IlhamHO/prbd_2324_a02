@@ -19,6 +19,7 @@ namespace prbd_2324_a02.ViewModel
         public string TitleTricount => Tricount.TitleTricount;
         public string Description => Tricount.Description;
         public string CreatorFullName => Tricount.Creator.FullName;
+        public string CreateAtTricount => Tricount.CreateAtTricount.ToString("on dd/MM/yyyy");
         
 
         public TricountCardViewModel(Tricount tricount) {

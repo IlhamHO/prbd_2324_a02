@@ -29,17 +29,21 @@ namespace prbd_2324_a02.ViewModel
             get => string.IsNullOrEmpty(Tricount.Description) ? "no description" : Tricount.Description;
         }
 
-        public string Creator {
-            get => string.IsNullOrEmpty(Tricount.Creator.FullName) ? CurrentUser.FullName : Tricount.Creator.FullName;
+        public string CreatorFullName {
+            get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
 
         public string CreateAtTricount {
-            get => string.IsNullOrEmpty(Tricount.CreateAtTricount.ToString()) ? DateTime.Now.ToString() : Tricount.CreateAtTricount.ToString();
+            get => Tricount.CreateAtTricount != null
+                ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
+                : new DateTime().ToString("dd/MM/yyyy"); 
         }
 
         public TricountDetailViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
+            
+            RaisePropertyChanged();
         }
         public TricountDetailViewModel(){}
 
