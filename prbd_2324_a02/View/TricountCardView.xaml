@@ -9,7 +9,7 @@
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:TricountCardViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="180" Height="200">
+    <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220">
         <StackPanel>
             <TextBlock Text="{Binding TitleTricount}" FontSize="16" FontWeight="Bold" TextAlignment="Center"/>
             <TextBlock Text="{Binding Description}" FontSize="14" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,10"/>
@@ -24,7 +24,25 @@
                 <TextBlock Grid.Column="0" TextAlignment="Right" Margin="0,0,3,0">Created by </TextBlock>
                 <TextBlock Grid.Column="1" TextAlignment="Left" Text="{Binding CreatorFullName}" FontWeight="Bold"/>
             </Grid>
-            <TextBlock Text="{Binding CreateAtTricount}" TextAlignment="Center" />
+            <TextBlock Text="{Binding CreateAtTricount}" TextAlignment="Center" Margin="0,0,0,10" />
+            <TextBlock Text="{Binding LastDateTime}" TextAlignment="Center" Margin="0,0,0,10" Visibility="{Binding VisibilityLastDate}"/>
+            <TextBlock Text="{Binding NbrFriends}" TextAlignment="Center"/>
+            <TextBlock Text="{Binding NbrOperations}" TextAlignment="Center" Margin="0,0,0,10"/>
+            <Grid Visibility="{Binding VisibilityLastDate}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="5,0,0,0">Total Expenses : </TextBlock>
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0,0,0">My Expenses : </TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="Bold" Margin="5,0,0,0">My Balance : </TextBlock>
+                <TextBlock Grid.Row="0" Grid.Column="1" TextAlignment="Right" Text="{Binding TotalExpenses}"/>
+            </Grid>
         </StackPanel>
     </Border>
 </f:UserControlBase>

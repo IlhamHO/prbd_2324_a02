@@ -10,6 +10,7 @@ namespace prbd_2324_a02.ViewModel
 {
     public class TricountDetailViewModel : ViewModelCommon
     {
+        //Attribut
         private Tricount _tricount;
         public Tricount Tricount {
             get => _tricount;
@@ -38,7 +39,7 @@ namespace prbd_2324_a02.ViewModel
                 ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
                 : new DateTime().ToString("dd/MM/yyyy"); 
         }
-
+        //Constructeur
         public TricountDetailViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;

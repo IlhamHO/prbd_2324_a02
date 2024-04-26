@@ -17,10 +17,15 @@ public partial class MainView : WindowBase
         Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, 
             tricount => DoDisplayTricount(tricount, true));
         Register<Tricount>(App.Messages.MSG_DISPLAY_TRICOUNT,
-            tricount => DoDisplayTricount(tricount, false));
+            tricount => DoViewTricount(tricount));
     }
 
     //Méthode
+    private void DoViewTricount(Tricount tricount) {
+        if (tricount != null) {
+            OpenTab( tricount.TitleTricount, tricount.TitleTricount, () => new TricountViewDetailView(tricount));
+        }
+    }
 
     private void DoDisplayTricount(Tricount tricount, bool isNew) {
         if (tricount != null) {
