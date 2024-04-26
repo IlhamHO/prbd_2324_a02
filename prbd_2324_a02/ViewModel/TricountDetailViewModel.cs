@@ -45,7 +45,5 @@ namespace prbd_2324_a02.ViewModel
             
             RaisePropertyChanged();
         }
-        public TricountDetailViewModel(){}
-
     }
 }
