@@ -23,13 +23,10 @@ namespace prbd_2324_a02.Model
         public int CreatorUserId {  get; set; }
         [Required]
         public virtual User Creator { get; set; }
-
         public virtual ICollection<Operation> Operations { get; set; } = new HashSet<Operation>();
         public virtual ICollection<User>Participants { get; set; } = new HashSet<User>();
         public virtual ICollection<Template> Templates { get; set; } = new HashSet<Template>();
-
-
-
+        
 
         public Tricount(string titleTricount, 
                         string description, 
