@@ -31,4 +31,12 @@
     <ProjectReference Include="..\PRBD_Framework\PRBD_Framework.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Page Remove="View\TricountViewDetailView.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="View\TricountViewDetailView.xaml.cs" />
+  </ItemGroup>
+
 </Project>

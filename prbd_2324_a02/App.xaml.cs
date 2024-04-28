@@ -15,7 +15,8 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_LOGOUT,
         MSG_NEWTRICOUNT,
         MSG_TITLETRICOUNT_CHANGED,
-        MSG_DISPLAY_TRICOUNT
+        MSG_DISPLAY_TRICOUNT,
+        MSG_EDIT_TRICOUNT
     }
 
     public static PridContext Context { get; private set; } = new PridContext();

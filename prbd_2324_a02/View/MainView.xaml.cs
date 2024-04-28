@@ -15,21 +15,18 @@ public partial class MainView : WindowBase
         Register<Tricount>(App.Messages.MSG_TITLETRICOUNT_CHANGED,
             tricount => DoRenameTab(string.IsNullOrEmpty(tricount.TitleTricount) ? "<New Tricount>" : tricount.TitleTricount));
         Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, 
-            tricount => DoDisplayTricount(tricount, true));
+            tricount => DoDisplayTricount(tricount, true, false));
         Register<Tricount>(App.Messages.MSG_DISPLAY_TRICOUNT,
-            tricount => DoViewTricount(tricount));
+            tricount => DoDisplayTricount(tricount, false, false));
+        Register<Tricount>(App.Messages.MSG_EDIT_TRICOUNT,
+            tricount => DoDisplayTricount(tricount, false, true));
     }
 
     //Méthode
-    private void DoViewTricount(Tricount tricount) {
-        if (tricount != null) {
-            OpenTab( tricount.TitleTricount, tricount.TitleTricount, () => new TricountViewDetailView(tricount));
-        }
-    }
 
-    private void DoDisplayTricount(Tricount tricount, bool isNew) {
+    private void DoDisplayTricount(Tricount tricount, bool isNew, bool isEdit) {
         if (tricount != null) {
-            OpenTab(isNew ? "<New Tricount>" : tricount.TitleTricount, tricount.TitleTricount, () => new TricountDetailView(tricount, isNew));
+            OpenTab(isNew ? "<New Tricount>" : tricount.TitleTricount, tricount.TitleTricount, () => new TricountDetailView(tricount, isNew, isEdit));
         }
     }
     private void DoRenameTab(string header) {

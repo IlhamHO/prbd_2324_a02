@@ -9,10 +9,10 @@ namespace prbd_2324_a02.View
     public partial class TricountDetailView : UserControlBase
     {
         private readonly TricountDetailViewModel viewModel;
-        public TricountDetailView(Tricount tricount, bool isNew)
+        public TricountDetailView(Tricount tricount, bool isNew, bool isEdit)
         {
             InitializeComponent();
-            DataContext = viewModel = new TricountDetailViewModel(tricount, isNew);
+            DataContext = viewModel = new TricountDetailViewModel(tricount, isNew, isEdit);
         }
     }
 }
