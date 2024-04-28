@@ -54,6 +54,16 @@ namespace prbd_2324_a02.ViewModel
             get => _contentButton2;
             set => SetProperty(ref _contentButton2, value);
         }
+        private string _colorBGLeft;
+        public string ColorBGLeft {
+            get => _colorBGLeft;
+            set => SetProperty(ref _colorBGLeft, value);
+        }
+        private string _colorBGRight;
+        public string ColorBGRight {
+            get => _colorBGRight;
+            set => SetProperty(ref _colorBGRight, value);
+        }
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
         
@@ -64,18 +74,23 @@ namespace prbd_2324_a02.ViewModel
             IsEdit = isEdit;
             ContentButton1 = ContentTextButton1();
             ContentButton2 = ContentTextButton2();
+            ColorBGLeft = ColorBackGroundLeft();
+            ColorBGRight = ColorBackGroundRight();
+            Console.WriteLine("J'initialise avec IsNew = " + IsNew + " et avec IsEdit = " + IsEdit);
 
             DetailViewButton1 = new RelayCommand(() => {
                 if (_contentButton1 == "Save") {
                     Console.WriteLine("Je sauve les données en base de donnée.");
                     IsNew = false;
                     IsEdit = false;
-                    ContentButton1 = ContentTextButton1();
                     
                 }else if (ContentButton1 == "Edit") {
                     IsEdit = true;
-                    ContentButton1 = ContentTextButton1();
+                    IsNew = false;
                 }
+                ContentButton1 = ContentTextButton1();
+                ColorBGLeft = ColorBackGroundLeft();
+                ColorBGRight = ColorBackGroundRight();
             });
             DetailViewButton2 = new RelayCommand(() => {
                 if (_contentButton2 == "Delete") {
@@ -89,12 +104,28 @@ namespace prbd_2324_a02.ViewModel
             RaisePropertyChanged();
         }
 
+        private string ColorBackGroundLeft() {
+            return (IsNew || IsEdit) ? "Aqua" : "Salmon";
+        }
+
+        private string ColorBackGroundRight() {
+            string result;
+            if (IsNew)
+                result = "Crimson";
+            else if (IsEdit)
+                result = "Silver";
+            else {
+                result = "Beige";
+            }
+            return result;
+        }
+
         private string ContentTextButton1() {
             return (IsEdit || IsNew) ? "Save" : "Edit";
         }
 
         private string ContentTextButton2() {
-            return (IsEdit || IsNew) ? "Delete" : "Cancel";
+            return (IsEdit && IsNew) ? "Delete" : "Cancel";
         }
         
         
