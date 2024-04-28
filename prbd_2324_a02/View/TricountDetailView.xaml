@@ -49,7 +49,27 @@
             <TextBlock Grid.Row="1" Grid.Column="3"> on </TextBlock>
             <TextBlock Grid.Row="1" Grid.Column="4" Text="{Binding CreateAtTricount}" Margin="5,0,5,0"/>
         </Grid>
-        <TextBlock Grid.Row="2">TricountDetailView</TextBlock>
-        <TextBlock Grid.Row="3">Endroit des boutons</TextBlock>
+        <Grid Grid.Row="2" VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" TextAlignment="Center">Zone Sous User Control Gauche</TextBlock>
+            <TextBlock Grid.Row="0" Grid.Column="1" TextAlignment="Center">Zone Sous User Control Droite</TextBlock>
+        </Grid>
+        <Grid Grid.Row="3" HorizontalAlignment="Right">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="{Binding ContentButton1}" Command="{Binding DetailViewButton1}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80"/>
+            <Button Grid.Column="1" Content="{Binding ContentButton2}" Command="{Binding DetailViewButton2}" Margin="5,0,10,0" Padding="5,5,5,5" Width="80"/>
+        </Grid>
     </Grid>
 </f:UserControlBase>
