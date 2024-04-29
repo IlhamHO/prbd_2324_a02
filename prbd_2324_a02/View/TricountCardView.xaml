@@ -9,7 +9,7 @@
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:TricountCardViewModel, IsDesignTimeCreatable=False}"
              d:DesignHeight="450" d:DesignWidth="800">
-    <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220">
+    <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220" Background="{Binding BackgroundColorCardView}">
         <StackPanel>
             <TextBlock Text="{Binding TitleTricount}" FontSize="16" FontWeight="Bold" TextAlignment="Center"/>
             <TextBlock Text="{Binding Description}" FontSize="14" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,10"/>
@@ -42,6 +42,8 @@
                 <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0,0,0">My Expenses : </TextBlock>
                 <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="Bold" Margin="5,0,0,0">My Balance : </TextBlock>
                 <TextBlock Grid.Row="0" Grid.Column="1" TextAlignment="Right" Text="{Binding TotalExpenses}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" TextAlignment="Right" Text="{Binding ExpensesNbr}"></TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="1" TextAlignment="Right" Text="{Binding BalanceNbr}"/>
             </Grid>
         </StackPanel>
     </Border>

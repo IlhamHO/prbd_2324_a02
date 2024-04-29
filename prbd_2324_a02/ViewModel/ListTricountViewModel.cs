@@ -48,7 +48,8 @@ namespace prbd_2324_a02.ViewModel
                         tricount.Description.Contains(Filter) ||
                         tricount.Operations.Any(o => o.TitleOperation.Contains(Filter)) ||
                         tricount.Participants.Any(p => p.FullName.Contains(Filter))                        
-                        select tricount;
+                orderby tricount.Operations.Any() ? tricount.Operations.Max(o => o.OperationDate) : tricount.CreateAtTricount descending        
+                select tricount;
             Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
             Console.WriteLine($"{query.Count()} Tricounts trouvé");
         }
