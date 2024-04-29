@@ -26,7 +26,9 @@ namespace prbd_2324_a02.ViewModel
         public string LastDateTime => LastDateTimeView(Tricount.Operations);
         public string VisibilityLastDate => VisibilityLastDateView(Tricount.Operations);
         public string TotalExpenses => TotalExpensesView(Tricount.Operations);
-
+        public string BalanceNbr => Balance(Tricount);
+        public string ExpensesNbr => Expenses(Tricount);
+        public string BackgroundColorCardView => BackgroundColorCard();
         //Constructeur
     public TricountCardViewModel(Tricount tricount) {
         Tricount = tricount;
@@ -37,6 +39,15 @@ namespace prbd_2324_a02.ViewModel
         string friend = nbr - 1 < 1 ? "no" : (nbr - 1).ToString();
         friend = (nbr - 1) > 1 ? "With " + friend + " friends" : "With " + friend + " friend";
         return friend;
+    }
+
+    private string BackgroundColorCard() {
+        var balance = CurrentUser.TricountBalance(Tricount);
+        if (balance > 0)
+            return "LightGreen";
+        else if (balance < 0)
+            return "LightYellow";
+        else return "LightGray";
     }
     private string NbrOperationsView(Tricount tricount) {
         int nbr = tricount.Operations.Count;
@@ -60,7 +71,22 @@ namespace prbd_2324_a02.ViewModel
 
     private string TotalExpensesView(ICollection<Operation> collection) {
         double total = collection.Sum(ope => ope.Amount);
-        return total.ToString("0.00") + "€";
+        return total.ToString("0.00") + " €";
+    }
+
+    private string Balance(Tricount tricount) {
+        var balance = CurrentUser.TricountBalance(tricount);
+        return balance.HasValue ? balance.Value.ToString("0.00") + " €" : "";
+    }
+
+    private string Payement(Tricount tricount) {
+        double payement = CurrentUser.TricountPayements(tricount);
+        return payement.ToString("0.00") + " €";
+    }
+
+    private string Expenses(Tricount tricount) {
+        double expense = CurrentUser.TricountExpenses(tricount);
+        return expense.ToString("0.00") + " €";
     }
     
     }
