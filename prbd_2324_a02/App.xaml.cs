@@ -9,21 +9,19 @@ namespace prbd_2324_a02;
 
 public partial class App : ApplicationBase<User,PridContext> {
 
-    public enum Messages {
+    public enum Messages
+    {
         MSG_LOGIN,
         MSG_REFRESH_MESSAGES,
         MSG_LOGOUT,
-<<<<<<< HEAD
         MSG_NEWTRICOUNT,
         MSG_TITLETRICOUNT_CHANGED,
         MSG_DISPLAY_TRICOUNT,
-        MSG_EDIT_TRICOUNT
-=======
-        MSG_SIGNUP
->>>>>>> feat_signup
+        MSG_EDIT_TRICOUNT,
+        MSG_SIGNUP,
+        MSG_USER_ADDED,
     }
-
-    public static PridContext Context { get; private set; } = new PridContext();
+        public static PridContext Context { get; private set; } = new PridContext();
 
     public App() {
         var ci = new CultureInfo("fr-BE") {
