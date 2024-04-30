@@ -47,7 +47,7 @@
         <DockPanel Grid.Row="4" Grid.ColumnSpan="2">
             <TextBlock Height="auto" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" Width="220" >
                 <Run Text="If you don't have a login and a password, click"/>
-                <Hyperlink Command="{Binding SignupCommand}" ><Run Text="here" /></Hyperlink>
+                <Hyperlink Command="{Binding NavigateToSignupCommand}" ><Run Text="here" /></Hyperlink>
                 <Run Text="to sign-up."/>
             </TextBlock>
         </DockPanel>

@@ -1,4 +1,5 @@
-﻿using PRBD_Framework;
+﻿using prbd_2324_a02.ViewModel;
+using PRBD_Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,11 +24,12 @@ namespace prbd_2324_a02.View
         public SignupView() {
             InitializeComponent();
         }
+       
 
         private void btnCancel_Click(object sender, System.Windows.RoutedEventArgs e) {
             Close();
         }
+     
 
-      
     }
 }
