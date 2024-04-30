@@ -66,6 +66,7 @@ namespace prbd_2324_a02.ViewModel
         }
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
+        public ICommand AddOperation { get; set; }
         
         //Constructeur
         public TricountDetailViewModel(Tricount tricount, bool isNew, bool isEdit) {
@@ -98,6 +99,13 @@ namespace prbd_2324_a02.ViewModel
                     
                 }else if (ContentButton1 == "Cancel") {
                     Console.WriteLine("Je ferme la tabcontrol");
+                }
+            });
+            AddOperation = new RelayCommand(() => {
+                if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser) is Tricount tricount) {
+                    Console.WriteLine(tricount.TitleTricount);
+                } else {
+                    MessageBox.Show("You cancelled Add Opération", "Dialog Result");
                 }
             });
             
