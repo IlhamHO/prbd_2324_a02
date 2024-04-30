@@ -61,10 +61,25 @@ namespace prbd_2324_a02.ViewModel
 
         private void SignupAction() {
             if (this.Validate()) {
-                Console.WriteLine("TODO SignupAction");
+                // Création d'un nouvel utilisateur
+                User user = new User {
+                    Email = this.Email,
+                    FullName = this.FullName,
+                    Iban = this.Iban,
+                    HashedPassword = SecretHasher.Hash(this.Password)
+                };
+
+                
+                using (var context = new PridContext()) {
+                    context.Users.Add(user);
+                    context.SaveChanges();
+                }
+
+                MessageBox.Show("Registration successful!");
             }
         }
-                
+
+
         private void PrintHashConfirmPassword() {
             Console.WriteLine(SecretHasher.Hash(ConfirmPassword));
         }
@@ -133,7 +148,7 @@ namespace prbd_2324_a02.ViewModel
             if (string.IsNullOrEmpty(Iban)) {
                 AddError(nameof(Iban), "required");
             } else if (!Regex.IsMatch(Iban, _goodIban)) {
-                AddError(nameof(Iban), "Iban should ...");
+                AddError(nameof(Iban), "Invalid Iban");
             }
 
             return GetErrors(nameof(Iban)) == null;
