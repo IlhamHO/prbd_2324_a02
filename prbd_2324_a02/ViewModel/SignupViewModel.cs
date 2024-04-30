@@ -61,26 +61,42 @@ namespace prbd_2324_a02.ViewModel
 
         private void SignupAction() {
             if (this.Validate()) {
-                // Création d'un nouvel utilisateur
-                User user = new User {
-                    Email = this.Email,
-                    FullName = this.FullName,
-                    Iban = this.Iban,
-                    HashedPassword = SecretHasher.Hash(this.Password)
-                };
-
-                
                 using (var context = new PridContext()) {
-                    context.Users.Add(user);
-                    context.SaveChanges();
-                }
+                    if (context.Users.Any(u => u.Email == this.Email)) {
+                        MessageBox.Show("User with this email already exists. Please use a different email address.");
+                         return;
+                        //Console.WriteLine("ok");
 
+                    }
+
+                    // Création d'un nouvel utilisateur
+                    User user = new User {
+                        Email =this.Email,
+                        FullName = this.FullName,
+                        Iban =this.Iban,
+                        HashedPassword = SecretHasher.Hash(this.Password)
+                    };
+
+                    // Ajout de l'utilisateur à la base de données
+                    context.Add(user);
+                    context.SaveChanges();
+                    RaisePropertyChanged();
+                    //NotifyColleagues(App.Messages.MSG_USER_ADDED, User);
+                }
+            
                 MessageBox.Show("Registration successful!");
+
+                // Fermer la fenêtre d'inscription
+                CloseCurrentWindow();
             }
         }
 
+        private void CloseCurrentWindow() {
+            Application.Current.Windows.OfType<Window>().SingleOrDefault(w => w.DataContext == this)?.Close();
+        }
 
-        private void PrintHashConfirmPassword() {
+      
+       private void PrintHashConfirmPassword() {
             Console.WriteLine(SecretHasher.Hash(ConfirmPassword));
         }
 
