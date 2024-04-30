@@ -16,7 +16,9 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_NEWTRICOUNT,
         MSG_TITLETRICOUNT_CHANGED,
         MSG_DISPLAY_TRICOUNT,
-        MSG_EDIT_TRICOUNT
+        MSG_EDIT_TRICOUNT,
+        MSG_SIGNUP
+
     }
 
     public static PridContext Context { get; private set; } = new PridContext();
@@ -46,9 +48,18 @@ public partial class App : ApplicationBase<User,PridContext> {
             NavigateTo<LoginViewModel, User, PridContext>();
         });
 
+        Register<User>(this, Messages.MSG_SIGNUP, user => {
+            Signup();
+            NavigateTo<LoginViewModel, User, PridContext>();
+        });
+
         PrepareDatabase();
         TestQueries();
 
+    }
+
+    private void Signup() {
+        throw new NotImplementedException();
     }
 
     private static void PrepareDatabase() {
