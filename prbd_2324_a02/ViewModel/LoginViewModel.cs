@@ -5,6 +5,7 @@ using System.Diagnostics.Eventing.Reader;
 using System.Windows.Input;
 using System.Security.Policy;
 using System.Text.RegularExpressions;
+using prbd_2324_a02.View;
 
 
 namespace prbd_2324_a02.ViewModel
@@ -13,16 +14,19 @@ namespace prbd_2324_a02.ViewModel
 
         //Attribut
         public ICommand LoginCommand { get; set; }
-        public ICommand LoginDebug {  get; set; }
-        public string Title => "Projet Tricount 2023/2024";
+        public ICommand LoginDebug { get; set; }
+        public ICommand NavigateToSignupCommand {get; set;}
+    public string Title => "Projet Tricount 2023/2024";
 
         private string _email;
+
         public string Email {
             get => _email;
             set => SetProperty(ref _email, value, () => Validate());
         }
 
         private string _password = "";
+
         public string Password {
             get => _password;
             set => SetProperty(ref _password, value, () => Validate());
@@ -33,9 +37,14 @@ namespace prbd_2324_a02.ViewModel
         public LoginViewModel(): base() {
             LoginCommand = new RelayCommand(LoginAction, () => _email != null && _password != null && !HasErrors);
             LoginDebug = new RelayCommand<object>((param) => DebugAction(param));
-
+            NavigateToSignupCommand = new RelayCommand(NavigateToSignup);
         }
 
+        private void NavigateToSignup() {
+            // Ouvrir la fenêtre de Signup
+            SignupView signupView = new SignupView();
+            signupView.Show();
+        }
 
         //Méthodes
 
@@ -57,10 +66,10 @@ namespace prbd_2324_a02.ViewModel
         private void PrintHashPassword() {
             Console.WriteLine(SecretHasher.Hash(Password));
         }
+
         private void PrintEmail() {
             Console.WriteLine(Email);
         }
-
 
         public override bool Validate() {
             PrintHashPassword();

@@ -16,5 +16,6 @@ namespace prbd_2324_a02.View
         private void btnCancel_Click(object sender, System.Windows.RoutedEventArgs e) {
             Close();
         }
+
     }
 }

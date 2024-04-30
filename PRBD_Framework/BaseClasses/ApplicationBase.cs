@@ -13,6 +13,8 @@ public abstract class ApplicationBase<U, C> : ApplicationRoot
     protected static void Logout() {
         CurrentUser = null;
     }
-
+    protected static void Signup() {
+        CurrentUser = null;
+    }
     public static bool IsLoggedIn => CurrentUser != null;
 }
