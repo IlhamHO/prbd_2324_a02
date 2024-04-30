@@ -13,14 +13,12 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_LOGIN,
         MSG_REFRESH_MESSAGES,
         MSG_LOGOUT,
-<<<<<<< HEAD
         MSG_NEWTRICOUNT,
         MSG_TITLETRICOUNT_CHANGED,
         MSG_DISPLAY_TRICOUNT,
-        MSG_EDIT_TRICOUNT
-=======
+        MSG_EDIT_TRICOUNT,
         MSG_SIGNUP
->>>>>>> feat_signup
+
     }
 
     public static PridContext Context { get; private set; } = new PridContext();
