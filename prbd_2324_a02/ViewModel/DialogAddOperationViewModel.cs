@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using Azure;
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
@@ -45,16 +46,17 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private ObservableCollectionFast<User> _participants;
-
         public ObservableCollectionFast<User> Participants {
             get => _participants;
             set => SetProperty(ref _participants, value);
         }
         public ObservableCollectionFast<Template> Templates { get; } = new();
-        
         public string TitleDialog {
             get => "Add Opération by " + CurrentUser.FullName;
         }
+
+        
+        public DialogAddOperationRepartitionViewModel DialogAddOperationRepartitionVM { get; }
         
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
@@ -69,16 +71,21 @@ namespace prbd_2324_a02.ViewModel
             SelectedDateTime = Tricount.CreateAtTricount;
             Participants = new ObservableCollectionFast<User>();
             
-            
             var sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants);
             }
 
-
+            // DialogAddOperationRepartitionVM = new DialogAddOperationRepartitionViewModel();
+            
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
             sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
             Templates.RefreshFromModel(sortedTemplates);
+
+            foreach (var VARIABLE in Participants) {
+                var repartitionViewModel = new DialogAddOperationRepartitionViewModel(VARIABLE);
+            }
+            
             
             SelectedTemplate = Templates[0];
             SelectedUser = CurrentUser;
@@ -155,6 +162,10 @@ namespace prbd_2324_a02.ViewModel
         }
         private bool CanAddOperation() {
             return Validate();
+        }
+
+        private bool isValid() {
+            return !HasErrors;
         }
         
     }

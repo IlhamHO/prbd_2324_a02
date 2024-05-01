@@ -6,10 +6,10 @@
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:vw="clr-namespace:prbd_2324_a02.View"
-             
+             d:DataContext="{d:DesignInstance vm:DialogAddOperationRepartitionViewModel}"
              mc:Ignorable="d"
              d:DesignHeight="30" d:DesignWidth="300">
     <Grid>
-        <TextBox Text=" test "></TextBox>
+        <TextBox Text="test"></TextBox>
     </Grid>
 </f:UserControlBase>
