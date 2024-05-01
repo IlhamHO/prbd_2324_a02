@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
-             xmlns:local="clr-namespace:prbd_2324_a02.View"
+             xmlns:vw="clr-namespace:prbd_2324_a02.View"
              mc:Ignorable="d"
              Title="{Binding TitleDialog}" Height="400" Width="400"
              d:DataContext="{d:DesignInstance vm:DialogAddOperationViewModel}"
@@ -66,6 +66,7 @@
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <!-- <TextBlock Text="{Binding FullName}"/> -->
+                        <vw:DialogAddOperationRepartitionView DataContext="{Binding }"/>
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>

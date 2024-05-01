@@ -43,8 +43,13 @@ namespace prbd_2324_a02.ViewModel
                 Validate();
             }
         }
-        
-        public ObservableCollectionFast<User> Participants { get; } = new();
+
+        private ObservableCollectionFast<User> _participants;
+
+        public ObservableCollectionFast<User> Participants {
+            get => _participants;
+            set => SetProperty(ref _participants, value);
+        }
         public ObservableCollectionFast<Template> Templates { get; } = new();
         
         public string TitleDialog {
@@ -62,25 +67,30 @@ namespace prbd_2324_a02.ViewModel
             CurrentUser = currentUser;
             AmountOperation = "0,00 ";
             SelectedDateTime = Tricount.CreateAtTricount;
+            Participants = new ObservableCollectionFast<User>();
+            
             
             var sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
-            Participants.RefreshFromModel(sortedParticipants);
+            if (sortedParticipants != null) {
+                Participants.RefreshFromModel(sortedParticipants);
+            }
+
 
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
             sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
             Templates.RefreshFromModel(sortedTemplates);
             
-
             SelectedTemplate = Templates[0];
             SelectedUser = CurrentUser;
-
-            
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
             TestCommand = new RelayCommand(Test);
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate);
         }
-        public DialogAddOperationViewModel(){}
+
+        public DialogAddOperationViewModel() {
+            Participants = new ObservableCollectionFast<User>();
+        }
 
         
         private void AddOperation() {
