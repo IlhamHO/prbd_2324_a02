@@ -70,8 +70,7 @@
                 <ListView.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:DialogAddOperationViewModel}">
                         <!-- <TextBlock Text="{Binding FullName}"/> -->
-                        <vw:DialogAddOperationRepartitionView DataContext="{Binding DialogAddOperationRepartitionVM }"
-                                                              IsEnabled="{Binding isValid, ElementName=uc}"/>
+                        <vw:DialogAddOperationRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>

@@ -10,6 +10,6 @@
              mc:Ignorable="d"
              d:DesignHeight="30" d:DesignWidth="300">
     <Grid>
-        <TextBox Text="test"></TextBox>
+        <TextBox Text="{Binding Participant.FullName}"></TextBox>
     </Grid>
 </f:UserControlBase>

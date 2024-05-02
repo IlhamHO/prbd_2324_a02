@@ -45,8 +45,8 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
-        private ObservableCollectionFast<User> _participants;
-        public ObservableCollectionFast<User> Participants {
+        private ObservableCollectionFast<DialogAddOperationRepartitionViewModel> _participants;
+        public ObservableCollectionFast<DialogAddOperationRepartitionViewModel> Participants {
             get => _participants;
             set => SetProperty(ref _participants, value);
         }
@@ -69,11 +69,11 @@ namespace prbd_2324_a02.ViewModel
             CurrentUser = currentUser;
             AmountOperation = "0,00 ";
             SelectedDateTime = Tricount.CreateAtTricount;
-            Participants = new ObservableCollectionFast<User>();
+            Participants = new();
             
             var sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
-                Participants.RefreshFromModel(sortedParticipants);
+                Participants.RefreshFromModel(sortedParticipants.Select(p => new DialogAddOperationRepartitionViewModel(p)));
             }
 
             // DialogAddOperationRepartitionVM = new DialogAddOperationRepartitionViewModel();
@@ -82,9 +82,9 @@ namespace prbd_2324_a02.ViewModel
             sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
             Templates.RefreshFromModel(sortedTemplates);
 
-            foreach (var VARIABLE in Participants) {
-                var repartitionViewModel = new DialogAddOperationRepartitionViewModel(VARIABLE);
-            }
+            // foreach (var VARIABLE in Participants) {
+            //     var repartitionViewModel = new DialogAddOperationRepartitionViewModel(VARIABLE);
+            // }
             
             
             SelectedTemplate = Templates[0];
@@ -96,7 +96,7 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public DialogAddOperationViewModel() {
-            Participants = new ObservableCollectionFast<User>();
+            Participants = new ObservableCollectionFast<DialogAddOperationRepartitionViewModel>();
         }
 
         
@@ -112,7 +112,7 @@ namespace prbd_2324_a02.ViewModel
 
         private void Test() {
             foreach (var VARIABLE in Participants) {
-                Console.WriteLine(VARIABLE.FullName);
+                Console.WriteLine(VARIABLE.Participant.FullName);
             }
         }
 
