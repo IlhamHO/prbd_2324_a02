@@ -3,13 +3,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:vw="clr-namespace:prbd_2324_a02.View"
              d:DataContext="{d:DesignInstance vm:DialogAddOperationRepartitionViewModel}"
              mc:Ignorable="d"
              d:DesignHeight="30" d:DesignWidth="300">
-    <Grid>
-        <TextBox Text="{Binding Participant.FullName}"></TextBox>
+    <Grid HorizontalAlignment="Right">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="60"/>
+            <ColumnDefinition Width="80"/>
+        </Grid.ColumnDefinitions>
+        <CheckBox Grid.Column="0" Content="{Binding Participant.FullName}" 
+                  IsChecked="{Binding IsCheckedWeight}"
+                  Command="{Binding CheckedWeightCommand}"/>
+        <xctk:IntegerUpDown Grid.Column="1" Value="{Binding Weight}" Minimum="0" Maximum="100" Increment="1">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="ValueChanged">
+                    <i:InvokeCommandAction Command="{Binding UpDownCommand}" 
+                                           CommandParameter="{Binding Value, RelativeSource={RelativeSource AncestorType={x:Type xctk:IntegerUpDown}}}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </xctk:IntegerUpDown>
+        
+        <TextBlock Grid.Column="2" Text="{Binding Participant.FullName}" TextAlignment="Right"/>
     </Grid>
 </f:UserControlBase>
