@@ -18,8 +18,13 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_TITLETRICOUNT_CHANGED,
         MSG_DISPLAY_TRICOUNT,
         MSG_EDIT_TRICOUNT,
+<<<<<<< HEAD
         MSG_SIGNUP,
         MSG_USER_ADDED,
+=======
+        MSG_SIGNUP
+
+>>>>>>> 4797deb3be0dd9df1973efd35b09de1c43c9ee75
     }
         public static PridContext Context { get; private set; } = new PridContext();
 
