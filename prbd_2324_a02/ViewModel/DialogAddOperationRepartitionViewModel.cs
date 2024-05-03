@@ -14,6 +14,7 @@ namespace prbd_2324_a02.ViewModel
             get => _participant;
             set => SetProperty(ref _participant, value);
         }
+        
         private bool _isCheckedWeight;
         public bool IsCheckedWeight {
             get => _isCheckedWeight;
@@ -21,31 +22,48 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private int _weight;
-
         public int Weight {
             get => _weight;
             set => SetProperty(ref _weight, value);
         }
-        
+
+        private double _amountByWeight;
+        public double AmountByWeight {
+            get => _amountByWeight;
+            set => SetProperty(ref _amountByWeight, value*Weight);
+        }
+
+        private string _amountParticipantVisibility;
+        public string AmountParticipantVisibility {
+            get => _amountParticipantVisibility;
+            set => SetProperty(ref _amountParticipantVisibility, value);
+        }
         public ICommand CheckedWeightCommand { get; }
         public ICommand UpDownCommand { get; }
+        public event Action<string> NotifyParent;
         
         //Constructeur
         public DialogAddOperationRepartitionViewModel(User participant) {
             Participant = participant;
-            Weight = 0;
+            Weight = 1;
+            IsCheckedWeight = true;
+            AmountByWeight = 0.00;
+            AmountParticipantVisibility = "Visible";
             CheckedWeightCommand = new RelayCommand(CheckedWeightExecute);
-            UpDownCommand = new RelayCommand<int>(UpDownExecute);
-
+            UpDownCommand = new RelayCommand(() => {
+                NotifyParent?.Invoke("Je suis un test de " + Participant.FullName);
+                UpDown();
+            });
         }
         
         //Méthode
         private void CheckedWeightExecute() {
-            Console.WriteLine("IsCheckedWeight : " + IsCheckedWeight);
+            AmountParticipantVisibility = (Weight == 0) ? "Hidden" : "Visible";
+            Weight = (IsCheckedWeight) ? 1 : 0;
         }
-
-        private void UpDownExecute(int newValue) {
-            Console.WriteLine("Weight = " + Weight + " / Value : " + newValue);
+        private void UpDown() {
+            AmountParticipantVisibility = (Weight == 0) ? "Hidden" : "Visible";
+            IsCheckedWeight = (Weight != 0);
         }
     }
 }

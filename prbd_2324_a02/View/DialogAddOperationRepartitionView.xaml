@@ -17,7 +17,7 @@
             <ColumnDefinition Width="60"/>
             <ColumnDefinition Width="80"/>
         </Grid.ColumnDefinitions>
-        <CheckBox Grid.Column="0" Content="{Binding Participant.FullName}" 
+        <CheckBox Grid.Column="0" VerticalAlignment="Center" Content="{Binding Participant.FullName}" 
                   IsChecked="{Binding IsCheckedWeight}"
                   Command="{Binding CheckedWeightCommand}"/>
         <xctk:IntegerUpDown Grid.Column="1" Value="{Binding Weight}" Minimum="0" Maximum="100" Increment="1">
@@ -29,6 +29,9 @@
             </i:Interaction.Triggers>
         </xctk:IntegerUpDown>
         
-        <TextBlock Grid.Column="2" Text="{Binding Participant.FullName}" TextAlignment="Right"/>
+        <TextBlock Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center" Visibility="{Binding AmountParticipantVisibility}">
+            <Run Text="{Binding AmountByWeight}"/> 
+            <Run Text=" €"/>
+        </TextBlock>
     </Grid>
 </f:UserControlBase>

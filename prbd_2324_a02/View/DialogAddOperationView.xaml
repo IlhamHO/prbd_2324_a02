@@ -27,6 +27,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Label Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">Title: </Label>
         <Label Grid.Column="0" Grid.Row="1" VerticalAlignment="Center">Amount: </Label>
@@ -38,13 +39,13 @@
                  Padding="2,2,2,2"
                  Text="{Binding TitleOperation, UpdateSourceTrigger=PropertyChanged}"
                  TextWrapping="Wrap"/>
-        <TextBox x:Name="amout" Grid.Column="1" Grid.Row="1"
+        <TextBox x:Name="amount" Grid.Column="1" Grid.Row="1"
                  Margin="0,5,15,5"
                  Padding="2,2,2,2"
                  Text="{Binding AmountOperation, UpdateSourceTrigger=PropertyChanged}"
                  TextWrapping="Wrap"/>
         <ComboBox x:Name="initiator" Grid.Column="1" Grid.Row="2" Margin="0,5,15,5"
-                  ItemsSource="{Binding Participants}"
+                  ItemsSource="{Binding SortedParticipants}"
                   DisplayMemberPath="FullName"
                   SelectedItem="{Binding SelectedUser}"/>
         <DatePicker x:Name="date" Grid.Column="1" Grid.Row="3" Margin="0,5,15,5"
@@ -66,19 +67,20 @@
             <Button Grid.Column="1" Width="60" Height="22" Content="Apply" Command="{Binding ApplyTemplateCommand}"/>
         </Grid>
         <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="15,10,15,10">
-            <ListView BorderThickness="0" ItemsSource="{Binding Participants}">
+            <ListView x:Name="participants" BorderThickness="0" ItemsSource="{Binding Participants}">
                 <ListView.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:DialogAddOperationViewModel}">
-                        <!-- <TextBlock Text="{Binding FullName}"/> -->
                         <vw:DialogAddOperationRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
         </Border>
-        <DockPanel Grid.Row="6" Grid.Column="1"  HorizontalAlignment="Right">
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="Save ad New Template" Padding="0,2,0,2" Margin="15,5,15,5"
+                Command="{Binding SaveTemplateCommand}"/>
+        <DockPanel Grid.Row="7" Grid.Column="1"  HorizontalAlignment="Right">
             <Button Content="Add" Command="{Binding AddOperationCommand}" Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
             <Button Content="Cancel" Command="{Binding CancelAddOperationCommand}" Width="50" IsCancel="True" Margin="0,5,15,5"/>
-            <Button Content="Test" Command="{Binding TestCommand}" Width="50" Margin="0,5,15,5"/>
+            <Button Content="Test" Command="{Binding TestCommand}" Width="50" Margin="0,5,15,5" />
         </DockPanel>
     </Grid>
     
