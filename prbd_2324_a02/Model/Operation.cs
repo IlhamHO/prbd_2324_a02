@@ -52,6 +52,9 @@ namespace prbd_2324_a02.Model
         }
         public Operation() { }
 
+        public override string ToString() {
+            return "Title : " + TitleOperation + " / Amount : " + Amount + " / InitiatorId " + InitiatorId + " / TricountId : " + TricountId + " / operationDate : " + OperationDate;
+        }
         //calcul Balance
         /*
         public double ParticipantExpenses(User user) {

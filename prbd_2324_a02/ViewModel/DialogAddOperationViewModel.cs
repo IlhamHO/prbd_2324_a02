@@ -1,11 +1,10 @@
-﻿using Azure;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
 using System.Text.RegularExpressions;
-using Operation = Azure.Operation;
+
 
 namespace prbd_2324_a02.ViewModel
 {
@@ -83,7 +82,7 @@ namespace prbd_2324_a02.ViewModel
             Tricount = tricount;
             CurrentUser = currentUser;
             AmountOperation = "0,00 ";
-            SelectedDateTime = Tricount.CreateAtTricount;
+            SelectedDateTime = DateTime.Now;
             Participants = new();
             
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
@@ -118,9 +117,19 @@ namespace prbd_2324_a02.ViewModel
         }
         
         private void AddOperation() {
-            Console.WriteLine("l'user current : " + CurrentUser.FullName);
-            Console.WriteLine("je sauve l'opération...");
-            DialogResult = Tricount;
+            using (var context = new PridContext()) {
+                Console.WriteLine("Je crée la nouvelle opération");
+                double amount;
+                double.TryParse(AmountOperation, out amount);
+                Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId,
+                    SelectedDateTime);
+                Console.WriteLine("La nouvelle opération : " + operation);
+                context.Add(operation);
+                context.SaveChanges();
+                RaisePropertyChanged();
+                Console.WriteLine("je sauve l'opération...");
+                DialogResult = Tricount;
+            }
         }
         private void CancelAdd() {
             Console.WriteLine("J'abandonne l'add d'opération...");
@@ -130,6 +139,10 @@ namespace prbd_2324_a02.ViewModel
             
         }
         private int CalculTotalWeight() {
+            if (Participants == null) {
+                Console.WriteLine("Participants collection is null.");
+                return 0;                                               // Ou une autre valeur par défaut selon votre logique
+            }
             var totalWeight = Participants.Select(p => p.Weight).Sum();
             Console.WriteLine($"Total Weight = {totalWeight}");
             return totalWeight;
@@ -200,17 +213,18 @@ namespace prbd_2324_a02.ViewModel
             return !HasErrors;
         }
         private bool ValidateDate() {
-            if(!(SelectedDateTime >= new DateTime()) ||!(SelectedDateTime <= Tricount.CreateAtTricount))
+            if (SelectedDateTime > DateTime.Now || SelectedDateTime < Tricount.CreateAtTricount)
                 AddError(nameof(SelectedDateTime), "Bad Date");
-            return !HasErrors;
+            return true;
         }
+
 
         public override bool Validate() {
             ClearErrors();
             ValidateTitleOperation();
             ValidateAmount();
             ValidateDate();
-            
+            ValidateTotalWeight();
             return !HasErrors;
         }
         private bool CanAddOperation() {
