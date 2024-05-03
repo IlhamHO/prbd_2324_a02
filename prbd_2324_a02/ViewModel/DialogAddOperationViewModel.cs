@@ -62,7 +62,7 @@ namespace prbd_2324_a02.ViewModel
         private int _totalWeight;
         public int TotalWeight {
             get => _totalWeight;
-            set => SetProperty(ref _totalWeight, value);
+            set => SetProperty(ref _totalWeight, value, () => ValidateTotalWeight());
         }
 
         private List<User> sortedParticipants;
@@ -117,6 +117,7 @@ namespace prbd_2324_a02.ViewModel
             Participants = new ObservableCollectionFast<DialogAddOperationRepartitionViewModel>();
         }
         
+        //METHODE
         private void AddOperation() {
             Console.WriteLine("l'user current : " + CurrentUser.FullName);
             Console.WriteLine("je sauve l'opération...");
@@ -130,8 +131,11 @@ namespace prbd_2324_a02.ViewModel
             
         }
         private int CalculTotalWeight() {
-            var totalWeight = Participants.Select(p => p.Weight).Sum();
-            Console.WriteLine($"Total Weight = {totalWeight}");
+            int totalWeight = 0;
+            if(Participants!=null){
+               totalWeight = Participants.Select(p => p.Weight).Sum();
+                Console.WriteLine($"Total Weight = {totalWeight}");
+            }
             return totalWeight;
         }
         private void ApplyTemplate() {
@@ -210,7 +214,7 @@ namespace prbd_2324_a02.ViewModel
             ValidateTitleOperation();
             ValidateAmount();
             ValidateDate();
-            
+            ValidateTotalWeight();
             return !HasErrors;
         }
         private bool CanAddOperation() {
