@@ -58,12 +58,14 @@ namespace prbd_2324_a02.ViewModel
 
     private string LastDateTimeView(ICollection<Operation> collection) {
         if (collection == null || !collection.Any()) {
-            throw new ArgumentException("La collection est vide ou null");
+            return "No operation";
+        } else {
+            DateTime lastDateTime = collection.OrderByDescending(ope => ope.OperationDate).First().OperationDate;
+            string lastOperation = "Last operation on " + lastDateTime.ToString("dd/MM/yyyy");
+            return lastOperation;
         }
-        DateTime lastDateTime = collection.OrderByDescending(ope => ope.OperationDate).First().OperationDate;
-        string lastOperation = "Last operation on " + lastDateTime.ToString("dd/MM/yyyy");
-        return lastOperation;
     }
+
 
     private string VisibilityLastDateView(ICollection<Operation> collection) {
         return collection.Count == 0 ? "Collapsed" : "Visible";

@@ -32,7 +32,6 @@ namespace prbd_2324_a02.Model
         public int TricountId {  get; set; }
         [Required]
         public virtual Tricount Tricount { get; set; }
-
         public virtual ICollection<Repartition> Repartitions { get; set; }  = new HashSet<Repartition>();   
 
         

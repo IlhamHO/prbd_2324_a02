@@ -1,4 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using Azure;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.ObjectModel;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
@@ -20,7 +22,10 @@ namespace prbd_2324_a02.ViewModel
         private string _amountOperation;
         public string AmountOperation {
             get => _amountOperation;
-            set => SetProperty(ref _amountOperation, value,() => Validate());
+            set => SetProperty(ref _amountOperation, value,() => {
+                Validate();
+                AmountByTotalWeight();
+            });
         }
 
         private User _selectedUser;
@@ -43,18 +48,35 @@ namespace prbd_2324_a02.ViewModel
                 Validate();
             }
         }
-        
-        public ObservableCollectionFast<User> Participants { get; } = new();
+
+        private ObservableCollectionFast<DialogAddOperationRepartitionViewModel> _participants;
+        public ObservableCollectionFast<DialogAddOperationRepartitionViewModel> Participants {
+            get => _participants;
+            set => SetProperty(ref _participants, value);
+        }
         public ObservableCollectionFast<Template> Templates { get; } = new();
-        
         public string TitleDialog {
             get => "Add Opération by " + CurrentUser.FullName;
         }
-        
+
+        private int _totalWeight;
+        public int TotalWeight {
+            get => _totalWeight;
+            set => SetProperty(ref _totalWeight, value);
+        }
+
+        private List<User> sortedParticipants;
+
+        public List<User> SortedParticipants {
+            get => sortedParticipants;
+            set => SetProperty(ref sortedParticipants, value);
+        }
+
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
         public ICommand TestCommand { get; }
         public ICommand ApplyTemplateCommand { get; }
+        public ICommand SaveTemplateCommand { get; }
 
         //CONSTRUCTEUR
         public DialogAddOperationViewModel(Tricount tricount, User currentUser) {
@@ -62,26 +84,38 @@ namespace prbd_2324_a02.ViewModel
             CurrentUser = currentUser;
             AmountOperation = "0,00 ";
             SelectedDateTime = Tricount.CreateAtTricount;
+            Participants = new();
             
-            var sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
-            Participants.RefreshFromModel(sortedParticipants);
-
+            sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
+            if (sortedParticipants != null) {
+                Participants.RefreshFromModel(sortedParticipants.Select(p => {
+                    var RepartitionVM = new DialogAddOperationRepartitionViewModel(p);
+                    RepartitionVM.NotifyParent += message => {
+                        TotalWeight = CalculTotalWeight();
+                        AmountByTotalWeight();
+                    };
+                    return RepartitionVM;
+                }));
+            }
+            
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
             sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
             Templates.RefreshFromModel(sortedTemplates);
             
-
             SelectedTemplate = Templates[0];
             SelectedUser = CurrentUser;
-
+            TotalWeight = CalculTotalWeight();
             
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
             TestCommand = new RelayCommand(Test);
-            ApplyTemplateCommand = new RelayCommand(ApplyTemplate);
+            ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
+            SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
         }
-        public DialogAddOperationViewModel(){}
-
+        
+        public DialogAddOperationViewModel() {
+            Participants = new ObservableCollectionFast<DialogAddOperationRepartitionViewModel>();
+        }
         
         private void AddOperation() {
             Console.WriteLine("l'user current : " + CurrentUser.FullName);
@@ -92,18 +126,52 @@ namespace prbd_2324_a02.ViewModel
             Console.WriteLine("J'abandonne l'add d'opération...");
             DialogResult = null;
         }
-
         private void Test() {
-            foreach (var VARIABLE in Participants) {
-                Console.WriteLine(VARIABLE.FullName);
+            
+        }
+        private int CalculTotalWeight() {
+            var totalWeight = Participants.Select(p => p.Weight).Sum();
+            Console.WriteLine($"Total Weight = {totalWeight}");
+            return totalWeight;
+        }
+        private void ApplyTemplate() {
+            Template searchTemplate = Templates.FirstOrDefault(t => Equals(t.TitleTemplate, SelectedTemplate.TitleTemplate));
+            if (searchTemplate != null) {
+                foreach (var participant in Participants)
+                {
+                    bool isFind = searchTemplate.Template_Items.Any(item => item.User.UserId == participant.Participant.UserId); // Vérifier si le participant a un item dans la liste des items
+                    if (isFind) {
+                        var item = searchTemplate.Template_Items.First(item => item.User.UserId == participant.Participant.UserId);
+                        participant.Weight = item.Weight;           // Si le participant a un item correspondant, attribuer le poids correspondant
+                    } else {
+                        participant.Weight = 0;                     // Si le participant n'a pas d'item correspondant, attribuer un poids de 0
+                    }
+                }
             }
         }
-
-        private void ApplyTemplate() {
-            Console.WriteLine("J'applique le template choisi...");
+        private bool CanApplyTemplate() {
+            bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
+            return result;
         }
+        private void SaveTemplate() {
+            Console.WriteLine("Je sauve le template");
+        }
+        private bool CanSaveTemplate() {
+            bool result = Participants.All(p => p.Weight == 1);
+            bool result2 = TotalWeight == 0;
+            return (!(result || result2));
+            //return (  );
+        }
+        private void AmountByTotalWeight() {
+            double amount;
+            if (double.TryParse(AmountOperation, out amount)) {
+                if(Participants != null)
+                    Participants.ToList().ForEach(p => p.AmountByWeight = Math.Round(amount/TotalWeight,2));
+                Console.WriteLine("Je suis dans AmountByTotalWeight" + amount/TotalWeight);
+            }
+        }
+        
         private bool ValidateTitleOperation() {
-            //ClearErrors();
             if (string.IsNullOrEmpty(TitleOperation)) {
                 AddError(nameof(TitleOperation), "required");
             }else if (TitleOperation.Length > 255) {
@@ -111,9 +179,12 @@ namespace prbd_2324_a02.ViewModel
             }
             return !HasErrors;
         }
-
+        private bool ValidateTotalWeight() {
+            if (CalculTotalWeight() == 0)
+                AddError(nameof(TotalWeight), "You must check at least one participant !");
+            return !HasErrors;
+        }
         private bool ValidateAmount() {
-            //ClearErrors();
             double amount;
             
             if (double.TryParse(AmountOperation, out amount)) {
@@ -129,7 +200,6 @@ namespace prbd_2324_a02.ViewModel
             return !HasErrors;
         }
         private bool ValidateDate() {
-            //ClearErrors();
             if(!(SelectedDateTime >= new DateTime()) ||!(SelectedDateTime <= Tricount.CreateAtTricount))
                 AddError(nameof(SelectedDateTime), "Bad Date");
             return !HasErrors;
@@ -146,6 +216,7 @@ namespace prbd_2324_a02.ViewModel
         private bool CanAddOperation() {
             return Validate();
         }
+        
         
     }
 }
