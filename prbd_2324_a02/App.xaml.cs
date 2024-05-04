@@ -9,7 +9,8 @@ namespace prbd_2324_a02;
 
 public partial class App : ApplicationBase<User,PridContext> {
 
-    public enum Messages {
+    public enum Messages
+    {
         MSG_LOGIN,
         MSG_REFRESH_MESSAGES,
         MSG_LOGOUT,
@@ -17,10 +18,11 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_TITLETRICOUNT_CHANGED,
         MSG_DISPLAY_TRICOUNT,
         MSG_EDIT_TRICOUNT,
-        MSG_SIGNUP
-
+        MSG_SIGNUP,
+        MSG_USER_ADDED,
     }
 
+    
     public static PridContext Context { get; private set; } = new PridContext();
 
     public App() {
