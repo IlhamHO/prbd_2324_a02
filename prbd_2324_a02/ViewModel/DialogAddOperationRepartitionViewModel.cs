@@ -65,5 +65,14 @@ namespace prbd_2324_a02.ViewModel
             AmountParticipantVisibility = (Weight == 0) ? "Hidden" : "Visible";
             IsCheckedWeight = (Weight != 0);
         }
+
+        public void saveRepartition(int operationId) {
+            using (var context = new PridContext()) {
+                Repartition repartition = new Repartition(operationId, Participant.UserId, Weight);
+                context.Add(repartition);
+                context.SaveChanges();
+                RaisePropertyChanged();
+            }
+        }
     }
 }

@@ -119,16 +119,16 @@ namespace prbd_2324_a02.ViewModel
         //METHODE
         private void AddOperation() {
             using (var context = new PridContext()) {
-                Console.WriteLine("Je crée la nouvelle opération");
                 double amount;
                 double.TryParse(AmountOperation, out amount);
-                Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId,
-                    SelectedDateTime);
-                Console.WriteLine("La nouvelle opération : " + operation);
+                Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
                 context.Add(operation);
                 context.SaveChanges();
                 RaisePropertyChanged();
-                Console.WriteLine("je sauve l'opération...");
+                int operationId = operation.OperationId;
+                Participants.ToList().ForEach(p => {
+                    p.saveRepartition(operationId);
+                });
                 DialogResult = Tricount;
             }
         }
@@ -141,18 +141,15 @@ namespace prbd_2324_a02.ViewModel
         }
         private int CalculTotalWeight() {
             if (Participants == null) {
-                Console.WriteLine("Participants collection is null.");
                 return 0;                                               // Ou une autre valeur par défaut selon votre logique
             }
             var totalWeight = Participants.Select(p => p.Weight).Sum();
-            Console.WriteLine($"Total Weight = {totalWeight}");
             return totalWeight;
         }
         private void ApplyTemplate() {
             Template searchTemplate = Templates.FirstOrDefault(t => Equals(t.TitleTemplate, SelectedTemplate.TitleTemplate));
             if (searchTemplate != null) {
-                foreach (var participant in Participants)
-                {
+                foreach (var participant in Participants){
                     bool isFind = searchTemplate.Template_Items.Any(item => item.User.UserId == participant.Participant.UserId); // Vérifier si le participant a un item dans la liste des items
                     if (isFind) {
                         var item = searchTemplate.Template_Items.First(item => item.User.UserId == participant.Participant.UserId);
@@ -174,14 +171,12 @@ namespace prbd_2324_a02.ViewModel
             bool result = Participants.All(p => p.Weight == 1);
             bool result2 = TotalWeight == 0;
             return (!(result || result2));
-            //return (  );
         }
         private void AmountByTotalWeight() {
             double amount;
             if (double.TryParse(AmountOperation, out amount)) {
                 if(Participants != null)
                     Participants.ToList().ForEach(p => p.AmountByWeight = Math.Round(amount/TotalWeight,2));
-                Console.WriteLine("Je suis dans AmountByTotalWeight" + amount/TotalWeight);
             }
         }
         
