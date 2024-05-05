@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
@@ -10,6 +11,8 @@ namespace prbd_2324_a02.ViewModel
 {
     public class DialogAddOperationViewModel : DialogViewModelBase<Tricount, PridContext>
     {
+        public int OperationId { get; set; }
+        public string AddOrEdit { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; }
         private string _titleOperation;
@@ -55,7 +58,7 @@ namespace prbd_2324_a02.ViewModel
         }
         public ObservableCollectionFast<Template> Templates { get; } = new();
         public string TitleDialog {
-            get => "Add Opération by " + CurrentUser.FullName;
+            get => AddOrEdit + " Opération by " + CurrentUser.FullName;
         }
 
         private int _totalWeight;
@@ -65,7 +68,6 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private List<User> sortedParticipants;
-
         public List<User> SortedParticipants {
             get => sortedParticipants;
             set => SetProperty(ref sortedParticipants, value);
@@ -78,13 +80,14 @@ namespace prbd_2324_a02.ViewModel
         public ICommand SaveTemplateCommand { get; }
 
         //CONSTRUCTEUR
-        public DialogAddOperationViewModel(Tricount tricount, User currentUser) {
+        public DialogAddOperationViewModel(Tricount tricount, User currentUser, int operationId) {
             Tricount = tricount;
             CurrentUser = currentUser;
-            AmountOperation = "0,00 ";
-            SelectedDateTime = DateTime.Now;
-            Participants = new();
+            OperationId = operationId;
+            SelectedUser = CurrentUser;
             
+            Participants = new();
+
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {
@@ -96,15 +99,27 @@ namespace prbd_2324_a02.ViewModel
                     return RepartitionVM;
                 }));
             }
-            
+
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
-            sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
+            sortedTemplates.Insert(0, new Template { TitleTemplate = "--- Choice a templates ---" });
             Templates.RefreshFromModel(sortedTemplates);
             
-            SelectedTemplate = Templates[0];
-            SelectedUser = CurrentUser;
             TotalWeight = CalculTotalWeight();
-            
+
+            if (OperationId == 0) { 
+                AddOrEdit = "Add";
+                SelectedDateTime = DateTime.Now;
+                AmountOperation = "0,00";
+                SelectedTemplate = Templates[0];
+            } else {
+                var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
+                
+                AddOrEdit = "Edit";
+                SelectedDateTime = Operation.OperationDate;
+                AmountOperation = Operation.Amount.ToString();
+                TitleOperation = Operation.TitleOperation;
+                SelectedDateTime = Operation.OperationDate;
+            }
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
             TestCommand = new RelayCommand(Test);
@@ -160,9 +175,13 @@ namespace prbd_2324_a02.ViewModel
                 }
             }
         }
+
         private bool CanApplyTemplate() {
-            bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
-            return result;
+            if (SelectedTemplate != null) {
+                bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
+                return result;
+            }
+            return true;
         }
         private void SaveTemplate() {
             Console.WriteLine("Je sauve le template");
