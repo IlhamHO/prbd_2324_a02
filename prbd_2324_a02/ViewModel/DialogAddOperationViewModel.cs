@@ -133,19 +133,21 @@ namespace prbd_2324_a02.ViewModel
         
         //METHODE
         private void AddOperation() {
-            using (var context = new PridContext()) {
+           
                 double amount;
                 double.TryParse(AmountOperation, out amount);
                 Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
-                context.Add(operation);
-                context.SaveChanges();
+                Context.Add(operation);
+                Context.SaveChanges();
                 RaisePropertyChanged();
                 int operationId = operation.OperationId;
                 Participants.ToList().ForEach(p => {
                     p.saveRepartition(operationId);
                 });
                 DialogResult = Tricount;
-            }
+                
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+            
         }
         private void CancelAdd() {
             Console.WriteLine("J'abandonne l'add d'opération...");

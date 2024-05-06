@@ -67,12 +67,10 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public void saveRepartition(int operationId) {
-            using (var context = new PridContext()) {
                 Repartition repartition = new Repartition(operationId, Participant.UserId, Weight);
-                context.Add(repartition);
-                context.SaveChanges();
+                Context.Add(repartition);
+                Context.SaveChanges();
                 RaisePropertyChanged();
-            }
         }
     }
 }

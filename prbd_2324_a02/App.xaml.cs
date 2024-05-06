@@ -19,7 +19,7 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_DISPLAY_TRICOUNT,
         MSG_EDIT_TRICOUNT,
         MSG_SIGNUP,
-        MSG_USER_ADDED,
+        MSG_TRICOUNT_CHANGED
     }
 
     
