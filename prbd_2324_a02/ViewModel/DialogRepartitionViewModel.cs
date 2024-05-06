@@ -7,7 +7,7 @@ using Operation = prbd_2324_a02.Model.Operation;
 
 namespace prbd_2324_a02.ViewModel
 {
-    public class DialogAddOperationRepartitionViewModel : ViewModelCommon
+    public class DialogRepartitionViewModel : ViewModelCommon
     {
         //Propriétés
         public Repartition Repartition { get; set; }
@@ -47,7 +47,7 @@ namespace prbd_2324_a02.ViewModel
         public event Action<string> NotifyParent;
         
         //Constructeur
-        public DialogAddOperationRepartitionViewModel(User participant, Operation operation, bool isNew) {
+        public DialogRepartitionViewModel(User participant, Operation operation, bool isNew) {
             Repartition = new Repartition();
             IsNew = isNew;
             Participant = participant;

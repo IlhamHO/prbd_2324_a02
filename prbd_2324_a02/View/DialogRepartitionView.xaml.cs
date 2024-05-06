@@ -5,9 +5,9 @@ using System.Windows.Controls;
 
 namespace prbd_2324_a02.View
 {
-    public partial class DialogAddOperationRepartitionView : UserControlBase
+    public partial class DialogRepartitionView : UserControlBase
     {
-        public DialogAddOperationRepartitionView() {
+        public DialogRepartitionView() {
             InitializeComponent();
         }
     }
