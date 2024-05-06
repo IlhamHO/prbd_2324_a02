@@ -1,4 +1,5 @@
 ﻿using Azure;
+using Microsoft.EntityFrameworkCore;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
 using System.Windows.Input;
@@ -86,19 +87,21 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public void saveRepartition(int operationId) {
-            Repartition.OperationId = operationId;
-            Repartition.UserId = Participant.UserId;
-            Repartition.Weight = Weight;
-             
-            if (IsNew) {
-                Context.Add(Repartition);
-                Context.SaveChanges();
-                RaisePropertyChanged();
-            } else {
-                Context.SaveChanges();
-                RaisePropertyChanged();
-                Console.WriteLine("Repartiton : " + Repartition.Weight  + " ++++++++++++++++++++++++++");
+            Repartition existingRepartition = Context.Repartitions.FirstOrDefault(r => r.UserId == Participant.UserId && r.OperationId == operationId);
+
+            if (existingRepartition != null) {
+                Context.Entry(existingRepartition).State = EntityState.Deleted;
             }
+
+            Repartition newRepartition = new Repartition {
+                OperationId = operationId,
+                UserId = Participant.UserId,
+                Weight = Weight
+            };
+
+            Context.Add(newRepartition);
+            Context.SaveChanges();
+            RaisePropertyChanged();
         }
     }
 }

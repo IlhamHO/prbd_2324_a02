@@ -5,6 +5,7 @@ using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
 using System.Text.RegularExpressions;
+using System.Windows;
 
 
 namespace prbd_2324_a02.ViewModel
@@ -75,11 +76,14 @@ namespace prbd_2324_a02.ViewModel
         }
         public bool IsNew { get; set; }
 
+        public string DeleteIsVisible => DeleteIsVisibleButton();
+
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
         public ICommand TestCommand { get; }
         public ICommand ApplyTemplateCommand { get; }
         public ICommand SaveTemplateCommand { get; }
+        public ICommand DeleteOperationCommand { get; }
 
         //CONSTRUCTEUR
         public DialogAddOperationViewModel(Tricount tricount, User currentUser, int operationId, bool isNew) {
@@ -122,7 +126,7 @@ namespace prbd_2324_a02.ViewModel
                 //var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
                 
                 AddOrEdit = "Edit";
-                SelectedDateTime = Operation.OperationDate;
+                SelectedDateTime = DateTime.Now;
                 AmountOperation = Operation.Amount.ToString();
                 TitleOperation = Operation.TitleOperation;
                 SelectedDateTime = Operation.OperationDate;
@@ -132,6 +136,7 @@ namespace prbd_2324_a02.ViewModel
             TestCommand = new RelayCommand(Test);
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
             SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
+            DeleteOperationCommand = new RelayCommand(DeleteOperation);
         }
         
         public DialogAddOperationViewModel() {
@@ -175,6 +180,25 @@ namespace prbd_2324_a02.ViewModel
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
             
         }
+
+        private void DeleteOperation() {
+            Console.WriteLine("Je supprime cette opération...");
+            MessageBoxResult result = MessageBox.Show("Would you like really delete this opération ?", "Delete Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Console.WriteLine("Opération supprimée !");
+                Context.Operations.Remove(Operation);
+                Context.SaveChanges();
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+                DialogResult = null;
+            }
+            else
+            {
+                Console.WriteLine("Suppression annulée.");
+            }
+        }
+
         private void CancelAdd() {
             Console.WriteLine("J'abandonne l'add d'opération...");
             DialogResult = null;
@@ -202,6 +226,10 @@ namespace prbd_2324_a02.ViewModel
                     }
                 }
             }
+        }
+
+        private string DeleteIsVisibleButton() {
+            return IsNew ? "Collapsed" : "Visible";
         }
 
         private bool CanApplyTemplate() {

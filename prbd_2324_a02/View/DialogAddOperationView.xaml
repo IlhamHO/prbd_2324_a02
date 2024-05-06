@@ -80,6 +80,8 @@
         <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="Save ad New Template" Padding="0,2,0,2" Margin="15,5,15,5"
                 Command="{Binding SaveTemplateCommand}"/>
         <DockPanel Grid.Row="7" Grid.Column="1"  HorizontalAlignment="Right">
+            <Button Content="Delete" Command="{Binding DeleteOperationCommand}" Width="50" Margin="0,5,15,5" Padding="0,5,0,5"
+                    Visibility="{Binding DeleteIsVisible}"/>
             <Button Content="Add" Command="{Binding AddOperationCommand}" Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
             <Button Content="Cancel" Command="{Binding CancelAddOperationCommand}" Width="50" IsCancel="True" Margin="0,5,15,5"/>
             <Button Content="Test" Command="{Binding TestCommand}" Width="50" Margin="0,5,15,5" />
