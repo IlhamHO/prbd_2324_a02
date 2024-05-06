@@ -72,7 +72,7 @@
             <ListView x:Name="participants" BorderThickness="0" ItemsSource="{Binding Participants}">
                 <ListView.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:DialogAddOperationViewModel}">
-                        <vw:DialogAddOperationRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
+                        <vw:DialogRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
@@ -84,7 +84,6 @@
                     Visibility="{Binding DeleteIsVisible}"/>
             <Button Content="Add" Command="{Binding AddOperationCommand}" Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
             <Button Content="Cancel" Command="{Binding CancelAddOperationCommand}" Width="50" IsCancel="True" Margin="0,5,15,5"/>
-            <Button Content="Test" Command="{Binding TestCommand}" Width="50" Margin="0,5,15,5" />
         </DockPanel>
     </Grid>
     

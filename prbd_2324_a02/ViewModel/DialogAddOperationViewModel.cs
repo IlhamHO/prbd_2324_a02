@@ -1,10 +1,7 @@
-﻿using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using System.Collections.ObjectModel;
+﻿using Microsoft.EntityFrameworkCore;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
-using System.Text.RegularExpressions;
 using System.Windows;
 
 
@@ -53,8 +50,8 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
-        private ObservableCollectionFast<DialogAddOperationRepartitionViewModel> _participants;
-        public ObservableCollectionFast<DialogAddOperationRepartitionViewModel> Participants {
+        private ObservableCollectionFast<DialogRepartitionViewModel> _participants;
+        public ObservableCollectionFast<DialogRepartitionViewModel> Participants {
             get => _participants;
             set => SetProperty(ref _participants, value);
         }
@@ -102,7 +99,7 @@ namespace prbd_2324_a02.ViewModel
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {
-                    var RepartitionVM = new DialogAddOperationRepartitionViewModel(p , Operation, IsNew);              //---------------------------------- creation des de VM de la répartition
+                    var RepartitionVM = new DialogRepartitionViewModel(p , Operation, IsNew);              //---------------------------------- creation des de VM de la répartition
                     RepartitionVM.NotifyParent += message => {
                         TotalWeight = CalculTotalWeight();
                         AmountByTotalWeight();
@@ -133,14 +130,13 @@ namespace prbd_2324_a02.ViewModel
             }
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
-            TestCommand = new RelayCommand(Test);
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
             SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
             DeleteOperationCommand = new RelayCommand(DeleteOperation);
         }
         
         public DialogAddOperationViewModel() {
-            Participants = new ObservableCollectionFast<DialogAddOperationRepartitionViewModel>();
+            Participants = new ObservableCollectionFast<DialogRepartitionViewModel>();
         }
         
         //METHODE
@@ -153,7 +149,6 @@ namespace prbd_2324_a02.ViewModel
                 Operation.InitiatorId = SelectedUser.UserId;
                 Operation.TricountId = Tricount.TricountId;
                 Operation.OperationDate = SelectedDateTime;
-                //Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
                 
                 if (IsNew) {
                     Context.Add(Operation);
@@ -202,9 +197,6 @@ namespace prbd_2324_a02.ViewModel
         private void CancelAdd() {
             Console.WriteLine("J'abandonne l'add d'opération...");
             DialogResult = null;
-        }
-        private void Test() {
-            
         }
         private int CalculTotalWeight() {
             if (Participants == null) {
@@ -301,7 +293,5 @@ namespace prbd_2324_a02.ViewModel
         private bool CanAddOperation() {
             return Validate();
         }
-        
-        
     }
 }
