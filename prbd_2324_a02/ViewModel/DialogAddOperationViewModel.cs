@@ -150,16 +150,25 @@ namespace prbd_2324_a02.ViewModel
                 Operation.OperationDate = SelectedDateTime;
                 //Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
                 
-                if (OperationId == 0) {
+                if (IsNew) {
                     Context.Add(Operation);
                     Context.SaveChanges();
-                    
+                    int operationId = Operation.OperationId;
+                    Console.WriteLine("operationId " + operationId + "---------------------------------------------");
+                    Participants.ToList().ForEach(p => {
+                        p.saveRepartition(operationId);
+                    });
+                } else {
+                    Console.WriteLine("JE TESTE UN ENREGISTREMENT D'UN EXISTANT");
+                    Context.SaveChanges();
                     int operationId = Operation.OperationId;
                     Console.WriteLine("operationId " + operationId + "---------------------------------------------");
                     Participants.ToList().ForEach(p => {
                         p.saveRepartition(operationId);
                     });
                 }
+
+                Context.SaveChanges();
                 RaisePropertyChanged();
                 DialogResult = Tricount;
                 

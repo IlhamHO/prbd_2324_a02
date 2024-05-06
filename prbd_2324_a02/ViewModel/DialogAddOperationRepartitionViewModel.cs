@@ -9,6 +9,7 @@ namespace prbd_2324_a02.ViewModel
     public class DialogAddOperationRepartitionViewModel : ViewModelCommon
     {
         //Propriétés
+        public Repartition Repartition { get; set; }
         private User _participant;
         public User Participant {
             get => _participant;
@@ -46,6 +47,7 @@ namespace prbd_2324_a02.ViewModel
         
         //Constructeur
         public DialogAddOperationRepartitionViewModel(User participant, Operation operation, bool isNew) {
+            Repartition = new Repartition();
             IsNew = isNew;
             Participant = participant;
             Operation = operation;
@@ -79,10 +81,19 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public void saveRepartition(int operationId) {
-                Repartition repartition = new Repartition(operationId, Participant.UserId, Weight);
-                Context.Add(repartition);
+            Repartition.OperationId = operationId;
+            Repartition.UserId = Participant.UserId;
+            Repartition.Weight = Weight;
+             
+            if (IsNew) {
+                Context.Add(Repartition);
                 Context.SaveChanges();
                 RaisePropertyChanged();
+            } else {
+                Context.SaveChanges();
+                RaisePropertyChanged();
+                Console.WriteLine("Repartiton : " + Repartition.Weight  + " ++++++++++++++++++++++++++");
+            }
         }
     }
 }
