@@ -54,8 +54,13 @@ namespace prbd_2324_a02.ViewModel
             if(Participant != null && Operation.OperationId != 0 && Operation != null){
                 Console.WriteLine("Operation dans repartition : " + Operation.OperationId);
                 Console.WriteLine("Participant dans repartition : " + Participant.UserId);
-                Weight = Repartition.GetByKey(Operation.OperationId, Participant.UserId).Weight;
-                Console.WriteLine("le poids s'il existe est : " + Weight) ;
+                var repartition = Repartition.GetByKey(Operation.OperationId, Participant.UserId);
+                if(repartition != null) {
+                    Weight = repartition.Weight;
+                    Console.WriteLine("le poids s'il existe est : " + Weight) ;
+                } else {
+                    Weight = 1;
+                }
             } else {
                 Weight = 1;
             }
