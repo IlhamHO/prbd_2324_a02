@@ -32,10 +32,10 @@ namespace prbd_2324_a02.Model
         public static Repartition GetByKey(int operationId, int userId) {
             // Code pour récupérer la répartition correspondante à partir de l'operationId et de l'userId
             // Vous pouvez utiliser Entity Framework pour interroger votre base de données
-            using (var context = new PridContext()) {
-                return context.Repartitions
+            
+                return Context.Repartitions
                     .SingleOrDefault(r => r.OperationId == operationId && r.UserId == userId);
-            }
+            
         }
     }
 }

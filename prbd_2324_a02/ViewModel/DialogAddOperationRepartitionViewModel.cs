@@ -38,14 +38,26 @@ namespace prbd_2324_a02.ViewModel
             get => _amountParticipantVisibility;
             set => SetProperty(ref _amountParticipantVisibility, value);
         }
+        public bool IsNew { get; set; }
+        public Operation Operation { get; set; }
         public ICommand CheckedWeightCommand { get; }
         public ICommand UpDownCommand { get; }
         public event Action<string> NotifyParent;
         
         //Constructeur
-        public DialogAddOperationRepartitionViewModel(User participant) {
+        public DialogAddOperationRepartitionViewModel(User participant, Operation operation, bool isNew) {
+            IsNew = isNew;
             Participant = participant;
-            Weight = 1;
+            Operation = operation;
+            if(Participant != null && Operation.OperationId != 0 && Operation != null){
+                Console.WriteLine("Operation dans repartition : " + Operation.OperationId);
+                Console.WriteLine("Participant dans repartition : " + Participant.UserId);
+                Weight = Repartition.GetByKey(Operation.OperationId, Participant.UserId).Weight;
+                Console.WriteLine("le poids s'il existe est : " + Weight) ;
+            } else {
+                Weight = 1;
+            }
+
             IsCheckedWeight = true;
             AmountByWeight = 0.00;
             AmountParticipantVisibility = "Visible";

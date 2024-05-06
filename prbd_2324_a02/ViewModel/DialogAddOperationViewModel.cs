@@ -12,6 +12,7 @@ namespace prbd_2324_a02.ViewModel
     public class DialogAddOperationViewModel : DialogViewModelBase<Tricount, PridContext>
     {
         public int OperationId { get; set; }
+        public Operation Operation { get; set; }
         public string AddOrEdit { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; }
@@ -72,6 +73,7 @@ namespace prbd_2324_a02.ViewModel
             get => sortedParticipants;
             set => SetProperty(ref sortedParticipants, value);
         }
+        public bool IsNew { get; set; }
 
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
@@ -80,18 +82,23 @@ namespace prbd_2324_a02.ViewModel
         public ICommand SaveTemplateCommand { get; }
 
         //CONSTRUCTEUR
-        public DialogAddOperationViewModel(Tricount tricount, User currentUser, int operationId) {
+        public DialogAddOperationViewModel(Tricount tricount, User currentUser, int operationId, bool isNew) {
+            IsNew = isNew;
             Tricount = tricount;
+            Operation = new Operation();
             CurrentUser = currentUser;
             OperationId = operationId;
             SelectedUser = CurrentUser;
-            
+            if (operationId != 0) {
+                Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
+            }
+
             Participants = new();
 
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {
-                    var RepartitionVM = new DialogAddOperationRepartitionViewModel(p);
+                    var RepartitionVM = new DialogAddOperationRepartitionViewModel(p , Operation, IsNew);              //---------------------------------- creation des de VM de la répartition
                     RepartitionVM.NotifyParent += message => {
                         TotalWeight = CalculTotalWeight();
                         AmountByTotalWeight();
@@ -112,7 +119,7 @@ namespace prbd_2324_a02.ViewModel
                 AmountOperation = "0,00";
                 SelectedTemplate = Templates[0];
             } else {
-                var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
+                //var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
                 
                 AddOrEdit = "Edit";
                 SelectedDateTime = Operation.OperationDate;
@@ -136,14 +143,24 @@ namespace prbd_2324_a02.ViewModel
            
                 double amount;
                 double.TryParse(AmountOperation, out amount);
-                Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
-                Context.Add(operation);
-                Context.SaveChanges();
+                Operation.TitleOperation = TitleOperation;
+                Operation.Amount = amount;
+                Operation.InitiatorId = SelectedUser.UserId;
+                Operation.TricountId = Tricount.TricountId;
+                Operation.OperationDate = SelectedDateTime;
+                //Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId, SelectedDateTime);
+                
+                if (OperationId == 0) {
+                    Context.Add(Operation);
+                    Context.SaveChanges();
+                    
+                    int operationId = Operation.OperationId;
+                    Console.WriteLine("operationId " + operationId + "---------------------------------------------");
+                    Participants.ToList().ForEach(p => {
+                        p.saveRepartition(operationId);
+                    });
+                }
                 RaisePropertyChanged();
-                int operationId = operation.OperationId;
-                Participants.ToList().ForEach(p => {
-                    p.saveRepartition(operationId);
-                });
                 DialogResult = Tricount;
                 
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);

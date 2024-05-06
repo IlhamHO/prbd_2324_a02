@@ -102,7 +102,7 @@ namespace prbd_2324_a02.ViewModel
                 }
             });
             AddOperation = new RelayCommand(() => {
-                if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0) is Tricount tricount) {
+                if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0 , true) is Tricount tricount) {
                     Console.WriteLine(tricount.TitleTricount);
                 } else {
                     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
