@@ -20,14 +20,22 @@ namespace prbd_2324_a02.Model
         [Required, ForeignKey(nameof(Operation))]
         public int OperationId {  get; set; }
         public virtual Operation Operation { get; set; }
+        
+        public Repartition(){}
+
+        public Repartition(int operationId, int userId, int weight) {
+            UserId = userId;
+            OperationId = operationId;
+            Weight = weight;
+        }
 
         public static Repartition GetByKey(int operationId, int userId) {
             // Code pour récupérer la répartition correspondante à partir de l'operationId et de l'userId
             // Vous pouvez utiliser Entity Framework pour interroger votre base de données
-            using (var context = new PridContext()) {
-                return context.Repartitions
+            
+                return Context.Repartitions
                     .SingleOrDefault(r => r.OperationId == operationId && r.UserId == userId);
-            }
+            
         }
     }
 }

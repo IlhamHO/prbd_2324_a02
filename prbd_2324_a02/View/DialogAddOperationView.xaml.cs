@@ -8,9 +8,9 @@ namespace prbd_2324_a02.View
 {
     public partial class DialogAddOperationView
     {
-        public DialogAddOperationView(Tricount tricount, User currentUser) {
+        public DialogAddOperationView(Tricount tricount, User currentUser, int operationId, bool isNew) {
             InitializeComponent();
-            DataContext = new DialogAddOperationViewModel(tricount, currentUser);
+            DataContext = new DialogAddOperationViewModel(tricount, currentUser, operationId, isNew);
         }
     }
 }

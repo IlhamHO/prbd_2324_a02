@@ -1,15 +1,17 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Collections.ObjectModel;
 using System.Windows.Input;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
-using System.Text.RegularExpressions;
+using System.Windows;
 
 
 namespace prbd_2324_a02.ViewModel
 {
     public class DialogAddOperationViewModel : DialogViewModelBase<Tricount, PridContext>
     {
+        public int OperationId { get; set; }
+        public Operation Operation { get; set; }
+        public string AddOrEdit { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; }
         private string _titleOperation;
@@ -48,47 +50,56 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
-        private ObservableCollectionFast<DialogAddOperationRepartitionViewModel> _participants;
-        public ObservableCollectionFast<DialogAddOperationRepartitionViewModel> Participants {
+        private ObservableCollectionFast<DialogRepartitionViewModel> _participants;
+        public ObservableCollectionFast<DialogRepartitionViewModel> Participants {
             get => _participants;
             set => SetProperty(ref _participants, value);
         }
         public ObservableCollectionFast<Template> Templates { get; } = new();
         public string TitleDialog {
-            get => "Add Opération by " + CurrentUser.FullName;
+            get => AddOrEdit + " Opération by " + CurrentUser.FullName;
         }
 
         private int _totalWeight;
         public int TotalWeight {
             get => _totalWeight;
-            set => SetProperty(ref _totalWeight, value);
+            set => SetProperty(ref _totalWeight, value, () => ValidateTotalWeight());
         }
 
         private List<User> sortedParticipants;
-
         public List<User> SortedParticipants {
             get => sortedParticipants;
             set => SetProperty(ref sortedParticipants, value);
         }
+        public bool IsNew { get; set; }
+
+        public string DeleteIsVisible => DeleteIsVisibleButton();
 
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
         public ICommand TestCommand { get; }
         public ICommand ApplyTemplateCommand { get; }
         public ICommand SaveTemplateCommand { get; }
+        public ICommand DeleteOperationCommand { get; }
 
         //CONSTRUCTEUR
-        public DialogAddOperationViewModel(Tricount tricount, User currentUser) {
+        public DialogAddOperationViewModel(Tricount tricount, User currentUser, int operationId, bool isNew) {
+            IsNew = isNew;
             Tricount = tricount;
+            Operation = new Operation();
             CurrentUser = currentUser;
-            AmountOperation = "0,00 ";
-            SelectedDateTime = DateTime.Now;
+            OperationId = operationId;
+            SelectedUser = CurrentUser;
+            if (operationId != 0) {
+                Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
+            }
+
             Participants = new();
-            
+
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {
-                    var RepartitionVM = new DialogAddOperationRepartitionViewModel(p);
+                    var RepartitionVM = new DialogRepartitionViewModel(p , Operation, IsNew);              //---------------------------------- creation des de VM de la répartition
                     RepartitionVM.NotifyParent += message => {
                         TotalWeight = CalculTotalWeight();
                         AmountByTotalWeight();
@@ -96,62 +107,108 @@ namespace prbd_2324_a02.ViewModel
                     return RepartitionVM;
                 }));
             }
-            
+
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
-            sortedTemplates.Insert(0,new Template {TitleTemplate = "--- Choice a templates ---"});
+            sortedTemplates.Insert(0, new Template { TitleTemplate = "--- Choice a templates ---" });
             Templates.RefreshFromModel(sortedTemplates);
             
-            SelectedTemplate = Templates[0];
-            SelectedUser = CurrentUser;
             TotalWeight = CalculTotalWeight();
-            
+
+            if (OperationId == 0) { 
+                AddOrEdit = "Add";
+                SelectedDateTime = DateTime.Now;
+                AmountOperation = "0,00";
+                SelectedTemplate = Templates[0];
+            } else {
+                //var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
+                
+                AddOrEdit = "Edit";
+                SelectedDateTime = DateTime.Now;
+                AmountOperation = Operation.Amount.ToString();
+                TitleOperation = Operation.TitleOperation;
+                SelectedDateTime = Operation.OperationDate;
+            }
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
-            TestCommand = new RelayCommand(Test);
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
             SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
+            DeleteOperationCommand = new RelayCommand(DeleteOperation);
         }
         
         public DialogAddOperationViewModel() {
-            Participants = new ObservableCollectionFast<DialogAddOperationRepartitionViewModel>();
+            Participants = new ObservableCollectionFast<DialogRepartitionViewModel>();
         }
         
+        //METHODE
         private void AddOperation() {
-            using (var context = new PridContext()) {
-                Console.WriteLine("Je crée la nouvelle opération");
+           
                 double amount;
                 double.TryParse(AmountOperation, out amount);
-                Operation operation = new Operation(TitleOperation, amount, SelectedUser.UserId, Tricount.TricountId,
-                    SelectedDateTime);
-                Console.WriteLine("La nouvelle opération : " + operation);
-                context.Add(operation);
-                context.SaveChanges();
+                Operation.TitleOperation = TitleOperation;
+                Operation.Amount = amount;
+                Operation.InitiatorId = SelectedUser.UserId;
+                Operation.TricountId = Tricount.TricountId;
+                Operation.OperationDate = SelectedDateTime;
+                
+                if (IsNew) {
+                    Context.Add(Operation);
+                    Context.SaveChanges();
+                    int operationId = Operation.OperationId;
+                    Console.WriteLine("operationId " + operationId + "---------------------------------------------");
+                    Participants.ToList().ForEach(p => {
+                        p.saveRepartition(operationId);
+                    });
+                } else {
+                    Console.WriteLine("JE TESTE UN ENREGISTREMENT D'UN EXISTANT");
+                    Context.SaveChanges();
+                    int operationId = Operation.OperationId;
+                    Console.WriteLine("operationId " + operationId + "---------------------------------------------");
+                    Participants.ToList().ForEach(p => {
+                        p.saveRepartition(operationId);
+                    });
+                }
+
+                Context.SaveChanges();
                 RaisePropertyChanged();
-                Console.WriteLine("je sauve l'opération...");
                 DialogResult = Tricount;
+                
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+            
+        }
+
+        private void DeleteOperation() {
+            Console.WriteLine("Je supprime cette opération...");
+            MessageBoxResult result = MessageBox.Show("Would you like really delete this opération ?", "Delete Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                Console.WriteLine("Opération supprimée !");
+                Context.Operations.Remove(Operation);
+                Context.SaveChanges();
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+                DialogResult = null;
+            }
+            else
+            {
+                Console.WriteLine("Suppression annulée.");
             }
         }
+
         private void CancelAdd() {
             Console.WriteLine("J'abandonne l'add d'opération...");
             DialogResult = null;
         }
-        private void Test() {
-            
-        }
         private int CalculTotalWeight() {
             if (Participants == null) {
-                Console.WriteLine("Participants collection is null.");
                 return 0;                                               // Ou une autre valeur par défaut selon votre logique
             }
             var totalWeight = Participants.Select(p => p.Weight).Sum();
-            Console.WriteLine($"Total Weight = {totalWeight}");
             return totalWeight;
         }
         private void ApplyTemplate() {
             Template searchTemplate = Templates.FirstOrDefault(t => Equals(t.TitleTemplate, SelectedTemplate.TitleTemplate));
             if (searchTemplate != null) {
-                foreach (var participant in Participants)
-                {
+                foreach (var participant in Participants){
                     bool isFind = searchTemplate.Template_Items.Any(item => item.User.UserId == participant.Participant.UserId); // Vérifier si le participant a un item dans la liste des items
                     if (isFind) {
                         var item = searchTemplate.Template_Items.First(item => item.User.UserId == participant.Participant.UserId);
@@ -162,9 +219,17 @@ namespace prbd_2324_a02.ViewModel
                 }
             }
         }
+
+        private string DeleteIsVisibleButton() {
+            return IsNew ? "Collapsed" : "Visible";
+        }
+
         private bool CanApplyTemplate() {
-            bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
-            return result;
+            if (SelectedTemplate != null) {
+                bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
+                return result;
+            }
+            return true;
         }
         private void SaveTemplate() {
             Console.WriteLine("Je sauve le template");
@@ -173,14 +238,12 @@ namespace prbd_2324_a02.ViewModel
             bool result = Participants.All(p => p.Weight == 1);
             bool result2 = TotalWeight == 0;
             return (!(result || result2));
-            //return (  );
         }
         private void AmountByTotalWeight() {
             double amount;
             if (double.TryParse(AmountOperation, out amount)) {
                 if(Participants != null)
                     Participants.ToList().ForEach(p => p.AmountByWeight = Math.Round(amount/TotalWeight,2));
-                Console.WriteLine("Je suis dans AmountByTotalWeight" + amount/TotalWeight);
             }
         }
         
@@ -230,7 +293,5 @@ namespace prbd_2324_a02.ViewModel
         private bool CanAddOperation() {
             return Validate();
         }
-        
-        
     }
 }

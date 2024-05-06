@@ -1,4 +1,4 @@
-﻿<f:UserControlBase x:Class="prbd_2324_a02.View.DialogAddOperationRepartitionView"
+﻿<f:UserControlBase x:Class="prbd_2324_a02.View.DialogRepartitionView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,7 +8,7 @@
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:vw="clr-namespace:prbd_2324_a02.View"
-             d:DataContext="{d:DesignInstance vm:DialogAddOperationRepartitionViewModel}"
+             d:DataContext="{d:DesignInstance vm:DialogRepartitionViewModel}"
              mc:Ignorable="d"
              d:DesignHeight="30" d:DesignWidth="300">
     <Grid HorizontalAlignment="Right">

@@ -19,5 +19,8 @@ namespace prbd_2324_a02.Model
         public virtual Tricount TemplateTricount { get; set; }
         public virtual ICollection<Template_Item> Template_Items { get; set; } = new List<Template_Item>();
 
+        public override string ToString() {
+            return "Template Id : " + TemplateId + " Template Title : " + TitleTemplate;
+        }
     }
 }
