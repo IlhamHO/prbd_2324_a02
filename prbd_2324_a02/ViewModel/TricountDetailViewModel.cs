@@ -14,10 +14,15 @@ namespace prbd_2324_a02.ViewModel
     {
         //Attribut
         private Tricount _tricount;
+        
+
+        
         public Tricount Tricount {
             get => _tricount;
             set => SetProperty(ref _tricount, value);
         }
+       
+
         private bool _isNew;
         public bool IsNew {
             get => _isNew;
@@ -38,6 +43,7 @@ namespace prbd_2324_a02.ViewModel
         public string CreatorFullName {
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
+        
         public string CreateAtTricount {
             get => Tricount.CreateAtTricount != null
                 ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
@@ -54,20 +60,32 @@ namespace prbd_2324_a02.ViewModel
             get => _contentButton2;
             set => SetProperty(ref _contentButton2, value);
         }
-        private string _colorBGLeft;
-        public string ColorBGLeft {
+        //private string _colorBGLeft;
+        
+        /*public string ColorBGLeft {
             get => _colorBGLeft;
             set => SetProperty(ref _colorBGLeft, value);
-        }
+        }*/
         private string _colorBGRight;
         public string ColorBGRight {
             get => _colorBGRight;
             set => SetProperty(ref _colorBGRight, value);
         }
+        private List<Operation> _operations;
+        public List<Operation> Operations {
+            get => _operations;
+            set => SetProperty(ref _operations, value);
+
+        }
+      
+
+       
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
         public ICommand AddOperation { get; set; }
-        
+        public ICommand EditOperationCommand { get; set; }
+
+
         //Constructeur
         public TricountDetailViewModel(Tricount tricount, bool isNew, bool isEdit) {
             Tricount = tricount;
@@ -75,42 +93,47 @@ namespace prbd_2324_a02.ViewModel
             IsEdit = isEdit;
             ContentButton1 = ContentTextButton1();
             ContentButton2 = ContentTextButton2();
-            ColorBGLeft = ColorBackGroundLeft();
+            //ColorBGLeft = ColorBackGroundLeft();
             ColorBGRight = ColorBackGroundRight();
             Console.WriteLine("J'initialise avec IsNew = " + IsNew + " et avec IsEdit = " + IsEdit);
+            // Récupérer la liste des opérations associée au tricount
+            using (var context = new PridContext()) {
+                Operations = context.Operations.Where(op => op.TricountId == tricount.TricountId).ToList();
 
-            DetailViewButton1 = new RelayCommand(() => {
-                if (_contentButton1 == "Save") {
-                    Console.WriteLine("Je sauve les données en base de donnée.");
-                    IsNew = false;
-                    IsEdit = false;
-                    
-                }else if (ContentButton1 == "Edit") {
-                    IsEdit = true;
-                    IsNew = false;
-                }
-                ContentButton1 = ContentTextButton1();
-                ColorBGLeft = ColorBackGroundLeft();
-                ColorBGRight = ColorBackGroundRight();
-            });
-            DetailViewButton2 = new RelayCommand(() => {
-                if (_contentButton2 == "Delete") {
-                    Console.WriteLine("Je supprime le tricount de la db et je ferme la tabcontrol");
-                    
-                }else if (ContentButton1 == "Cancel") {
-                    Console.WriteLine("Je ferme la tabcontrol");
-                }
-            });
-            AddOperation = new RelayCommand(() => {
-                if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0 , true) is Tricount tricount) {
-                    Console.WriteLine(tricount.TitleTricount);
-                } 
-                // else {
-                //     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
-                // }
-            });
-            
-            RaisePropertyChanged();
+                DetailViewButton1 = new RelayCommand(() => {
+                    if (_contentButton1 == "Save") {
+                        Console.WriteLine("Je sauve les données en base de donnée.");
+                        IsNew = false;
+                        IsEdit = false;
+
+                    } else if (ContentButton1 == "Edit") {
+                        IsEdit = true;
+                        IsNew = false;
+                    }
+                    ContentButton1 = ContentTextButton1();
+                    //ColorBGLeft = ColorBackGroundLeft();
+                    ColorBGRight = ColorBackGroundRight();
+                });
+                DetailViewButton2 = new RelayCommand(() => {
+                    if (_contentButton2 == "Delete") {
+                        Console.WriteLine("Je supprime le tricount de la db et je ferme la tabcontrol");
+
+                    } else if (ContentButton1 == "Cancel") {
+                        Console.WriteLine("Je ferme la tabcontrol");
+                    }
+                });
+                AddOperation = new RelayCommand(() => {
+                    if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0, true) is Tricount tricount) {
+                        Console.WriteLine(tricount.TitleTricount);
+                    }
+                    // else {
+                    //     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
+                    // }
+                });
+
+
+                RaisePropertyChanged();
+            }
         }
 
         private string ColorBackGroundLeft() {
@@ -136,7 +159,7 @@ namespace prbd_2324_a02.ViewModel
         private string ContentTextButton2() {
             return (IsEdit && IsNew) ? "Delete" : "Cancel";
         }
-        
+         
         
     }
 }
