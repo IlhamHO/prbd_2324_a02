@@ -40,6 +40,12 @@ namespace prbd_2324_a02.ViewModel
             get => _amountParticipantVisibility;
             set => SetProperty(ref _amountParticipantVisibility, value);
         }
+
+        private string _widthWeight;
+        public string WidthWeight {
+            get => _widthWeight;
+            set => SetProperty(ref _widthWeight, value);
+        }
         public bool IsNew { get; set; }
         public Operation Operation { get; set; }
         public ICommand CheckedWeightCommand { get; }
@@ -52,6 +58,7 @@ namespace prbd_2324_a02.ViewModel
             IsNew = isNew;
             Participant = participant;
             Operation = operation;
+            WidthWeight = "80";
             if(Participant != null && Operation.OperationId != 0 && Operation != null){
                 Console.WriteLine("Operation dans repartition : " + Operation.OperationId);
                 Console.WriteLine("Participant dans repartition : " + Participant.UserId);
@@ -86,6 +93,11 @@ namespace prbd_2324_a02.ViewModel
             IsCheckedWeight = (Weight != 0);
         }
 
+        public void WeightCollapse(bool value) {
+            AmountParticipantVisibility = (value) ? "Collapsed" : "Visible";
+            WidthWeight = (value) ? "Auto" : "80";
+        }
+
         public void saveRepartition(int operationId) {
             Repartition existingRepartition = Context.Repartitions.FirstOrDefault(r => r.UserId == Participant.UserId && r.OperationId == operationId);
 
@@ -102,6 +114,25 @@ namespace prbd_2324_a02.ViewModel
             Context.Add(newRepartition);
             Context.SaveChanges();
             RaisePropertyChanged();
+        }
+
+        public void saveTemplateItem(int templateId) {
+            Template_Item existingTemplateItem = Context.Template_Items.FirstOrDefault(t => t.UserId == Participant.UserId && t.TemplateId == templateId);
+
+            if (existingTemplateItem != null) {
+                Context.Entry(existingTemplateItem).State = EntityState.Deleted;
+            }
+
+            Template_Item newTemplateItem = new Template_Item() {
+                TemplateId = templateId,
+                UserId = Participant.UserId,
+                Weight = Weight
+            };
+
+            Context.Add(newTemplateItem);
+            Context.SaveChanges();
+            RaisePropertyChanged();
+            NotifyColleagues(App.Messages.MSG_TEMPLATE_CHANGED);
         }
     }
 }

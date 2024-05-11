@@ -72,12 +72,10 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref sortedParticipants, value);
         }
         public bool IsNew { get; set; }
-
         public string DeleteIsVisible => DeleteIsVisibleButton();
 
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
-        public ICommand TestCommand { get; }
         public ICommand ApplyTemplateCommand { get; }
         public ICommand SaveTemplateCommand { get; }
         public ICommand DeleteOperationCommand { get; }
@@ -120,8 +118,6 @@ namespace prbd_2324_a02.ViewModel
                 AmountOperation = "0,00";
                 SelectedTemplate = Templates[0];
             } else {
-                //var Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
-                
                 AddOrEdit = "Edit";
                 SelectedDateTime = DateTime.Now;
                 AmountOperation = Operation.Amount.ToString();
@@ -131,8 +127,22 @@ namespace prbd_2324_a02.ViewModel
             AddOperationCommand = new RelayCommand(AddOperation, CanAddOperation);
             CancelAddOperationCommand = new RelayCommand(CancelAdd);
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
-            SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
             DeleteOperationCommand = new RelayCommand(DeleteOperation);
+            
+            SaveTemplateCommand = new RelayCommand(() => {
+                    if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,Participants ,true)
+                        is Tricount tricount) {
+                        Console.WriteLine(tricount.TitleTricount);
+                    } else {
+                        
+                        MessageBox.Show("You cancelled Add Template", "Dialog Result");
+                    }
+                }
+                //SaveTemplate
+                
+                , CanSaveTemplate);
+            
+            Register(App.Messages.MSG_TEMPLATE_CHANGED , () => RaisePropertyChanged());
         }
         
         public DialogAddOperationViewModel() {
