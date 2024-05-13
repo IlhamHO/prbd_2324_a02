@@ -51,6 +51,7 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private void SaveTemplate() {
+            CollapseWeight(false);
             Template.TemplateTricountId = Tricount.TricountId;
             Template.TitleTemplate = TitleTemplate;
 
@@ -65,12 +66,19 @@ namespace prbd_2324_a02.ViewModel
             }
             Context.SaveChanges();
             RaisePropertyChanged();
+            NotifyColleagues(App.Messages.MSG_TEMPLATE_CHANGED);
             DialogResult = Tricount;
             
         }
 
-        private void Validate() {
-            
+        public override bool Validate() {
+            ClearErrors();
+            if(string.IsNullOrEmpty(TitleTemplate)) {
+                AddError(nameof(TitleTemplate), "Required");
+            }else if (TitleTemplate.Length < 3) {
+                AddError(nameof(TitleTemplate), "Lenght must be >= 3");
+            }
+            return !HasErrors;
         }
     }
 }

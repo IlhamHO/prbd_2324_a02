@@ -34,8 +34,9 @@
         <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="15,10,15,10">
             <ListView x:Name="participants" BorderThickness="0" ItemsSource="{Binding Participants}">
                 <ListView.ItemTemplate>
-                    <DataTemplate DataType="{x:Type vm:DialogAddOperationViewModel}">
+                    <DataTemplate>
                         <vw:DialogRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
+                        <!--<TextBlock Text="{Binding Participant}" IsEnabled="{Binding isValid, ElementName=uc}"/>--> 
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>

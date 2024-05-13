@@ -97,7 +97,7 @@ namespace prbd_2324_a02.ViewModel
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {
-                    var RepartitionVM = new DialogRepartitionViewModel(p , Operation, IsNew);              //---------------------------------- creation des de VM de la répartition
+                    var RepartitionVM = new DialogRepartitionViewModel(p , Operation, IsNew, 1);              //---------------------------------- creation des de VM de la répartition
                     RepartitionVM.NotifyParent += message => {
                         TotalWeight = CalculTotalWeight();
                         AmountByTotalWeight();
@@ -130,11 +130,12 @@ namespace prbd_2324_a02.ViewModel
             DeleteOperationCommand = new RelayCommand(DeleteOperation);
             
             SaveTemplateCommand = new RelayCommand(() => {
-                    if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,Participants ,true)
+                    var participantsCopy = new ObservableCollectionFast<DialogRepartitionViewModel>(Participants.Select(p => new DialogRepartitionViewModel(p.Participant, p.Operation, p.IsNew, p.Weight)));
+                    if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,participantsCopy ,true)
                         is Tricount tricount) {
+                        Templates.RefreshFromModel(tricount.Templates);
                         Console.WriteLine(tricount.TitleTricount);
                     } else {
-                        
                         MessageBox.Show("You cancelled Add Template", "Dialog Result");
                     }
                 }

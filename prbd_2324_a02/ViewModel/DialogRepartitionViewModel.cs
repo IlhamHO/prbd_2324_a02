@@ -53,24 +53,22 @@ namespace prbd_2324_a02.ViewModel
         public event Action<string> NotifyParent;
         
         //Constructeur
-        public DialogRepartitionViewModel(User participant, Operation operation, bool isNew) {
+        public DialogRepartitionViewModel(User participant, Operation operation, bool isNew, int weight) {
             Repartition = new Repartition();
             IsNew = isNew;
             Participant = participant;
             Operation = operation;
             WidthWeight = "80";
             if(Participant != null && Operation.OperationId != 0 && Operation != null){
-                Console.WriteLine("Operation dans repartition : " + Operation.OperationId);
-                Console.WriteLine("Participant dans repartition : " + Participant.UserId);
                 var repartition = Repartition.GetByKey(Operation.OperationId, Participant.UserId);
                 if(repartition != null) {
                     Weight = repartition.Weight;
                     Console.WriteLine("le poids s'il existe est : " + Weight) ;
                 } else {
-                    Weight = 1;
+                    Weight = weight;
                 }
             } else {
-                Weight = 1;
+                Weight = weight;
             }
 
             IsCheckedWeight = true;
