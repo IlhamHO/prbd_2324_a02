@@ -15,6 +15,7 @@ namespace prbd_2324_a02.ViewModel
         //Attribut
         private Tricount _tricount;
         
+        
 
         
         public Tricount Tricount {
@@ -43,7 +44,7 @@ namespace prbd_2324_a02.ViewModel
         public string CreatorFullName {
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
-        
+       
         public string CreateAtTricount {
             get => Tricount.CreateAtTricount != null
                 ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
@@ -77,8 +78,6 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _operations, value);
 
         }
-      
-
        
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
