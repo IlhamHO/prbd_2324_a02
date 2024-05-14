@@ -14,16 +14,36 @@ namespace prbd_2324_a02.ViewModel
     {
         //Attribut
         private Tricount _tricount;
-        
-        
-
-        
+      
+       
+       
         public Tricount Tricount {
             get => _tricount;
             set => SetProperty(ref _tricount, value);
         }
-       
+        public string TotalExpenses => TotalExpensesView(Tricount.Operations);
+        public string BalanceNbr => Balance(Tricount);
+        public string ExpensesNbr => Expenses(Tricount);
+      
+        private string TotalExpensesView(ICollection<Operation> collection) {
+            double total = collection.Sum(ope => ope.Amount);
+            return total.ToString("0.00") + " €";
+        }
 
+        private string Balance(Tricount tricount) {
+            var balance = CurrentUser.TricountBalance(tricount);
+            return balance.HasValue ? balance.Value.ToString("0.00") + " €" : "";
+        }
+
+        private string Payement(Tricount tricount) {
+            double payement = CurrentUser.TricountPayements(tricount);
+            return payement.ToString("0.00") + " €";
+        }
+
+        private string Expenses(Tricount tricount) {
+            double expense = CurrentUser.TricountExpenses(tricount);
+            return expense.ToString("0.00") + " €";
+        }
         private bool _isNew;
         public bool IsNew {
             get => _isNew;
@@ -75,10 +95,19 @@ namespace prbd_2324_a02.ViewModel
         private List<Operation> _operations;
         public List<Operation> Operations {
             get => _operations;
-            set => SetProperty(ref _operations, value);
-
+            set => SetProperty(ref _operations, value.OrderByDescending(op => op.OperationDate).ToList());
         }
-       
+        private List<User> _sortedParticipants;
+        public List<User> SortedParticipants {
+            get => _sortedParticipants;
+            set => SetProperty(ref _sortedParticipants, value);
+        }
+        private Tricount _balanceDecimal;
+        public Tricount BalanceDecimal {
+            get => _balanceDecimal;
+            set => SetProperty(ref _balanceDecimal, value);
+        }
+
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
         public ICommand AddOperation { get; set; }
@@ -95,9 +124,14 @@ namespace prbd_2324_a02.ViewModel
             //ColorBGLeft = ColorBackGroundLeft();
             ColorBGRight = ColorBackGroundRight();
             Console.WriteLine("J'initialise avec IsNew = " + IsNew + " et avec IsEdit = " + IsEdit);
+            //trier les participants du tricount par ordre alphabetique 
+            SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             // Récupérer la liste des opérations associée au tricount
             using (var context = new PridContext()) {
-                Operations = context.Operations.Where(op => op.TricountId == tricount.TricountId).ToList();
+                Operations = context.Operations
+                                   .Where(op => op.TricountId == tricount.TricountId)
+                                   .OrderByDescending(op => op.OperationDate) // Tri par date décroissante
+                                   .ToList();
 
                 DetailViewButton1 = new RelayCommand(() => {
                     if (_contentButton1 == "Save") {
@@ -158,7 +192,13 @@ namespace prbd_2324_a02.ViewModel
         private string ContentTextButton2() {
             return (IsEdit && IsNew) ? "Delete" : "Cancel";
         }
-         
-        
+        private decimal _maxAbsoluteBalance;
+        public decimal MaxAbsoluteBalance {
+            get => _maxAbsoluteBalance;
+            set => SetProperty(ref _maxAbsoluteBalance, value);
+        }
+       
+      
+
     }
 }
