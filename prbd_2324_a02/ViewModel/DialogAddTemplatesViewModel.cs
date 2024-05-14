@@ -18,7 +18,6 @@ namespace prbd_2324_a02.ViewModel
             get => _titleTemplate;
             set => SetProperty(ref _titleTemplate, value, () => Validate());
         }
-        
         public ICommand CancelAddTemplateCommand { get; set; }
         public ICommand SaveTemplateCommand { get; set; }
 
@@ -28,11 +27,11 @@ namespace prbd_2324_a02.ViewModel
             CurrentUser = currentUser;
             Participants = participants;
             Template = new Template();
-            TitleTemplate = "new title template";
+            TitleTemplate = "New Template";
             CollapseWeight(true);
 
             CancelAddTemplateCommand = new RelayCommand(CancelTemplateCommand);
-            SaveTemplateCommand = new RelayCommand(SaveTemplate);
+            SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
         }
 
         public DialogAddTemplatesViewModel() {}
@@ -71,12 +70,18 @@ namespace prbd_2324_a02.ViewModel
             
         }
 
+        private bool CanSaveTemplate() {
+            return !HasErrors;
+        }
+
         public override bool Validate() {
             ClearErrors();
             if(string.IsNullOrEmpty(TitleTemplate)) {
                 AddError(nameof(TitleTemplate), "Required");
             }else if (TitleTemplate.Length < 3) {
                 AddError(nameof(TitleTemplate), "Lenght must be >= 3");
+            }else if (TitleTemplate.Equals("New Template")) {
+                AddError(nameof(TitleTemplate), "Enter a new template name. ");
             }
             return !HasErrors;
         }

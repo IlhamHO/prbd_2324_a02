@@ -47,6 +47,7 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _widthWeight, value);
         }
         public bool IsNew { get; set; }
+        public bool IsNewTemplate { get; set; }
         public Operation Operation { get; set; }
         public ICommand CheckedWeightCommand { get; }
         public ICommand UpDownCommand { get; }
@@ -80,19 +81,23 @@ namespace prbd_2324_a02.ViewModel
                 UpDown();
             });
         }
+
+        public DialogRepartitionViewModel(User participant, Operation operation, bool isNew, int weight, bool isNewTemplate) : this(participant, operation, isNew, weight) {
+            IsNewTemplate = isNewTemplate;
+        }
         
         //Méthode
         private void CheckedWeightExecute() {
-            AmountParticipantVisibility = (Weight == 0) ? "Hidden" : "Visible";
+            AmountParticipantVisibility = (Weight == 0 || IsNewTemplate) ? "Hidden" : "Visible";
             Weight = (IsCheckedWeight) ? 1 : 0;
         }
         private void UpDown() {
-            AmountParticipantVisibility = (Weight == 0) ? "Hidden" : "Visible";
+            AmountParticipantVisibility = (Weight == 0 || IsNewTemplate) ? "Hidden" : "Visible";
             IsCheckedWeight = (Weight != 0);
         }
 
         public void WeightCollapse(bool value) {
-            AmountParticipantVisibility = (value) ? "Collapsed" : "Visible";
+            AmountParticipantVisibility = (value || IsNewTemplate) ? "Collapsed" : "Visible";
             WidthWeight = (value) ? "Auto" : "80";
         }
 

@@ -73,6 +73,7 @@ namespace prbd_2324_a02.ViewModel
         }
         public bool IsNew { get; set; }
         public string DeleteIsVisible => DeleteIsVisibleButton();
+        private string TitleDefault = "--- Choice a templates ---";
 
         public ICommand AddOperationCommand { get; }
         public ICommand CancelAddOperationCommand { get; }
@@ -107,7 +108,7 @@ namespace prbd_2324_a02.ViewModel
             }
 
             var sortedTemplates = Tricount.Templates.OrderBy(t => t.TitleTemplate).ToList();
-            sortedTemplates.Insert(0, new Template { TitleTemplate = "--- Choice a templates ---" });
+            sortedTemplates.Insert(0, new Template { TitleTemplate = TitleDefault });
             Templates.RefreshFromModel(sortedTemplates);
             
             TotalWeight = CalculTotalWeight();
@@ -130,11 +131,13 @@ namespace prbd_2324_a02.ViewModel
             DeleteOperationCommand = new RelayCommand(DeleteOperation);
             
             SaveTemplateCommand = new RelayCommand(() => {
-                    var participantsCopy = new ObservableCollectionFast<DialogRepartitionViewModel>(Participants.Select(p => new DialogRepartitionViewModel(p.Participant, p.Operation, p.IsNew, p.Weight)));
+                    var participantsCopy = new ObservableCollectionFast<DialogRepartitionViewModel>(Participants.Select(p => new DialogRepartitionViewModel(p.Participant, p.Operation, p.IsNew, p.Weight, true)));
                     if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,participantsCopy ,true)
                         is Tricount tricount) {
                         Templates.RefreshFromModel(tricount.Templates);
                         Console.WriteLine(tricount.TitleTricount);
+                        Templates.Insert(0, new Template { TitleTemplate = TitleDefault });
+                        SelectedTemplate = Templates[0];
                     } else {
                         MessageBox.Show("You cancelled Add Template", "Dialog Result");
                     }
@@ -229,6 +232,7 @@ namespace prbd_2324_a02.ViewModel
                     }
                 }
             }
+            SelectedTemplate = Templates[0];
         }
 
         private string DeleteIsVisibleButton() {
@@ -237,7 +241,7 @@ namespace prbd_2324_a02.ViewModel
 
         private bool CanApplyTemplate() {
             if (SelectedTemplate != null) {
-                bool result = SelectedTemplate.TitleTemplate != "--- Choice a templates ---";
+                bool result = SelectedTemplate.TitleTemplate != TitleDefault;
                 return result;
             }
             return true;
