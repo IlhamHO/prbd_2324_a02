@@ -9,13 +9,13 @@
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:vw="clr-namespace:prbd_2324_a02.View"
              mc:Ignorable="d"
-             Title="{Binding TitleDialog}" Height="400" Width="400"
+             Title="{Binding TitleDialog}" Height="480" Width="400"
              d:DataContext="{d:DesignInstance vm:DialogAddOperationViewModel}"
              WindowStartupLocation="CenterScreen">
     <Window.DataContext>
         <vm:DialogAddOperationViewModel/>
     </Window.DataContext>
-    <Grid>
+    <Grid Margin="10">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
@@ -30,31 +30,31 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Label Grid.Column="0" Grid.Row="0" VerticalAlignment="Center">Title: </Label>
-        <Label Grid.Column="0" Grid.Row="1" VerticalAlignment="Center">Amount: </Label>
-        <Label Grid.Column="0" Grid.Row="2" VerticalAlignment="Center">Initiator: </Label>
-        <Label Grid.Column="0" Grid.Row="3" VerticalAlignment="Center">Date: </Label>
-        <Label Grid.Column="0" Grid.Row="4" VerticalAlignment="Center">Template: </Label>
+        <Label Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Padding="10">Title: </Label>
+        <Label Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Padding="10">Amount: </Label>
+        <Label Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" Padding="10">Initiator: </Label>
+        <Label Grid.Column="0" Grid.Row="3" VerticalAlignment="Center" Padding="10">Date: </Label>
+        <Label Grid.Column="0" Grid.Row="4" VerticalAlignment="Center" Padding="10">Template: </Label>
         <TextBox x:Name="titleOperation" Grid.Column="1" Grid.Row="0" 
-                 Margin="0,5,15,5" 
                  Padding="2,2,2,2"
-                 Text="{Binding TitleOperation, UpdateSourceTrigger=PropertyChanged}"
-                 TextWrapping="Wrap"/>
+                 Text="{Binding TitleOperation, UpdateSourceTrigger=PropertyChanged}" 
+                 TextWrapping="Wrap" VerticalAlignment="Center"/>
         <TextBox x:Name="amount" Grid.Column="1" Grid.Row="1"
-                 Margin="0,5,15,5"
                  Padding="2,2,2,2"
                  Text="{Binding AmountOperation, UpdateSourceTrigger=PropertyChanged}"
-                 TextWrapping="Wrap"/>
-        <ComboBox x:Name="initiator" Grid.Column="1" Grid.Row="2" Margin="0,5,15,5"
+                 TextWrapping="Wrap" VerticalAlignment="Center"/>
+        <ComboBox x:Name="initiator" Grid.Column="1" Grid.Row="2" 
                   ItemsSource="{Binding SortedParticipants}"
                   DisplayMemberPath="FullName"
-                  SelectedItem="{Binding SelectedUser}"/>
-        <DatePicker x:Name="date" Grid.Column="1" Grid.Row="3" Margin="0,5,15,5"
+                  SelectedItem="{Binding SelectedUser}"
+                  VerticalAlignment="Center"/>
+        <DatePicker x:Name="date" Grid.Column="1" Grid.Row="3" 
                     SelectedDate="{Binding SelectedDateTime, UpdateSourceTrigger=PropertyChanged}"
                     DisplayDateStart="{Binding Tricount.CreateAtTricount }"
                     DisplayDateEnd="{x:Static sys:DateTime.Now}"
-                    FirstDayOfWeek="Monday"/>  
-        <Grid Grid.Row="4" Grid.Column="1" Margin="0,0,15,0">
+                    FirstDayOfWeek="Monday"
+                    VerticalAlignment="Center"/>  
+        <Grid Grid.Row="4" Grid.Column="1" >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -63,9 +63,9 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <ComboBox x:Name="template" Grid.Column="0" Grid.Row="4" Margin="0,5,15,5" 
-                      ItemsSource="{Binding Templates}"
+                      ItemsSource="{Binding Templates, UpdateSourceTrigger=PropertyChanged}"
                       DisplayMemberPath="TitleTemplate"
-                      SelectedItem="{Binding SelectedTemplate}"/>
+                      SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"/>
             <Button Grid.Column="1" Width="60" Height="22" Content="Apply" Command="{Binding ApplyTemplateCommand}"/>
         </Grid>
         <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="15,10,15,10">
