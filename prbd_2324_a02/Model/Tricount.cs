@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using PRBD_Framework;
 
 namespace prbd_2324_a02.Model
@@ -23,6 +24,7 @@ namespace prbd_2324_a02.Model
         public int CreatorUserId {  get; set; }
         [Required]
         public virtual User Creator { get; set; }
+        public decimal Balance { get; set; }
         public virtual ICollection<Operation> Operations { get; set; } = new HashSet<Operation>();
         public virtual ICollection<User>Participants { get; set; } = new HashSet<User>();
         public virtual ICollection<Template> Templates { get; set; } = new HashSet<Template>();
