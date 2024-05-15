@@ -58,7 +58,7 @@ public partial class App : ApplicationBase<User,PridContext> {
 
         PrepareDatabase();
         TestQueries();
-
+        
     }
 
     private void Signup() {

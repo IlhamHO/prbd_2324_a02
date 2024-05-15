@@ -48,7 +48,8 @@ namespace prbd_2324_a02.ViewModel
         //Méthodes
         private void ApplyFilterAction() {
             // SANS PRISE EN COMPTE DE LA CASSE
-            var query = from tricount in CurrentUser.OtherTricounts
+            var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
+            var query = from tricount in tricounts
                 where tricount.TitleTricount.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
                       tricount.Description.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
                       tricount.Operations.Any(o => o.TitleOperation.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0) ||

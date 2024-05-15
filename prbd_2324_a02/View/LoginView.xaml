@@ -56,7 +56,7 @@
             <Button x:Name="btnBenoit" Command="{Binding LoginDebug}" CommandParameter="Benoît" Content="Login as Benoit (User)" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" IsCancel="True" Margin="0,0,0,5"  DockPanel.Dock="Top"/>
             <Button x:Name="btnBoris" Command="{Binding LoginDebug}" CommandParameter="Boris" Content="Login as Boris (User)" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" IsCancel="True" Margin="0,0,0,5"  DockPanel.Dock="Top"/>
             <Button x:Name="btnXavier" Command="{Binding LoginDebug}" CommandParameter="Xavier" Content="Login as Xavier (User)" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" IsCancel="True" Margin="0,0,0,5"  DockPanel.Dock="Top"/>
-            <Button x:Name="btnAdmin" Command="{Binding LoginDebug}" CommandParameter="Administrator" Content="Login as Admin (Admin)" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" IsCancel="True" Margin="0,0,0,5" Click="btnCancel_Click" DockPanel.Dock="Top"/>
+            <Button x:Name="btnAdmin" Command="{Binding LoginDebug}" CommandParameter="Administrator" Content="Login as Admin (Admin)" HorizontalAlignment="Left" VerticalAlignment="Top" Width="200" IsCancel="True" Margin="0,0,0,5" DockPanel.Dock="Top"/>
         </DockPanel>
     </Grid>
 </f:WindowBase>

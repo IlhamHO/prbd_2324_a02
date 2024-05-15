@@ -51,6 +51,7 @@ namespace prbd_2324_a02.ViewModel
         private void DebugAction(object param) {
             Console.WriteLine("Le paramètre est : " + param?.ToString());
             var user = Context.Users.FirstOrDefault(u => u.FullName == param);
+            Console.WriteLine("Le user est : " + user + " ---------------------------------");
             if(user != null) {
                 NotifyColleagues(App.Messages.MSG_LOGIN, user);
             }
