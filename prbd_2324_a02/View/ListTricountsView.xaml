@@ -29,8 +29,7 @@
         </Grid>
         <StackPanel Grid.Row="1">
         <ListView x:Name="listView" ItemsSource="{Binding Tricounts}" Grid.Row="1" 
-                  BorderBrush="Transparent" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                  Background="Aqua">
+                  BorderBrush="Transparent" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel/>

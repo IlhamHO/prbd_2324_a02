@@ -18,7 +18,6 @@
     <!-- </i:Interaction.Triggers> -->
     <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220" Background="{Binding BackgroundColorCardView}">
         <StackPanel>
-            <Button Command="{Binding  DisplayTricountDetails}" Content="test"/>
             <TextBlock Text="{Binding TitleTricount}" FontSize="16" FontWeight="Bold" TextAlignment="Center"/>
             <TextBlock Text="{Binding Description}" FontSize="14" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,10"/>
             <Grid>

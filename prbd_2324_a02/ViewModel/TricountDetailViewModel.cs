@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using PRBD_Framework;
 using prbd_2324_a02.Model;
+using prbd_2324_a02.View;
 using System.Windows;
 using System.Windows.Input;
 
@@ -158,6 +159,8 @@ namespace prbd_2324_a02.ViewModel
                 AddOperation = new RelayCommand(() => {
                     if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0, true) is Tricount tricount) {
                         Console.WriteLine(tricount.TitleTricount);
+                        RefreshOperation();
+                        
                     }
                     // else {
                     //     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
@@ -167,6 +170,10 @@ namespace prbd_2324_a02.ViewModel
 
                 RaisePropertyChanged();
             }
+        }
+
+        private void RefreshOperation() {
+            Operations = Tricount.Operations.OrderBy(o => o.OperationDate ).ThenByDescending(o => o.OperationId).ToList();
         }
 
         private string ColorBackGroundLeft() {
