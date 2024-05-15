@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using PRBD_Framework;
 
 namespace prbd_2324_a02.Model
@@ -32,9 +33,7 @@ namespace prbd_2324_a02.Model
         public int TricountId {  get; set; }
         [Required]
         public virtual Tricount Tricount { get; set; }
-        public virtual ICollection<Repartition> Repartitions { get; set; }  = new HashSet<Repartition>();   
-
-        
+        public virtual ICollection<Repartition> Repartitions { get; set; }  = new HashSet<Repartition>();
 
         public Operation(string titleOperation,
                         double amount,
@@ -52,35 +51,18 @@ namespace prbd_2324_a02.Model
         }
         public Operation() { }
 
+        public string InitiatorFullName {
+            get {
+                using (var context = new PridContext()) {
+                    var initiator = context.Users.FirstOrDefault(u => u.UserId == InitiatorId);
+                    return initiator != null ? initiator.FullName : "Initiateur non défini";
+                }
+            }
+        }
+
         public override string ToString() {
             return "Title : " + TitleOperation + " / Amount : " + Amount + " / InitiatorId " + InitiatorId + " / TricountId : " + TricountId + " / operationDate : " + OperationDate;
         }
-        //calcul Balance
-        /*
-        public double ParticipantExpenses(User user) {
-            double myExpenses = 0.0;
-            ICollection<Operation> operationList = Tricount.Operations;
-            ICollection<User> participants = Tricount.Participants;
-
-            foreach (Operation operation in operationList) {
-                int sumRepatitionWeight = 0;
-                foreach (User participant in participants) {
-                    Repartition repartition = Repartition.GetByKey(operation.OperationId, participant.UserId);
-                    if (repartition == null)
-                        continue;
-                    sumRepatitionWeight += repartition.Weight;
-                }
-
-                Repartition userRepartition = Repartition.GetByKey(operation.OperationId, user.UserId);
-                if (userRepartition == null)
-                    continue;
-
-                double userWeight = userRepartition.Weight;
-                double userExpenseRatio = userWeight / sumRepatitionWeight;
-                myExpenses += operation.Amount * userExpenseRatio;
-            }
-
-            return myExpenses;
-        }*/
+      
     }
 }
