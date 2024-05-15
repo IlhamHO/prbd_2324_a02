@@ -35,7 +35,9 @@ namespace prbd_2324_a02.ViewModel
                 Console.WriteLine("New tricount"); 
             });
             DisplayTricountDetails = new RelayCommand<TricountCardViewModel>(vm => {
-                NotifyColleagues(App.Messages.MSG_DISPLAY_TRICOUNT, vm.Tricount);
+                if (vm?.Tricount != null) {
+                    NotifyColleagues(App.Messages.MSG_DISPLAY_TRICOUNT, vm.Tricount);
+                }
             });
             Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
                 ApplyFilterAction();

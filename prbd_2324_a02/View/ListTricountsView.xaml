@@ -8,7 +8,8 @@
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Name="uc1">
     <UserControl.DataContext>
         <vm:ListTricountViewModel x:Name="vm"/>
     </UserControl.DataContext>
@@ -26,13 +27,10 @@
             <TextBox Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" FontSize="14"/>
             <Button Content="Clear" Command="{Binding ClearFilter}" Grid.Column="1" Margin="10,0,0,0"/>
         </Grid>
-        <ListView x:Name="listView" ItemsSource="{Binding Tricounts}" Grid.Row="1" BorderBrush="Transparent" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-            <i:Interaction.Triggers>
-                <i:EventTrigger EventName="MouseDoubleClick">
-                    <i:InvokeCommandAction Command="{Binding DisplayTricountDetails}"
-                                CommandParameter="{Binding ElementName=listView, Path=SelectedItem}"/>
-                </i:EventTrigger>
-            </i:Interaction.Triggers>
+        <StackPanel Grid.Row="1">
+        <ListView x:Name="listView" ItemsSource="{Binding Tricounts}" Grid.Row="1" 
+                  BorderBrush="Transparent" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  Background="Aqua">
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel/>
@@ -44,6 +42,7 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        </StackPanel>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

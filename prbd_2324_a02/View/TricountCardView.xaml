@@ -3,14 +3,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
-             xmlns:local="clr-namespace:prbd_2324_a02.View"
+             xmlns:vw="clr-namespace:prbd_2324_a02.View"
              mc:Ignorable="d" 
              d:DataContext="{d:DesignInstance Type=vm:TricountCardViewModel, IsDesignTimeCreatable=False}"
-             d:DesignHeight="280" d:DesignWidth="220">
+             d:DesignHeight="280" d:DesignWidth="220"
+             MouseDoubleClick="TricountCardView_OnMouseDoubleClick">
+    <!-- <i:Interaction.Triggers> -->
+    <!--     <i:EventTrigger EventName="MouseDoubleClick"> -->
+    <!--         <i:InvokeCommandAction Command="{Binding  DisplayTricountDetails}"/> -->
+    <!--     </i:EventTrigger> -->
+    <!-- </i:Interaction.Triggers> -->
     <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220" Background="{Binding BackgroundColorCardView}">
         <StackPanel>
+            <Button Command="{Binding  DisplayTricountDetails}" Content="test"/>
             <TextBlock Text="{Binding TitleTricount}" FontSize="16" FontWeight="Bold" TextAlignment="Center"/>
             <TextBlock Text="{Binding Description}" FontSize="14" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,10"/>
             <Grid>
