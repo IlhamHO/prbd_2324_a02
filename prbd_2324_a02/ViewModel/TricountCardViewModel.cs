@@ -6,12 +6,15 @@ using System.Text;
 using System.Threading.Tasks;
 using prbd_2324_a02.Model;
 using PRBD_Framework;
+using System.Windows.Input;
 using Operation = prbd_2324_a02.Model.Operation;
 
 namespace prbd_2324_a02.ViewModel
 {
     public class TricountCardViewModel : ViewModelCommon
     {
+        public ICommand DisplayTricountDetails { get; set; }
+        
         private readonly Tricount _tricount;
         public Tricount Tricount {
             get => _tricount;
@@ -32,6 +35,11 @@ namespace prbd_2324_a02.ViewModel
         //Constructeur
     public TricountCardViewModel(Tricount tricount) {
         Tricount = tricount;
+        
+        DisplayTricountDetails = new RelayCommand(() => {
+            NotifyColleagues(App.Messages.MSG_DISPLAY_TRICOUNT, Tricount);
+        });
+
     }
         //Méthode
     private string NbrFriendsView(Tricount tricount) {

@@ -1,0 +1,17 @@
+﻿using prbd_2324_a02.Model;
+using prbd_2324_a02.ViewModel;
+using PRBD_Framework;
+using System.Windows.Controls;
+
+namespace prbd_2324_a02.View
+{
+    public partial class DialogAddTemplatesView
+    {
+        public DialogAddTemplatesView(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants, bool isNew) {
+            InitializeComponent();
+            DataContext = new DialogAddTemplatesViewModel(tricount, currentUser,participants, isNew);
+            titleTemplate.Focus();
+            
+        }
+    }
+}

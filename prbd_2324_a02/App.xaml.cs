@@ -19,7 +19,8 @@ public partial class App : ApplicationBase<User,PridContext> {
         MSG_DISPLAY_TRICOUNT,
         MSG_EDIT_TRICOUNT,
         MSG_SIGNUP,
-        MSG_TRICOUNT_CHANGED
+        MSG_TRICOUNT_CHANGED,
+        MSG_TEMPLATE_CHANGED
     }
 
     
@@ -57,7 +58,7 @@ public partial class App : ApplicationBase<User,PridContext> {
 
         PrepareDatabase();
         TestQueries();
-
+        
     }
 
     private void Signup() {

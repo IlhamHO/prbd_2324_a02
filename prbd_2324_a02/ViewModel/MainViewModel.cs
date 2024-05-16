@@ -21,7 +21,7 @@ public class MainViewModel : ViewModelCommon
     public static string Title {
         get => $"Hey {CurrentUser?.FullName}";
     }
-    public string TextProvisoire => "Projet PRBD de Basma, Ilam et Bruno \n" + "Bonjour " + CurrentUser.FullName;
+ 
     protected override void OnRefreshData() {
         // pour plus tard
     }
