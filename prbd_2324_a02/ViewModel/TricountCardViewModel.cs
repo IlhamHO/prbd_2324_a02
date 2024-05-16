@@ -8,6 +8,7 @@ using prbd_2324_a02.Model;
 using PRBD_Framework;
 using System.Windows.Input;
 using Operation = prbd_2324_a02.Model.Operation;
+using System.Windows.Input;
 
 namespace prbd_2324_a02.ViewModel
 {
@@ -20,6 +21,7 @@ namespace prbd_2324_a02.ViewModel
             get => _tricount;
             private init => SetProperty(ref _tricount, value);
         }
+  
         public string TitleTricount => Tricount.TitleTricount;
         public string Description => string.IsNullOrEmpty(Tricount.Description) ? "No description" : Tricount.Description;
         public string CreatorFullName => Tricount.Creator.FullName;
