@@ -8,16 +8,15 @@ using prbd_2324_a02.Model;
 using prbd_2324_a02.View;
 using System.Windows;
 using System.Windows.Input;
-
 namespace prbd_2324_a02.ViewModel
 {
     public class TricountDetailViewModel : ViewModelCommon
     {
         //Attribut
         private Tricount _tricount;
-      
-       
-       
+
+
+
         public Tricount Tricount {
             get => _tricount;
             set => SetProperty(ref _tricount, value);
@@ -25,22 +24,19 @@ namespace prbd_2324_a02.ViewModel
         public string TotalExpenses => TotalExpensesView(Tricount.Operations);
         public string BalanceNbr => Balance(Tricount);
         public string ExpensesNbr => Expenses(Tricount);
-      
+
         private string TotalExpensesView(ICollection<Operation> collection) {
             double total = collection.Sum(ope => ope.Amount);
             return total.ToString("0.00") + " €";
         }
-
         private string Balance(Tricount tricount) {
             var balance = CurrentUser.TricountBalance(tricount);
             return balance.HasValue ? balance.Value.ToString("0.00") + " €" : "";
         }
-
         private string Payement(Tricount tricount) {
             double payement = CurrentUser.TricountPayements(tricount);
             return payement.ToString("0.00") + " €";
         }
-
         private string Expenses(Tricount tricount) {
             double expense = CurrentUser.TricountExpenses(tricount);
             return expense.ToString("0.00") + " €";
@@ -50,7 +46,6 @@ namespace prbd_2324_a02.ViewModel
             get => _isNew;
             set => SetProperty(ref _isNew, value);
         }
-
         private bool _isEdit;
         public bool IsEdit {
             get => _isEdit;
@@ -65,13 +60,12 @@ namespace prbd_2324_a02.ViewModel
         public string CreatorFullName {
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
-       
+
         public string CreateAtTricount {
             get => Tricount.CreateAtTricount != null
                 ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
-                : new DateTime().ToString("dd/MM/yyyy"); 
+                : new DateTime().ToString("dd/MM/yyyy");
         }
-
         private string _contentButton1;
         public string ContentButton1 {
             get => _contentButton1;
@@ -83,7 +77,7 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _contentButton2, value);
         }
         //private string _colorBGLeft;
-        
+
         /*public string ColorBGLeft {
             get => _colorBGLeft;
             set => SetProperty(ref _colorBGLeft, value);
@@ -108,13 +102,10 @@ namespace prbd_2324_a02.ViewModel
             get => _balanceDecimal;
             set => SetProperty(ref _balanceDecimal, value);
         }
-
         public ICommand DetailViewButton1 { get; set; }
         public ICommand DetailViewButton2 { get; set; }
         public ICommand AddOperation { get; set; }
         public ICommand EditOperationCommand { get; set; }
-
-
         //Constructeur
         public TricountDetailViewModel(Tricount tricount, bool isNew, bool isEdit) {
             Tricount = tricount;
@@ -133,13 +124,11 @@ namespace prbd_2324_a02.ViewModel
                                    .Where(op => op.TricountId == tricount.TricountId)
                                    .OrderByDescending(op => op.OperationDate) // Tri par date décroissante
                                    .ToList();
-
                 DetailViewButton1 = new RelayCommand(() => {
                     if (_contentButton1 == "Save") {
                         Console.WriteLine("Je sauve les données en base de donnée.");
                         IsNew = false;
                         IsEdit = false;
-
                     } else if (ContentButton1 == "Edit") {
                         IsEdit = true;
                         IsNew = false;
@@ -151,7 +140,6 @@ namespace prbd_2324_a02.ViewModel
                 DetailViewButton2 = new RelayCommand(() => {
                     if (_contentButton2 == "Delete") {
                         Console.WriteLine("Je supprime le tricount de la db et je ferme la tabcontrol");
-
                     } else if (ContentButton1 == "Cancel") {
                         Console.WriteLine("Je ferme la tabcontrol");
                     }
@@ -160,26 +148,21 @@ namespace prbd_2324_a02.ViewModel
                     if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0, true) is Tricount tricount) {
                         Console.WriteLine(tricount.TitleTricount);
                         RefreshOperation();
-                        
+
                     }
                     // else {
                     //     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
                     // }
                 });
-
-
                 RaisePropertyChanged();
             }
         }
-
         private void RefreshOperation() {
-            Operations = Tricount.Operations.OrderBy(o => o.OperationDate ).ThenByDescending(o => o.OperationId).ToList();
+            Operations = Tricount.Operations.OrderBy(o => o.OperationDate).ThenByDescending(o => o.OperationId).ToList();
         }
-
         private string ColorBackGroundLeft() {
             return (IsNew || IsEdit) ? "Aqua" : "Salmon";
         }
-
         private string ColorBackGroundRight() {
             string result;
             if (IsNew)
@@ -191,11 +174,9 @@ namespace prbd_2324_a02.ViewModel
             }
             return result;
         }
-
         private string ContentTextButton1() {
             return (IsEdit || IsNew) ? "Save" : "Edit";
         }
-
         private string ContentTextButton2() {
             return (IsEdit && IsNew) ? "Delete" : "Cancel";
         }
@@ -204,8 +185,8 @@ namespace prbd_2324_a02.ViewModel
             get => _maxAbsoluteBalance;
             set => SetProperty(ref _maxAbsoluteBalance, value);
         }
-       
-      
+
 
     }
 }
+
