@@ -21,16 +21,17 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="{Binding NumColumnBar}"  VerticalAlignment="Center">
-                <Rectangle  Width="{Binding BalanceLength}" Fill="{Binding BarColor}" 
-                            Height="20" HorizontalAlignment="{Binding AlignmentBalance}"/>
+                <Border  Width="{Binding BalanceLength}" Background="{Binding BarColor}" 
+                            HorizontalAlignment="{Binding AlignmentBalance}"
+                            Height="25" CornerRadius="5"/>
                 <TextBlock Text="{Binding ParticipantBalance}" 
                            Foreground="{Binding BalanceColor}" HorizontalAlignment="{Binding AlignmentBalance}" 
-                           FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
+                           FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="4"/>
             </Grid>
             <Grid Grid.Column="{Binding NumColumnFullName}"  VerticalAlignment="Center">
                 <TextBlock Text="{Binding FullName}"  Foreground="{Binding FullNameColor}" 
                            HorizontalAlignment="{Binding AlignmentFullName}"
-                FontSize="16" FontStyle="Italic"  VerticalAlignment="Center" Margin="10"/>
+                            FontSize="16" FontStyle="Italic"  VerticalAlignment="Center" Margin="10"/>
         </Grid>
     </Grid>
    </Border>

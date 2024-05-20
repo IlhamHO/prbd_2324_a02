@@ -155,6 +155,7 @@ namespace prbd_2324_a02.ViewModel
                         Console.WriteLine("Je ferme la tabcontrol");
                     }
                 });
+                /*
                 AddOperation = new RelayCommand(() => {
                     if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0, true) is Tricount tricount) {
                         Console.WriteLine(tricount.TitleTricount);
@@ -165,16 +166,17 @@ namespace prbd_2324_a02.ViewModel
                     //     MessageBox.Show("You cancelled Add Opération", "Dialog Result");
                     // }
                 });
+                */
                 RaisePropertyChanged();
             }
         }
-        
+        /*
         private void RefreshOperation() {
             // to review !!!!
             ListOperationsViewModel.RefreshOperation();
             //Operations = Tricount.Operations.OrderBy(o => o.OperationDate).ThenByDescending(o => o.OperationId).ToList();
         }
-        
+        */
         private string ColorBackGroundLeft() {
             return (IsNew || IsEdit) ? "Aqua" : "Salmon";
         }

@@ -21,12 +21,27 @@ namespace prbd_2324_a02.ViewModel
             get => _operations;
             set => SetProperty(ref _operations, value.OrderByDescending(op => op.OperationDate).ToList());
         }
+
+        public ICommand AddOperation { get; set; }
+
+        private ICommand _editOperationDC;
         
+        public ICommand EditOperationDC {
+            get {
+                if (_editOperationDC == null) {
+                    _editOperationDC = new RelayCommand<Operation>(EditOperationExecute);
+                }
+                return _editOperationDC;
+            }
+        }
+        
+        public ICommand EditOperationCommand { get; set; }
+
         public ListOperationsViewModel(Tricount tricount) {
             Tricount = tricount;
             LoadOperations();
-            //AddOperation = new RelayCommand(AddOperationExecute);
-            //EditOperationCommand = new RelayCommand<Operation>(EditOperationExecute);
+            AddOperation = new RelayCommand(AddOperationExcute);
+            EditOperationCommand = new RelayCommand<Operation>(EditOperationExecute);
         }
 
         private void LoadOperations() {
@@ -37,19 +52,24 @@ namespace prbd_2324_a02.ViewModel
                                     .ToList();
             }
         }
-        /*
-        private void AddOperationExecute() {
+
+        private void AddOperationExcute() {
             if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, 0, true) is Tricount tricount) {
                 RefreshOperation();
             }
         }
-        // a modifier  editOperation 
         
-        private void EditOperationExecute(Operation operation) {
-            AddOperationExecute();
-            RefreshOperation();
+        private void EditOperationExecute(object parameter) {
+            // a modifier  editOperation 
+            if (parameter != null && parameter is Operation selectedItem) {
+                Console.WriteLine($"J'ai cliqué sur : {selectedItem.TitleOperation} / {selectedItem.OperationId}");
+                if (App.ShowDialog<DialogAddOperationViewModel, Tricount, PridContext>(Tricount, CurrentUser, selectedItem.OperationId, false) is Tricount tricount) {
+                    Console.WriteLine(tricount.TitleTricount);
+                    RefreshOperation();
+                }
+            }
         }
-        */
+
         public void RefreshOperation() {
             Operations = Tricount.Operations.OrderBy(o => o.OperationDate).ThenByDescending(o => o.OperationId).ToList();
         }

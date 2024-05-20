@@ -14,6 +14,11 @@ namespace prbd_2324_a02.ViewModel
 {
     public class ParticipantViewModel : ViewModelCommon
     {
+        public static double MaxWidth {
+            get => 200.0;
+        }
+
+        private static double MinWidth = 65.0;
 
         public static double MaxBalance { get; set; }
 
@@ -33,7 +38,7 @@ namespace prbd_2324_a02.ViewModel
 
           public string ParticipantBalance => Balance(Tricount);
           
-          public string FullName => User.FullName;
+          public string FullName => GetFulName();
 
         public Brush BalanceColor => GetBalanceColor();
 
@@ -41,7 +46,7 @@ namespace prbd_2324_a02.ViewModel
 
         public double BalanceLength => GetBalanceLength();
 
-        public Brush FullNameColor => GetBarColor();
+        public Brush FullNameColor => GetFullNameColor();
 
         public int NumColumnBar => GetNumColumnBar();
 
@@ -59,7 +64,14 @@ namespace prbd_2324_a02.ViewModel
             User = user;
         }
 
-          //Méthode
+        
+        private string GetFulName() {
+            if (CurrentUser == User)
+                return User.FullName + " (me)";
+            return User.FullName; // Default color if balance is null
+        }
+
+        //Méthode
 
         private string Balance(Tricount tricount) {
             var balance = User.TricountBalance(tricount);
@@ -67,18 +79,21 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private Brush GetBalanceColor() {
+           /* 
             var balance = User.TricountBalance(Tricount);
             if (balance.HasValue) {
                 return balance.Value == 0 ? Brushes.Green : Brushes.White;
             }
+           */
             return Brushes.Black; // Default color if balance is null
         }
 
         private double GetBalanceLength() {
             var balance = User.TricountBalance(Tricount);
             if (balance.HasValue) {
-                double scale = MaxBalance / 100.0; 
-                return Math.Min(Math.Abs(balance.Value) * scale, MaxBalance);
+                double scale = Math.Abs(balance.Value) / MaxBalance;
+                if (scale != 0.0)
+                    return Math.Max(MaxWidth * scale, MinWidth);
             }
             return 0;
         }
@@ -91,6 +106,10 @@ namespace prbd_2324_a02.ViewModel
             return Brushes.Black;
         }
 
+        private Brush GetFullNameColor() {
+            return Brushes.Black;
+        }
+        
         private int GetNumColumnBar() {
             var balance = User.TricountBalance(Tricount);
             if (balance.HasValue) {
