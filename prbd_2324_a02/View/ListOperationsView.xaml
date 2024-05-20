@@ -6,6 +6,7 @@
        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
        xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
        xmlns:local="clr-namespace:prbd_2324_a02.View"
+       xmlns:vw="clr-namespace:prbd_2324_a02.View"
        xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
        mc:Ignorable="d"
        d:DataContext="{d:DesignInstance Type=vm:ListOperationsViewModel, IsDesignTimeCreatable=False}"
@@ -31,30 +32,7 @@
             </ListView.ItemContainerStyle>
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="2" Background="LightGray" CornerRadius="10" Width="400" Height="80">
-                        <Border.Effect>
-                            <DropShadowEffect Color="Black" Direction="270" ShadowDepth="4" Opacity="0.8"/>
-                        </Border.Effect>
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="auto"/>
-                                <RowDefinition Height="auto"/>
-                                <RowDefinition Height="auto"/>
-                                <RowDefinition Height="auto"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding TitleOperation}" Margin="5,0,5,0" FontWeight="Bold" TextAlignment="Left"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Amount, StringFormat={}{0:F2} €}" Margin="5,0,5,0" FontWeight="Bold" TextAlignment="Right"/>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OperationDate, StringFormat=dd/MM/yyyy}" Margin="5,0,5,0" TextAlignment="Right"/>
-                            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="5,0,5,0">
-                                <TextBlock Text="Paid By  "/>
-                                <TextBlock Text="{Binding InitiatorFullName}"/>
-                            </StackPanel>
-                        </Grid>
-                    </Border>
+                    <vw:OperationView/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

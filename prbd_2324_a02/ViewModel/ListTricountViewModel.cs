@@ -9,6 +9,7 @@ namespace prbd_2324_a02.ViewModel
     {
         //Propriétés
         private ObservableCollection<TricountCardViewModel> _tricounts;
+
         public ObservableCollection<TricountCardViewModel> Tricounts {
             get => _tricounts;
             set=> SetProperty(ref _tricounts, value);
@@ -21,7 +22,9 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public ICommand ClearFilter { get; set; }
+
         public ICommand NewTricount { get; set; }
+
         public ICommand DisplayTricountDetails { get; set; }
 
         //Constructeur

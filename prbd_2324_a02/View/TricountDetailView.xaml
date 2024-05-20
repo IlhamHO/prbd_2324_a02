@@ -39,14 +39,8 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <vw:ListOperationsView Grid.Column="0"/>
-            <ItemsControl Grid.Column="1" ItemsSource="{Binding SortedParticipants}" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding FullName}" Margin="5"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0"/>
+            <vw:ListParticipantView DataContext="{Binding ListParticipantViewModel}" Grid.Column="1"/>
         </Grid>
 
         <!-- Third row: Buttons -->

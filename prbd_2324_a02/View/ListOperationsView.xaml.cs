@@ -16,7 +16,7 @@ namespace prbd_2324_a02.View
 
         private void EditOperation_MouseDoubleClick(object sender, MouseButtonEventArgs e) {
             
-                (DataContext as ListOperationsViewModel).AddOperation.Execute(null);
+                //(DataContext as ListOperationsViewModel).AddOperation.Execute(null);
            
         }
     }
