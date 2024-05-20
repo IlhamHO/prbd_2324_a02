@@ -12,9 +12,13 @@
     d:DesignHeight="450" d:DesignWidth="800"
     x:Name="uc1">
 
-    <StackPanel Grid.Row="0">
-        <ListView x:Name="listView" ItemsSource="{Binding listParticipantVM}" Grid.Row="1" 
-           BorderBrush="Transparent" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+       
+        <ListView x:Name="listView" ItemsSource="{Binding listParticipantVM}" Grid.Row="0" 
+           BorderBrush="Transparent"  SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel/>
@@ -22,9 +26,9 @@
             </ListView.ItemsPanel>
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <vw:ParticipantView />
+                    <vw:ParticipantView/>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-    </StackPanel>
+    </Grid>
 </f:UserControlBase>

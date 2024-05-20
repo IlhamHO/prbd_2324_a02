@@ -14,7 +14,7 @@
     <!--     <i:EventTrigger EventName="MouseDoubleClick"> -->
     <!--         <i:InvokeCommandAction Command="{Binding  DisplayTricountDetails}"/> -->
     <!--     </i:EventTrigger> -->
-    <Border Margin="2" Background="Transparent"  Width="400" Height="40" VerticalAlignment="Center">
+    <Border Margin="2" Background="Transparent"  Width="400" Height="40" VerticalAlignment="Center" HorizontalAlignment="Center">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>

@@ -12,6 +12,7 @@ namespace prbd_2324_a02.ViewModel
         public int OperationId { get; set; }
         public Operation Operation { get; set; }
         public string AddOrEdit { get; set; }
+        public string labelButton { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; }
         private string _titleOperation;
@@ -42,6 +43,7 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private DateTime _selectedDateTime;
+
         public DateTime SelectedDateTime {
             get => _selectedDateTime;
             set {
@@ -51,11 +53,14 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private ObservableCollectionFast<DialogRepartitionViewModel> _participants;
+
         public ObservableCollectionFast<DialogRepartitionViewModel> Participants {
             get => _participants;
             set => SetProperty(ref _participants, value);
         }
+
         public ObservableCollectionFast<Template> Templates { get; } = new();
+
         public string TitleDialog {
             get => AddOrEdit + " Opération by " + CurrentUser.FullName;
         }
@@ -67,12 +72,15 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private List<User> sortedParticipants;
+
         public List<User> SortedParticipants {
             get => sortedParticipants;
             set => SetProperty(ref sortedParticipants, value);
         }
         public bool IsNew { get; set; }
+
         public string DeleteIsVisible => DeleteIsVisibleButton();
+
         private string TitleDefault = "--- Choice a templates ---";
 
         public ICommand AddOperationCommand { get; }
@@ -118,8 +126,10 @@ namespace prbd_2324_a02.ViewModel
                 SelectedDateTime = DateTime.Now;
                 AmountOperation = "0,00";
                 SelectedTemplate = Templates[0];
+                labelButton = "Add";
             } else {
                 AddOrEdit = "Edit";
+                labelButton = "Save";
                 SelectedDateTime = DateTime.Now;
                 AmountOperation = Operation.Amount.ToString();
                 TitleOperation = Operation.TitleOperation;
@@ -295,7 +305,6 @@ namespace prbd_2324_a02.ViewModel
                 AddError(nameof(SelectedDateTime), "Bad Date");
             return true;
         }
-
 
         public override bool Validate() {
             ClearErrors();

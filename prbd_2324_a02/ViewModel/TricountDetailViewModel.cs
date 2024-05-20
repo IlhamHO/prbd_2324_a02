@@ -65,12 +65,8 @@ namespace prbd_2324_a02.ViewModel
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
 
-        public string CreateAtTricount {
-            get => Tricount.CreateAtTricount != null
-                ? Tricount.CreateAtTricount.ToString("dd/MM/yyyy")
-                : new DateTime().ToString("dd/MM/yyyy");
-        }
-        
+        public string CreateAtTricount => Tricount.CreateAtTricount.ToString("on dd/MM/yyyy");
+
         private string _contentButton1;
         
         public string ContentButton1 {

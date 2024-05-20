@@ -101,7 +101,7 @@ namespace prbd_2324_a02.ViewModel
         private Brush GetBarColor() {
             var balance = User.TricountBalance(Tricount);
             if (balance.HasValue) {
-                return balance.Value >= 0 ? Brushes.Green : Brushes.Red;
+                return balance.Value >= 0 ? Brushes.LightGreen: Brushes.IndianRed;
             }
             return Brushes.Black;
         }
