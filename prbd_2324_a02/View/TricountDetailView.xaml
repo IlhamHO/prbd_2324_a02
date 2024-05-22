@@ -53,12 +53,9 @@
 
         <!-- Second row: ListView Operation-->
         <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0" />
-            <vw:ListParticipantBalanceView DataContext="{Binding ListParticipantBalanceViewModel}" Grid.Column="1"/>
+            <!-- <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0" /> -->
+            <!-- <vw:ListParticipantBalanceView DataContext="{Binding ListParticipantBalanceViewModel}" Grid.Column="1"/> -->
+            <vw:ViewTricountOperationBalanceView DataContext="{Binding ViewTricountOperationBalanceViewModel}"></vw:ViewTricountOperationBalanceView>
         </Grid>
 
         <!-- Third row: Buttons -->

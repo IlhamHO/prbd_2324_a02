@@ -114,11 +114,13 @@ namespace prbd_2324_a02.ViewModel
         public ListParticipantBalanceViewModel ListParticipantBalanceViewModel { get; private set; }
 
         public ListOperationsViewModel ListOperationsViewModel { get; private set; }
+        public ViewTricountOperationBalanceViewModel ViewTricountOperationBalanceViewModel { get; private set; }
 
         public TricountDetailViewModel(Tricount tricount, bool isNew, bool isEdit) {
             Tricount = tricount;
-            ListParticipantBalanceViewModel = new ListParticipantBalanceViewModel(tricount);
-            ListOperationsViewModel = new ListOperationsViewModel(tricount);
+            // ListParticipantBalanceViewModel = new ListParticipantBalanceViewModel(tricount);
+            // ListOperationsViewModel = new ListOperationsViewModel(tricount);
+            ViewTricountOperationBalanceViewModel = new ViewTricountOperationBalanceViewModel(Tricount);
 
             IsNew = isNew;
             IsEdit = isEdit;
