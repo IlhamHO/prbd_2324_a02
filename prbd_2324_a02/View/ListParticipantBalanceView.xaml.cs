@@ -21,9 +21,9 @@ namespace prbd_2324_a02.View
     /// <summary>
     /// Logique d'interaction pour ListTricounts.xaml
     /// </summary>
-    public partial class ListParticipantView : UserControlBase
+    public partial class ListParticipantBalanceView : UserControlBase
     {
-        public ListParticipantView()
+        public ListParticipantBalanceView()
         {
             InitializeComponent();
         }

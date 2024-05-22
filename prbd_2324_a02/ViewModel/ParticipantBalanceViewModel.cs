@@ -12,7 +12,7 @@ using System.Windows.Media;
 
 namespace prbd_2324_a02.ViewModel
 {
-    public class ParticipantViewModel : ViewModelCommon
+    public class ParticipantBalanceViewModel : ViewModelCommon
     {
         public static double MaxWidth {
             get => 200.0;
@@ -59,7 +59,7 @@ namespace prbd_2324_a02.ViewModel
 
 
         //Constructeur
-        public ParticipantViewModel(User user, Tricount tricount) {
+        public ParticipantBalanceViewModel(User user, Tricount tricount) {
             Tricount = tricount;
             User = user;
         }

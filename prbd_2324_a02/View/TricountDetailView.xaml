@@ -15,8 +15,8 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -35,7 +35,7 @@
         </Grid>
         <Grid Grid.Row="1" HorizontalAlignment="Center">
             <Grid.RowDefinitions>
-                <RowDefinition Height="20"/>
+                <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -57,8 +57,8 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0"/>
-            <vw:ListParticipantView DataContext="{Binding ListParticipantViewModel}" Grid.Column="1"/>
+            <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0" />
+            <vw:ListParticipantBalanceView DataContext="{Binding ListParticipantBalanceViewModel}" Grid.Column="1"/>
         </Grid>
 
         <!-- Third row: Buttons -->

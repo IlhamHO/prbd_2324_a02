@@ -5,7 +5,7 @@ using System.Windows.Input;
 
 namespace prbd_2324_a02.ViewModel
 {
-    public class ListParticipantViewModel : ViewModelCommon
+    public class ListParticipantBalanceViewModel : ViewModelCommon
     {
         //Propriétés
         private Tricount _tricount;
@@ -23,15 +23,15 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _sortedParticipants, value);
         }
 
-        private ICollection<ParticipantViewModel> _listParticipantVM;
-        public ICollection<ParticipantViewModel> ListParticipantVM {
+        private ICollection<ParticipantBalanceViewModel> _listParticipantVM;
+        public ICollection<ParticipantBalanceViewModel> ListParticipantVM {
             get => _listParticipantVM;
             private set => SetProperty(ref _listParticipantVM, value); 
         }
 
 
         //Constructeur
-        public ListParticipantViewModel(Tricount tricount) : base() {
+        public ListParticipantBalanceViewModel(Tricount tricount) : base() {
             
             Tricount = tricount;
             OnRefreshData();
@@ -46,16 +46,16 @@ namespace prbd_2324_a02.ViewModel
         protected override void OnRefreshData() {
             double MaxBalance = 0.0;
             SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
-            ListParticipantVM = new ObservableCollection<ParticipantViewModel>();
+            ListParticipantVM = new ObservableCollection<ParticipantBalanceViewModel>();
             Console.Clear();
             foreach (var participant in SortedParticipants) {
-                var ParticipantViewModel = new ParticipantViewModel(participant, Tricount);
-                ListParticipantVM.Add((ParticipantViewModel)ParticipantViewModel);
+                var ParticipantViewModel = new ParticipantBalanceViewModel(participant, Tricount);
+                ListParticipantVM.Add((ParticipantBalanceViewModel)ParticipantViewModel);
                 Console.WriteLine("ParticipantViewModel " + ParticipantViewModel.FullName);
                 if (MaxBalance < Math.Abs((double)participant.TricountBalance(Tricount)))
                     MaxBalance = Math.Abs((double)participant.TricountBalance(Tricount));
             }
-            ParticipantViewModel.MaxBalance = MaxBalance;
+            ParticipantBalanceViewModel.MaxBalance = MaxBalance;
         }
 
     }   
