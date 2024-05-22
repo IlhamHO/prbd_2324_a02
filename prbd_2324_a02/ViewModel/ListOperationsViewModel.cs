@@ -49,6 +49,7 @@ namespace prbd_2324_a02.ViewModel
                 Operations = context.Operations
                                     .Where(op => op.TricountId == Tricount.TricountId)
                                     .OrderByDescending(op => op.OperationDate)
+                                    .ThenByDescending(o => o.OperationId)
                                     .ToList();
             }
         }

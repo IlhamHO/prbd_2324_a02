@@ -8,12 +8,12 @@ namespace prbd_2324_a02.ViewModel
     public class ListParticipantViewModel : ViewModelCommon
     {
         //Propriétés
-        private readonly Tricount _tricount;
+        private Tricount _tricount;
 
 
         public Tricount Tricount {
             get => _tricount;
-            private init => SetProperty(ref _tricount, value);
+            private set => SetProperty(ref _tricount, value);
         }
 
         private List<User> _sortedParticipants;
@@ -23,28 +23,40 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _sortedParticipants, value);
         }
 
-        public ICollection<ParticipantViewModel> listParticipantVM { get; private set; }
+        private ICollection<ParticipantViewModel> _listParticipantVM;
+        public ICollection<ParticipantViewModel> ListParticipantVM {
+            get => _listParticipantVM;
+            private set => SetProperty(ref _listParticipantVM, value); 
+        }
 
 
         //Constructeur
         public ListParticipantViewModel(Tricount tricount) : base() {
-            double MaxBalance=0.0;
+            
             Tricount = tricount;
-            SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
-            listParticipantVM = new ObservableCollection<ParticipantViewModel>();
-            Console.Clear();
-            foreach (var participant in SortedParticipants) {
-                var ParticipantViewModel = new ParticipantViewModel(participant, tricount);
-                listParticipantVM.Add((ParticipantViewModel)ParticipantViewModel);
-                Console.WriteLine("ParticipantViewModel " + ParticipantViewModel.FullName );
-                if (MaxBalance < Math.Abs((double)participant.TricountBalance(tricount)))
-                    MaxBalance = Math.Abs((double)participant.TricountBalance(tricount));
-            }
-            ParticipantViewModel.MaxBalance = MaxBalance;
+            OnRefreshData();
+            
+            Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
+                Tricount = tricount;
+                OnRefreshData();
+            });
         }
 
         //Méthodes
-        
+        protected override void OnRefreshData() {
+            double MaxBalance = 0.0;
+            SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
+            ListParticipantVM = new ObservableCollection<ParticipantViewModel>();
+            Console.Clear();
+            foreach (var participant in SortedParticipants) {
+                var ParticipantViewModel = new ParticipantViewModel(participant, Tricount);
+                ListParticipantVM.Add((ParticipantViewModel)ParticipantViewModel);
+                Console.WriteLine("ParticipantViewModel " + ParticipantViewModel.FullName);
+                if (MaxBalance < Math.Abs((double)participant.TricountBalance(Tricount)))
+                    MaxBalance = Math.Abs((double)participant.TricountBalance(Tricount));
+            }
+            ParticipantViewModel.MaxBalance = MaxBalance;
+        }
 
     }   
 }
