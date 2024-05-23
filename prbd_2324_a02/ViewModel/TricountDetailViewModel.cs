@@ -65,7 +65,7 @@ namespace prbd_2324_a02.ViewModel
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
 
-        public string CreateAtTricount => Tricount.CreateAtTricount.ToString("on dd/MM/yyyy");
+        public string CreateAtTricount => Tricount.CreateAtTricount.ToString("dd/MM/yyyy");
 
         private string _contentButton1;
         

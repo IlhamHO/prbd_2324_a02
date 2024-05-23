@@ -46,8 +46,9 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                 <TextBlock Grid.Row="1" >Create by</TextBlock>
-                <TextBlock Grid.Row="2" Text="{Binding CreatorFullName}" Margin="5,0,5,0"/>
-                <TextBlock Grid.Row="3" Text="{Binding CreateAtTricount}" Margin="0,0,5,0"/>
+                <TextBlock Grid.Row="2" Text="{Binding CreatorFullName}" FontWeight="Bold" Margin="5,0,5,0"/>
+                <TextBlock Grid.Row="3" >on</TextBlock> 
+                <TextBlock Grid.Row="4" Text="{Binding CreateAtTricount}" FontWeight="Bold" Margin="0,0,5,0"/>
             </StackPanel>
         </Grid>
 
