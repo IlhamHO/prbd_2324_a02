@@ -15,6 +15,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -32,25 +33,37 @@
             <TextBlock Grid.Column="2" Text=" - "/>
             <TextBlock Grid.Column="3" Text="{Binding Description}" FontSize="14" FontStyle="Italic" Margin="5,0,0,0"/>
         </Grid>
-
-        <!-- Second row: ListView and SortedParticipants -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" HorizontalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <vw:ListOperationsView Grid.Column="0"/>
-            <ItemsControl Grid.Column="1" ItemsSource="{Binding SortedParticipants}" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding FullName}" Margin="5"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Grid.Row="1" >Create by</TextBlock>
+                <TextBlock Grid.Row="2" Text="{Binding CreatorFullName}" FontWeight="Bold" Margin="5,0,5,0"/>
+                <TextBlock Grid.Row="3" >on</TextBlock> 
+                <TextBlock Grid.Row="4" Text="{Binding CreateAtTricount}" FontWeight="Bold" Margin="0,0,5,0"/>
+
+                
+
+            </StackPanel>
+        </Grid>
+
+        <!-- Second row: ListView Operation-->
+        <Grid Grid.Row="2">
+            <!-- <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0" /> -->
+            <!-- <vw:ListParticipantBalanceView DataContext="{Binding ListParticipantBalanceViewModel}" Grid.Column="1"/> -->
+            <vw:ViewTricountOperationBalanceView DataContext="{Binding ViewTricountOperationBalanceViewModel}"></vw:ViewTricountOperationBalanceView>
         </Grid>
 
         <!-- Third row: Buttons -->
-        <Grid Grid.Row="2" HorizontalAlignment="Right" Margin="10,0">
+        <Grid Grid.Row="3" HorizontalAlignment="Right" Margin="10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>

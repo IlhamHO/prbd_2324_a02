@@ -1,0 +1,34 @@
+﻿<f:UserControlBase x:Class="prbd_2324_a02.View.ListParticipantBalanceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:vw="clr-namespace:prbd_2324_a02.View"
+    xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
+    xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
+    mc:Ignorable="d" 
+    d:DataContext="{d:DesignInstance Type=vm:ListParticipantBalanceViewModel, IsDesignTimeCreatable=False}"
+    d:DesignHeight="450" d:DesignWidth="800"
+    x:Name="uc1">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+       
+        <ListView x:Name="listView" ItemsSource="{Binding ListParticipantVM}" Grid.Row="0" 
+           BorderBrush="Transparent"  SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" >
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel VerticalAlignment="Top"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <vw:ParticipantBalanceView VerticalAlignment="Top"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</f:UserControlBase>

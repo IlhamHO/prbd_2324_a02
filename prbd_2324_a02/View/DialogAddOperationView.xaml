@@ -82,7 +82,10 @@
         <DockPanel Grid.Row="7" Grid.Column="1"  HorizontalAlignment="Right">
             <Button Content="Delete" Command="{Binding DeleteOperationCommand}" Width="50" Margin="0,5,15,5" Padding="0,5,0,5"
                     Visibility="{Binding DeleteIsVisible}"/>
-            <Button Content="Add" Command="{Binding AddOperationCommand}" Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
+
+            <Button Content="{Binding labelButton}" Command="{Binding AddOperationCommand}"  
+                    Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
+          
             <Button Content="Cancel" Command="{Binding CancelAddOperationCommand}" Width="50" IsCancel="True" Margin="0,5,15,5"/>
         </DockPanel>
     </Grid>

@@ -100,6 +100,7 @@ public class User : EntityBase<PridContext>
         return value;
     }
     //la balnce de l'utilisateur
+    
     public double? MyBalance() {
 
         double? sumBalance = null;
