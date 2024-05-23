@@ -210,7 +210,7 @@ namespace prbd_2324_a02.ViewModel
                 Context.Operations.Remove(Operation);
                 Context.SaveChanges();
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
-                DialogResult = null;
+                DialogResult = Tricount;
             }
             else
             {

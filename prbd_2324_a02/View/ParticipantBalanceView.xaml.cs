@@ -5,9 +5,9 @@ using System.Windows.Input;
 
 namespace prbd_2324_a02.View
 {
-    public partial class ParticipantView : UserControlBase
+    public partial class ParticipantBalanceView : UserControlBase
     {
-        public ParticipantView()
+        public ParticipantBalanceView()
         {
             InitializeComponent();
             

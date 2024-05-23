@@ -244,7 +244,7 @@ public class PridContext : DbContextBase
                 },
                 new Operation {
                     OperationId = 3,
-                    TitleOperation = "Grosses courses LIDL\r\n",
+                    TitleOperation = "Grosses courses LIDL",
                     TricountId = 4,
                     Amount = 212.45,
                     OperationDate = DateTime.Parse("2023-10-13"),
@@ -260,7 +260,7 @@ public class PridContext : DbContextBase
                 },
                 new Operation {
                     OperationId = 5,
-                    TitleOperation = "Boucherie\r\n",
+                    TitleOperation = "Boucherie",
                     TricountId = 4,
                     Amount = 25.5,
                     OperationDate = DateTime.Parse("2023-10-26"),
@@ -308,7 +308,7 @@ public class PridContext : DbContextBase
                 },
                 new Operation {
                     OperationId = 11,
-                    TitleOperation = "Décathlon\r\n",
+                    TitleOperation = "Décathlon",
                     TricountId = 6,
                     Amount = 199.99,
                     OperationDate = DateTime.Parse("2023-07-01"),

@@ -18,7 +18,7 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <ListView x:Name="listView" Grid.Row="0"  BorderBrush="Transparent" VerticalAlignment="Center" HorizontalAlignment="Center" ItemsSource="{Binding Operations}" SelectionMode="Single">
+        <ListView x:Name="listView" Grid.Row="0"  BorderBrush="Transparent" VerticalAlignment="Top"  HorizontalAlignment="Center" ItemsSource="{Binding Operations}" SelectionMode="Single">
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Vertical"/>
