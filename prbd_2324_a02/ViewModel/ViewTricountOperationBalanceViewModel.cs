@@ -20,5 +20,9 @@ namespace prbd_2324_a02.ViewModel
             ListParticipantBalanceViewModel = new ListParticipantBalanceViewModel(tricount);
             ListOperationsViewModel = new ListOperationsViewModel(tricount);
         }
+
+        public Tricount getCurrentTricount() {
+            return Tricount;
+        }
     }
 }
