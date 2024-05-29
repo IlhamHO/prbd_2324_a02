@@ -53,10 +53,12 @@ namespace prbd_2324_a02.Model
 
         public string InitiatorFullName {
             get {
-                using (var context = new PridContext()) {
-                    var initiator = context.Users.FirstOrDefault(u => u.UserId == InitiatorId);
-                    return initiator != null ? initiator.FullName : "Initiateur non défini";
-                }
+                var initiator = Context.Users.FirstOrDefault(u => u.UserId == InitiatorId);
+                return initiator != null ? initiator.FullName : "Initiateur non défini";
+                // using (var context = new PridContext()) {
+                //     var initiator = context.Users.FirstOrDefault(u => u.UserId == InitiatorId);
+                //     return initiator != null ? initiator.FullName : "Initiateur non défini";
+                // }
             }
         }
 

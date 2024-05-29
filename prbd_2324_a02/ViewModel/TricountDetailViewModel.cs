@@ -140,9 +140,9 @@ namespace prbd_2324_a02.ViewModel
             Console.WriteLine("Edit");
             return "";
         }
-        private string CancelTricountExecute() {
+        private void CancelTricountExecute() {
             Console.WriteLine("Cancel");
-            return "";
+            NotifyColleagues(App.Messages.MSG_CLOSE_TAB, Tricount.TitleTricount);
         }
         private string DeleteTricountExecute() {
             Console.WriteLine("Delete");

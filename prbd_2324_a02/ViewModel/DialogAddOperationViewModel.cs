@@ -140,21 +140,7 @@ namespace prbd_2324_a02.ViewModel
             ApplyTemplateCommand = new RelayCommand(ApplyTemplate, CanApplyTemplate);
             DeleteOperationCommand = new RelayCommand(DeleteOperation);
             
-            SaveTemplateCommand = new RelayCommand(() => {
-                    var participantsCopy = new ObservableCollectionFast<DialogRepartitionViewModel>(Participants.Select(p => new DialogRepartitionViewModel(p.Participant, p.Operation, p.IsNew, p.Weight, true)));
-                    if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,participantsCopy ,true)
-                        is Tricount tricount) {
-                        Templates.RefreshFromModel(tricount.Templates);
-                        Console.WriteLine(tricount.TitleTricount);
-                        Templates.Insert(0, new Template { TitleTemplate = TitleDefault });
-                        SelectedTemplate = Templates[0];
-                    } else {
-                        MessageBox.Show("You cancelled Add Template", "Dialog Result");
-                    }
-                }
-                //SaveTemplate
-                
-                , CanSaveTemplate);
+            SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
             
             Register(App.Messages.MSG_TEMPLATE_CHANGED , () => RaisePropertyChanged());
         }
@@ -258,6 +244,16 @@ namespace prbd_2324_a02.ViewModel
         }
         private void SaveTemplate() {
             Console.WriteLine("Je sauve le template");
+            var participantsCopy = new ObservableCollectionFast<DialogRepartitionViewModel>(Participants.Select(p => new DialogRepartitionViewModel(p.Participant, p.Operation, p.IsNew, p.Weight, true)));
+            if (App.ShowDialog<DialogAddTemplatesViewModel, Tricount, PridContext>(Tricount, CurrentUser,participantsCopy ,true)
+                is Tricount tricount) {
+                Templates.RefreshFromModel(tricount.Templates);
+                Console.WriteLine(tricount.TitleTricount);
+                Templates.Insert(0, new Template { TitleTemplate = TitleDefault });
+                SelectedTemplate = Templates[0];
+            } else {
+                MessageBox.Show("You cancelled Add Template", "Dialog Result");
+            }
         }
         private bool CanSaveTemplate() {
             bool result = Participants.All(p => p.Weight == 1);

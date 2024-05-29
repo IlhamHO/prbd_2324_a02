@@ -42,6 +42,7 @@ namespace prbd_2324_a02.ViewModel
             LoadOperations();
             AddOperation = new RelayCommand(AddOperationExcute);
             EditOperationCommand = new RelayCommand<Operation>(EditOperationExecute);
+            
         }
 
         private void LoadOperations() {

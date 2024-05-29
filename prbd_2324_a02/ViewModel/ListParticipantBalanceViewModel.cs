@@ -9,8 +9,7 @@ namespace prbd_2324_a02.ViewModel
     {
         //Propriétés
         private Tricount _tricount;
-
-
+        
         public Tricount Tricount {
             get => _tricount;
             private set => SetProperty(ref _tricount, value);
@@ -44,16 +43,13 @@ namespace prbd_2324_a02.ViewModel
 
         //Méthodes
         protected override void OnRefreshData() {
-
-
+            
             SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
-
 
             ListParticipantVM = new ObservableCollection<ParticipantBalanceViewModel>(
                 SortedParticipants.Select(participant => new ParticipantBalanceViewModel(participant, Tricount))
             );
-
-
+            
             var maxBalance = SortedParticipants
                 .Select(p => Math.Abs(p.TricountBalance(Tricount) ?? 0))
                 .DefaultIfEmpty(0)

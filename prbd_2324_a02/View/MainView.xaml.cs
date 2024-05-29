@@ -20,10 +20,17 @@ public partial class MainView : WindowBase
             tricount => DoDisplayTricount(tricount, false, false));
         Register<Tricount>(App.Messages.MSG_EDIT_TRICOUNT,
             tricount => DoDisplayTricount(tricount, false, true));
+        Register<string>(App.Messages.MSG_CLOSE_TAB, CloseTab);
     }
 
     //Méthode
 
+    private void CloseTab(string tag) {
+        var tab = tabControl.FindByTag(tag);
+        if (tab != null) {
+            tabControl.Items.Remove(tab);
+        }
+    }
     private void DoDisplayTricount(Tricount tricount, bool isNew, bool isEdit) {
         if (tricount != null) {
             OpenTab(isNew ? "<New Tricount>" : tricount.TitleTricount, tricount.TitleTricount, () => new TricountDetailView(tricount, isNew, isEdit));
@@ -56,6 +63,6 @@ public partial class MainView : WindowBase
     // Nécessaire pour pouvoir Dispose tous les UC et leur VM
     protected override void OnClosing(CancelEventArgs e) {
         base.OnClosing(e);
-        //tabControl.Dispose();    pour plus tard dans il y aura le uc du tabControl
+        tabControl.Dispose();    //pour plus tard dans il y aura le uc du tabControl
     }
 }
