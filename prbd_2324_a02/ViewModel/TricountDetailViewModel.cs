@@ -146,13 +146,14 @@ namespace prbd_2324_a02.ViewModel
         }
         private string DeleteTricountExecute() {
             Console.WriteLine("Delete");
-            MessageBoxResult result = MessageBox.Show("Would you like really delete this tricount ?", "Delete Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            MessageBoxResult result = MessageBox.Show("You are about to delete this tricount. \n Do you confirm ?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
                 Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
                 Context.Tricounts.Remove(tempTricount);
                 Context.SaveChanges();
                 Console.WriteLine("Tricount supprimée !");
+                
             }
             else
             {
