@@ -1,0 +1,46 @@
+﻿<f:UserControlBase x:Class="prbd_2324_a02.View.ParticipantListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
+        xmlns:local="clr-namespace:prbd_2324_a02.View"
+        xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
+        xmlns:vw="clr-namespace:prbd_2324_a02.View"
+        mc:Ignorable="d"
+        Height="200" Width="400">
+    <StackPanel Grid.Column="0">
+        <Label Content="Participants" FontSize="15" FontWeight="Bold"/>
+        <ListView ItemsSource="{Binding Participants}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <!-- TextBox displaying the item text -->
+                        <TextBlock Text="{Binding FullName}" Grid.Column="0" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
+                        <!-- Trash can icon -->
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Grid Grid.Row="1" VerticalAlignment="Center" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MinWidth="323"/>
+                <!-- Colonne pour les participants -->
+                <ColumnDefinition/>
+                <!-- Colonne pour les templates -->
+            </Grid.ColumnDefinitions>
+            <ComboBox Grid.Column="0">
+                <ComboBoxItem Content="{Binding Participants}"/>
+            </ComboBox>
+            <Button Content="Add" Grid.Column="1" Margin="5,0,0,0"></Button>
+        </Grid>
+        <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="Add My Self" Margin="20,10,5,0"  Command="{Binding AddCreator}" ></Button>
+            <Button Content="Add Everybody" Margin="5,10,20,0"/>
+        </StackPanel>
+    </StackPanel>
+</f:UserControlBase>

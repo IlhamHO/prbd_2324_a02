@@ -13,6 +13,13 @@ namespace prbd_2324_a02.ViewModel
     public class TricountDetailViewModel : ViewModelCommon
     {
         //Attribut
+        private bool _editMode;
+        public bool EditMode {
+            get => _editMode;
+            set => SetProperty(ref _editMode, value);
+        }
+        public TricountEditViewModel TricountEditVm { get; }
+
         private Tricount _tricount;
 
         public Tricount Tricount {
@@ -98,7 +105,10 @@ namespace prbd_2324_a02.ViewModel
         public TricountDetailViewModel(Tricount tricount, bool isNew, bool isEdit) {
             Tricount = tricount;
             ViewTricountOperationBalanceViewModel = new ViewTricountOperationBalanceViewModel(Tricount);
-
+            TricountEditVm = new TricountEditViewModel(tricount, isNew);
+            TricountEditVm.EditModeChanged += mode => EditMode = mode;
+            TricountEditVm.ValueChanged += () => {
+            };
             IsNew = isNew;
             IsEdit = isEdit;
 
@@ -199,6 +209,13 @@ namespace prbd_2324_a02.ViewModel
             var balance = CurrentUser.TricountBalance(tricount);
             return balance.HasValue ? balance.Value.ToString("0.00") + " €" : "";
         }
+
+        public override void Dispose() {
+            ViewTricountOperationBalanceViewModel.Dispose();
+            TricountEditVm.Dispose();
+            base.Dispose();
+        }
+
 
 
     }
