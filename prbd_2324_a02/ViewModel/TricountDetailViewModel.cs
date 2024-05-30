@@ -54,46 +54,45 @@ namespace prbd_2324_a02.ViewModel
         }
         
         private bool _isEdit;
-       
         public bool IsEdit {
             get => _isEdit;
             set => SetProperty(ref _isEdit, value);
         }
-       
         public string TitleTricount {
             get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "<New Tricount>" : Tricount.TitleTricount;
         }
-        
         public string Description {
             get => string.IsNullOrEmpty(Tricount.Description) ? "no description" : Tricount.Description;
         }
-        
         public string CreatorFullName {
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
-
         public string CreateAtTricount => Tricount.CreateAtTricount.ToString("dd/MM/yyyy");
 
         private string _colorBGRight;
-        
         public string ColorBGRight {
             get => _colorBGRight;
             set => SetProperty(ref _colorBGRight, value);
         }
         
         private Tricount _balanceDecimal;
-        
         public Tricount BalanceDecimal {
             get => _balanceDecimal;
             set => SetProperty(ref _balanceDecimal, value);
         }
-        
-        public ICommand DetailViewButton1 { get; set; }
-        
-        public ICommand DetailViewButton2 { get; set; }
+
+        private string _visibilityTricountEditView;
+        public string VisibilityTricountEditView {
+            get => _visibilityTricountEditView; 
+            set => SetProperty(ref _visibilityTricountEditView, value);
+        }
+        private string _visibilityTricountOperationBalanceView;
+        public string VisibilityTricountOperationBalanceView {
+            get => _visibilityTricountOperationBalanceView;
+            set => SetProperty(ref _visibilityTricountOperationBalanceView, value);
+        }
         
         public ICommand AddOperation { get; set; }
-        
         public ICommand EditTricountCommand { get; set; }
         public ICommand CancelTricountCommand { get; set; }
         public ICommand SaveTricountCommand { get; set; }
@@ -111,6 +110,8 @@ namespace prbd_2324_a02.ViewModel
             };
             IsNew = isNew;
             IsEdit = isEdit;
+            VisibilityTricountOperationBalanceView = "Visible";
+            VisibilityTricountEditView = "Collapsed";
 
             EditTricountCommand = new RelayCommand(() => {
                 EditTricountExecute();
@@ -124,19 +125,6 @@ namespace prbd_2324_a02.ViewModel
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
             });
-
-            // // Récupérer la liste des opérations associée au tricount
-            // using (var context = new PridContext()) {
-            //     
-            //     DetailViewButton1 = new RelayCommand(() => {
-            //         
-            //     });
-            //     DetailViewButton2 = new RelayCommand(() => {
-            //         
-            //     });
-            //     
-            //     RaisePropertyChanged();
-            // }
         }
         /*
         private void RefreshOperation() {
@@ -148,6 +136,8 @@ namespace prbd_2324_a02.ViewModel
         
         private string EditTricountExecute() {
             Console.WriteLine("Edit");
+            VisibilityTricountOperationBalanceView = "Collapsed";
+            VisibilityTricountEditView = "Visible";
             return "";
         }
         private void CancelTricountExecute() {
@@ -173,6 +163,8 @@ namespace prbd_2324_a02.ViewModel
         }
         private string SaveTricountExecute() {
             Console.WriteLine("Save");
+            VisibilityTricountOperationBalanceView = "Visible";
+            VisibilityTricountEditView = "Collapsed";
             return "";
         }
         
@@ -201,9 +193,6 @@ namespace prbd_2324_a02.ViewModel
         public string ParticipantBalance => Balance(Tricount);
         
         public string FullName => User.FullName;
-
-
-        //Constru
 
         private string Balance(Tricount tricount) {
             var balance = CurrentUser.TricountBalance(tricount);

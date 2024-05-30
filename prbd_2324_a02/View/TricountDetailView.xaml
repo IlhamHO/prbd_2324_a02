@@ -8,6 +8,8 @@
        xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
        xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
        xmlns:vw="clr-namespace:prbd_2324_a02.View"
+       xmlns:c="clr-namespace:CalcBinding;assembly=CalcBinding"
+       
        d:DataContext="{d:DesignInstance Type=vm:TricountDetailViewModel, IsDesignTimeCreatable=False}"
        mc:Ignorable="d"
        d:DesignHeight="450" d:DesignWidth="800"
@@ -50,20 +52,21 @@
                 <TextBlock Grid.Row="2" Text="{Binding CreatorFullName}" FontWeight="Bold" Margin="5,0,5,0"/>
                 <TextBlock Grid.Row="3" >on</TextBlock> 
                 <TextBlock Grid.Row="4" Text="{Binding CreateAtTricount}" FontWeight="Bold" Margin="0,0,5,0"/>
-
-                
-
             </StackPanel>
         </Grid>
 
         <!-- Second row: ListView Operation-->
         <Grid Grid.Row="2">
-            <!-- <vw:ListOperationsView DataContext="{Binding ListOperationsViewModel}" Grid.Column="0" /> -->
-            <!-- <vw:ListParticipantBalanceView DataContext="{Binding ListParticipantBalanceViewModel}" Grid.Column="1"/> -->
-            <vw:ViewTricountOperationBalanceView DataContext="{Binding ViewTricountOperationBalanceViewModel}" ></vw:ViewTricountOperationBalanceView>
-
+            <!-- ViewTricountOperationBalanceView -->
+            <vw:ViewTricountOperationBalanceView 
+                DataContext="{Binding ViewTricountOperationBalanceViewModel}" 
+                Visibility="{Binding DataContext.VisibilityTricountOperationBalanceView, 
+                RelativeSource={RelativeSource AncestorType=vw:TricountDetailView}}"/>            
             <!-- TricountEditView -->
-          <!--  <vw:TricountEditView  DataContext="{Binding EditTricountVm}" Visibility="{Binding DataContext.EditMode, ElementName=uc}" /> -->
+            <vw:TricountEditView  
+                DataContext="{Binding TricountEditVm }" 
+                Visibility="{Binding DataContext.VisibilityTricountEditView, 
+                RelativeSource={RelativeSource AncestorType=vw:TricountDetailView}}"/>
         </Grid>
 
         <!-- Third row: Buttons -->
@@ -74,10 +77,10 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Save" Command="{Binding SaveTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="Visible"/>
-            <Button Grid.Column="1" Content="Cancel" Command="{Binding CancelTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="Visible"/>
-            <Button Grid.Column="2" Content="Edit" Command="{Binding EditTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="Visible"/>
-            <Button Grid.Column="3" Content="Delete" Command="{Binding DeleteTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="Visible"/>
+            <Button Grid.Column="0" Content="Save" Command="{Binding SaveTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountEditView}"/>
+            <Button Grid.Column="1" Content="Cancel" Command="{Binding CancelTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountEditView}"/>
+            <Button Grid.Column="2" Content="Edit" Command="{Binding EditTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountOperationBalanceView}"/>
+            <Button Grid.Column="3" Content="Delete" Command="{Binding DeleteTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountOperationBalanceView}"/>
         </Grid>
     </Grid>
 </f:UserControlBase>
