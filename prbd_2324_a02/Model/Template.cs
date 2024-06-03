@@ -22,5 +22,13 @@ namespace prbd_2324_a02.Model
         public override string ToString() {
             return "Template Id : " + TemplateId + " Template Title : " + TitleTemplate;
         }
+
+        public void RemoveTemplateItems() {
+            var itemsToRemove = Template_Items.ToList();
+            foreach (var item in itemsToRemove) {
+                Context.Remove(item);
+            }
+            Template_Items.Clear();
+        }
     }
 }

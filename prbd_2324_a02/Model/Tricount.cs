@@ -41,6 +41,15 @@ namespace prbd_2324_a02.Model
         }
         public Tricount() {  }
 
+        public void RemoveTemplates() {
+            var itemsToRemove = Templates.ToList();
+            foreach (var item in itemsToRemove) {
+                item.RemoveTemplateItems();
+                Context.Remove(item);
+            }
+            Templates.Clear();
+        }
+
 
     }
 }

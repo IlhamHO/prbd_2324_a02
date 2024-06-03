@@ -13,6 +13,7 @@ namespace prbd_2324_a02.ViewModel
         public Operation Operation { get; set; }
         public string AddOrEdit { get; set; }
         public string labelButton { get; set; }
+       
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; }
         private string _titleOperation;

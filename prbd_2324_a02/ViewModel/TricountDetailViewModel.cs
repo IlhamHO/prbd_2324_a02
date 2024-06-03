@@ -150,10 +150,10 @@ namespace prbd_2324_a02.ViewModel
             if (result == MessageBoxResult.Yes)
             {
                 Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
+                tempTricount.RemoveTemplates();
                 Context.Tricounts.Remove(tempTricount);
                 Context.SaveChanges();
                 Console.WriteLine("Tricount supprimée !");
-                
             }
             else
             {
