@@ -20,6 +20,7 @@ namespace prbd_2324_a02.View
             if (viewModel != null) {
                 viewModel.RequestClose += OnRequestClose;
             }
+            viewModel.EditTricountExecute();
         }
 
         private void OnRequestClose() {

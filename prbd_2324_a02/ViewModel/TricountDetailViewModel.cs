@@ -137,7 +137,7 @@ namespace prbd_2324_a02.ViewModel
         }
         */
         
-        private string EditTricountExecute() {
+        public string EditTricountExecute() {
             Console.WriteLine("Edit");
             VisibilityTricountOperationBalanceView = "Collapsed";
             VisibilityTricountEditView = "Visible";
