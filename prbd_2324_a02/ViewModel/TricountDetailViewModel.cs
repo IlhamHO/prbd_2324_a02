@@ -82,6 +82,9 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private string _visibilityTricountEditView;
+
+        public event Action RequestClose;
+
         public string VisibilityTricountEditView {
             get => _visibilityTricountEditView; 
             set => SetProperty(ref _visibilityTricountEditView, value);
@@ -154,6 +157,8 @@ namespace prbd_2324_a02.ViewModel
                 Context.Tricounts.Remove(tempTricount);
                 Context.SaveChanges();
                 Console.WriteLine("Tricount supprimée !");
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+                RequestClose?.Invoke();
             }
             else
             {
