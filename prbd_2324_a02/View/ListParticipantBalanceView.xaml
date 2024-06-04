@@ -21,7 +21,7 @@
            BorderBrush="Transparent"  SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Top" >
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <StackPanel Orientation="Vertical"/>
+                    <WrapPanel VerticalAlignment="Top"/>
                 </ItemsPanelTemplate>
             </ListView.ItemsPanel>
             <ListView.ItemTemplate>
