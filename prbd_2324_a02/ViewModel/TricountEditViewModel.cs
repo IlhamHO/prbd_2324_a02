@@ -12,26 +12,32 @@ namespace prbd_2324_a02.ViewModel
     public class TricountEditViewModel : ViewModelCommon
     {
         // Attribut
-        public event Action<bool> EditModeChanged;
-        public event Action ValueChanged;
+      //  public event Action<bool> EditModeChanged;
+      //  public event Action ValueChanged;
 
         public ObservableCollectionFast<User> Participants { get; set; } = new();
 
         public ObservableCollectionFast<User> AvailableUsers { get; set; } = new();
 
         public ObservableCollectionFast<Template> Templates { get; set; } = new();
-        public bool IsCreator { get; set; }
-
+   
         private User _selectedUser;
         public User SelectedUser {
             get => _selectedUser;
             set => SetProperty(ref _selectedUser, value);
         }
+        public string ListTemplateIsVisible => IsVisibleListViewTemplate();
 
         public ICommand AddParticipantCommand { get; set; }
         public ICommand AddMyselfCommand { get; set; }
         public ICommand AddEverybodyCommand { get; set; }
         public ICommand RemoveParticipantCommand { get; set; }
+        public ICommand AddTemplateCommand { get; set; }
+        private Template _newTemplate;
+        public Template NewTemplate {
+            get => _newTemplate;
+            set => SetProperty(ref _newTemplate, value);
+        }
         public Tricount Tricount { get; set; }
         private bool _isNew;
         public bool IsNew {
@@ -42,9 +48,10 @@ namespace prbd_2324_a02.ViewModel
         private string _titleTricount;
         public string TitleTricount {
             get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "" : Tricount.TitleTricount;
-            set {
-                SetProperty(ref _titleTricount, value, () => Validate());
-            }
+            set => SetProperty(ref _titleTricount, value, () => {
+                Tricount.TitleTricount = value;
+                Validate();
+            });
         }
 
         private string _description;
@@ -62,6 +69,13 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
+        private ObservableCollection<string> _displayParticipants;
+        public ObservableCollection<string> DisplayParticipants {
+            get => _displayParticipants;
+            set => SetProperty(ref _displayParticipants, value);
+        }
+
+
 
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
@@ -70,10 +84,18 @@ namespace prbd_2324_a02.ViewModel
             LoadParticipants();
             LoadAvailableUsers();
             LoadTemplates();
+            NewTemplate = new Template();
+        
             AddParticipantCommand = new RelayCommand(AddParticipant, CanAddParticipant);
             AddMyselfCommand = new RelayCommand(AddMyself, CanAddMyself);
             AddEverybodyCommand = new RelayCommand(AddEverybody, CanAddEverybody);
             RemoveParticipantCommand = new RelayCommand<User>(RemoveParticipant, CanRemoveParticipant);
+            AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
+        }
+        private bool _isCreator;
+        public bool IsCreator {
+            get => _isCreator;
+            set => SetProperty(ref _isCreator, value);
         }
 
         protected override void OnRefreshData() {
@@ -104,6 +126,9 @@ namespace prbd_2324_a02.ViewModel
                 AddError(nameof(TitleTricount), "required");
             } else if (IsTitleDuplicate(TitleTricount)) {
                 AddError(nameof(TitleTricount), "Title must be unique");
+            } else if(TitleTricount.Length < 3) {
+                AddError(nameof(TitleTricount), "Lenght must be >= 3");
+                
             }
             return !HasErrors;
         }
@@ -140,14 +165,22 @@ namespace prbd_2324_a02.ViewModel
                 // Afficher le créateur du Tricount s'il s'agit d'un nouveau Tricount
                 Participants.Clear();
                 User currentUser = CurrentUser;
+                IsCreator = true; // Définir le créateur comme true
                 Participants.Add(currentUser);
             } else {
                 // Afficher la liste des participants si c'est un Tricount à éditer
                 Participants.Clear();
                 foreach (var participant in Tricount.Participants) {
+                    // Définir IsCreator en fonction de si le participant est le créateur ou non
+                    if(participant.UserId == Tricount.CreatorUserId) {
+                        IsCreator = true; // Définir le créateur comme true
+                    }
                     Participants.Add(participant);
+
                 }
             }
+        
+            
             /*
             Participants.Clear();
             foreach (var participant in Tricount.Participants) {
@@ -158,7 +191,7 @@ namespace prbd_2324_a02.ViewModel
             }
             */
         }
-
+    
         private void LoadAvailableUsers() {
             AvailableUsers.Clear();
             var allUsers = Context.Users.ToList();
@@ -222,9 +255,23 @@ namespace prbd_2324_a02.ViewModel
             return Tricount.Operations.Any(o => o.InitiatorId == user.UserId);
         }
 
+        private void AddTemplate() {
+            if (NewTemplate != null && !string.IsNullOrWhiteSpace(NewTemplate.TitleTemplate)) {
+                Templates.Add(NewTemplate);
+                Tricount.Templates.Add(NewTemplate);
+                NewTemplate = new Template();  // Reset the new template
+            }
+        }
+
+        private bool CanAddTemplate() {
+            return IsNew ? false : true; 
+        }
+
+        private string IsVisibleListViewTemplate() {
+            return IsNew ? "Collapsed" : "Visible";
+        }
+
+
     }
-
-
-
 
 }

@@ -108,9 +108,10 @@ namespace prbd_2324_a02.ViewModel
             Tricount = tricount;
             ViewTricountOperationBalanceViewModel = new ViewTricountOperationBalanceViewModel(Tricount);
             TricountEditVm = new TricountEditViewModel(tricount, isNew);
+            /*
             TricountEditVm.EditModeChanged += mode => EditMode = mode;
             TricountEditVm.ValueChanged += () => {
-            };
+            };*/
             IsNew = isNew;
             IsEdit = isEdit;
             VisibilityTricountOperationBalanceView = "Visible";

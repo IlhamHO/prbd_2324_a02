@@ -45,6 +45,14 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- Style for hiding the delete button for the creator -->
+        <Style x:Key="ConditionalButtonStyle" TargetType="Button" BasedOn="{StaticResource DeleteButtonStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsCreator}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
     <Grid>
@@ -92,7 +100,20 @@
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <DockPanel>
-                                <TextBlock DockPanel.Dock="Left" Width="320" Text="{Binding FullName}" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="fullNameParticipant" DockPanel.Dock="Left" Width="320" Text="{Binding FullName}" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock Text="(creator)" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCreator}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
                                 <Button DockPanel.Dock="Right" Command="{Binding DataContext.RemoveParticipantCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
                                         CommandParameter="{Binding}" 
                                         Style="{StaticResource DeleteButtonStyle}"/>
@@ -105,7 +126,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <ComboBox ItemsSource="{Binding AvailableUsers}" SelectedItem="{Binding SelectedUser}" DisplayMemberPath="FullName" Grid.Column="0"/>
+                    <ComboBox x:Name="user" ItemsSource="{Binding AvailableUsers}" SelectedItem="{Binding SelectedUser}" DisplayMemberPath="FullName" Grid.Column="0"/>
                     <Button Content="Add" Command="{Binding AddParticipantCommand}" Grid.Column="1" Margin="5,0,0,0"/>
                 </Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -117,11 +138,11 @@
             <!-- Templates Column -->
             <StackPanel Grid.Column="2" Margin="0,124,0,124">
                 <Label Content="Templates" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
-                <ListView ItemsSource="{Binding Templates}" Visibility="{Binding !IsNew}">
+                <ListView ItemsSource="{Binding Templates}" Visibility="{Binding ListTemplateIsVisible}">
                     <ListView.ItemTemplate>
                         <DataTemplate>
                             <DockPanel>
-                                <TextBlock DockPanel.Dock="Left" Width="300" Text="{Binding TitleTemplate}" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="titleTemplate" DockPanel.Dock="Left" Width="300" Text="{Binding TitleTemplate}" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
                                 <Button DockPanel.Dock="Right" Command="{Binding DataContext.RemoveTemplateCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
                                 CommandParameter="{Binding}" 
                                 Style="{StaticResource DeleteButtonStyle}"/>
@@ -133,7 +154,7 @@
                         </DataTemplate>
                     </ListView.ItemTemplate>
                 </ListView>
-                <Button Content="New Template" Height="22" Width="170" Margin="10,10" Command="{Binding AddTemplateCommand}" IsEnabled="{Binding !IsNew}"/>
+                <Button Content="New Template" Height="22" Width="170" Margin="10,10" Command="{Binding AddTemplateCommand}"/>
             </StackPanel>
         </Grid>
     </Grid>
