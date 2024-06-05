@@ -95,49 +95,10 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Participants Column -->
-            <StackPanel Grid.Column="0" Margin="0,124,0,61">
-                <Label Content="Participants" FontSize="15" FontWeight="Bold" Height="40"/>
-                <ListView ItemsSource="{Binding Participants}">
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <DockPanel>
-                                <TextBlock x:Name="fullNameParticipant" DockPanel.Dock="Left" Width="320" Text="{Binding FullName}" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold"/>
-                                <TextBlock Text="(creator)" VerticalAlignment="Center" Margin="5" FontSize="12" FontWeight="Bold">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding IsCreator}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
-
-                                <Button DockPanel.Dock="Right" Command="{Binding DataContext.RemoveParticipantCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
-                                        CommandParameter="{Binding}" 
-                                        Style="{StaticResource DeleteButtonStyle}"/>
-                            </DockPanel>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
-                <Grid VerticalAlignment="Center" Margin="0,10,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <ComboBox x:Name="user" ItemsSource="{Binding AvailableUsers}" SelectedItem="{Binding SelectedUser}" DisplayMemberPath="FullName" Grid.Column="0"/>
-                    <Button Content="Add" Command="{Binding AddParticipantCommand}" Grid.Column="1" Margin="5,0,0,0"/>
-                </Grid>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Button Content="Add Myself" Margin="20,10,5,0" Command="{Binding AddMyselfCommand}"/>
-                    <Button Content="Add Everybody" Margin="5,10,20,0" Command="{Binding AddEverybodyCommand}"/>
-                </StackPanel>
-            </StackPanel>
-
-            <!-- Templates Column -->
+            <!-- TricountEditView -->
+            <vw:ParticipantListView DataContext="{Binding ParticipantListVm }"/>
+      
+        <!-- Templates Column -->
             <StackPanel Grid.Column="2" Margin="0,124,0,124">
                 <Label Content="Templates" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
                 <ListView ItemsSource="{Binding Templates}" Visibility="{Binding ListTemplateIsVisible}">

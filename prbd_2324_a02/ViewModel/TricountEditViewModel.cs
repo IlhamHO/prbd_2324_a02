@@ -12,32 +12,6 @@ namespace prbd_2324_a02.ViewModel
     public class TricountEditViewModel : ViewModelCommon
     {
         // Attribut
-      //  public event Action<bool> EditModeChanged;
-      //  public event Action ValueChanged;
-
-        public ObservableCollectionFast<User> Participants { get; set; } = new();
-
-        public ObservableCollectionFast<User> AvailableUsers { get; set; } = new();
-
-        public ObservableCollectionFast<Template> Templates { get; set; } = new();
-   
-        private User _selectedUser;
-        public User SelectedUser {
-            get => _selectedUser;
-            set => SetProperty(ref _selectedUser, value);
-        }
-        public string ListTemplateIsVisible => IsVisibleListViewTemplate();
-
-        public ICommand AddParticipantCommand { get; set; }
-        public ICommand AddMyselfCommand { get; set; }
-        public ICommand AddEverybodyCommand { get; set; }
-        public ICommand RemoveParticipantCommand { get; set; }
-        public ICommand AddTemplateCommand { get; set; }
-        private Template _newTemplate;
-        public Template NewTemplate {
-            get => _newTemplate;
-            set => SetProperty(ref _newTemplate, value);
-        }
         public Tricount Tricount { get; set; }
         private bool _isNew;
         public bool IsNew {
@@ -69,52 +43,29 @@ namespace prbd_2324_a02.ViewModel
             }
         }
 
-        private ObservableCollection<string> _displayParticipants;
-        public ObservableCollection<string> DisplayParticipants {
-            get => _displayParticipants;
-            set => SetProperty(ref _displayParticipants, value);
+        public ObservableCollectionFast<Template> Templates { get; set; } = new();
+   
+        public string ListTemplateIsVisible => IsVisibleListViewTemplate();
+        public ICommand AddTemplateCommand { get; set; }
+
+        private Template _newTemplate;
+        public Template NewTemplate {
+            get => _newTemplate;
+            set => SetProperty(ref _newTemplate, value);
         }
-
-
+    
+        public ParticipantListViewModel ParticipantListVm { get; }
 
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
-            
-            // OnRefreshData();
-            LoadParticipants();
-            LoadAvailableUsers();
+            ParticipantListVm = new ParticipantListViewModel(tricount, isNew);
+           
             LoadTemplates();
             NewTemplate = new Template();
-        
-            AddParticipantCommand = new RelayCommand(AddParticipant, CanAddParticipant);
-            AddMyselfCommand = new RelayCommand(AddMyself, CanAddMyself);
-            AddEverybodyCommand = new RelayCommand(AddEverybody, CanAddEverybody);
-            RemoveParticipantCommand = new RelayCommand<User>(RemoveParticipant, CanRemoveParticipant);
             AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
         }
-        private bool _isCreator;
-        public bool IsCreator {
-            get => _isCreator;
-            set => SetProperty(ref _isCreator, value);
-        }
-
-        protected override void OnRefreshData() {
-
-            if (IsNew) {
-                // Afficher le créateur du Tricount s'il s'agit d'un nouveau Tricount
-                Participants.Clear();
-                User currentUser = CurrentUser;
-                Participants.Add(currentUser);
-            } else {
-                // Afficher la liste des participants si c'est un Tricount à éditer
-                Participants.Clear();
-                foreach (var participant in Tricount.Participants) {
-                    Participants.Add(participant);
-                }
-            }
-
-        }
+       
 
         private bool IsTitleDuplicate(string title) {
             if (!string.IsNullOrWhiteSpace(title)) {
@@ -168,101 +119,6 @@ namespace prbd_2324_a02.ViewModel
                     Templates.Add(template);
                 }
             }
-        }
-
-        private void LoadParticipants() {
-            if (IsNew) {
-                // Afficher le créateur du Tricount s'il s'agit d'un nouveau Tricount
-                Participants.Clear();
-                User currentUser = CurrentUser;
-                IsCreator = true; // Définir le créateur comme true
-                Participants.Add(currentUser);
-            } else {
-                // Afficher la liste des participants si c'est un Tricount à éditer
-                Participants.Clear();
-                foreach (var participant in Tricount.Participants) {
-                    // Définir IsCreator en fonction de si le participant est le créateur ou non
-                    if(participant.UserId == Tricount.CreatorUserId) {
-                        IsCreator = true; // Définir le créateur comme true
-                    }
-                    Participants.Add(participant);
-
-                }
-            }
-        
-            
-            /*
-            Participants.Clear();
-            foreach (var participant in Tricount.Participants) {
-                Participants.Add(participant);
-            }
-            if (!Participants.Contains(CurrentUser)) {
-                Participants.Add(CurrentUser);
-            }
-            */
-        }
-    
-        private void LoadAvailableUsers() {
-            AvailableUsers.Clear();
-            var allUsers = Context.Users.ToList();
-            var participantsIds = Participants.Select(p => p.UserId).ToHashSet();
-
-            // Exclure les utilisateurs qui sont déjà des participants
-            var availableUsers = allUsers.Where(u => !participantsIds.Contains(u.UserId)).OrderBy(u => u.FullName).ToList();
-
-            foreach (var user in availableUsers) {
-                AvailableUsers.Add(user);
-            }
-        }
-
-
-        private void AddParticipant() {
-            if (SelectedUser != null) {
-                Participants.Add(SelectedUser);
-                AvailableUsers.Remove(SelectedUser);
-                SelectedUser = null;
-            }
-        }
-
-        private bool CanAddParticipant() {
-            return SelectedUser != null;
-        }
-
-        private void AddMyself() {
-            if (!Participants.Contains(CurrentUser)) {
-                Participants.Add(CurrentUser);
-                AvailableUsers.Remove(CurrentUser);
-            }
-        }
-
-        private bool CanAddMyself() {
-            return !Participants.Contains(CurrentUser);
-        }
-
-        private void AddEverybody() {
-            foreach (var user in AvailableUsers.ToList()) {
-                Participants.Add(user);
-                AvailableUsers.Remove(user);
-            }
-        }
-
-        private bool CanAddEverybody() {
-            return AvailableUsers.Any();
-        }
-
-        private void RemoveParticipant(User user) {
-            if (user != null && user != CurrentUser && !IsUserInvolvedInExpenses(user)) {
-                Participants.Remove(user);
-                AvailableUsers.Add(user);
-            }
-        }
-
-        private bool CanRemoveParticipant(User user) {
-            return user != null && user != CurrentUser && !IsUserInvolvedInExpenses(user);
-        }
-
-        private bool IsUserInvolvedInExpenses(User user) {
-            return Tricount.Operations.Any(o => o.InitiatorId == user.UserId);
         }
 
         private void AddTemplate() {
