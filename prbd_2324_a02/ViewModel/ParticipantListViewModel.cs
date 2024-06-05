@@ -119,6 +119,10 @@ namespace prbd_2324_a02.ViewModel
 
         private bool CanRemoveParticipant(ParticipantViewModel participantVm) {
             return participantVm != null && participantVm.User != CurrentUser && (!IsUserInvolvedInExpenses(participantVm.User) );
+
+        private bool IsUserInvolvedInExpenses(User user) {
+            return Tricount.Operations.Any(o => o.InitiatorId == user.UserId);
+        }
         }*/
 
 
@@ -135,11 +139,6 @@ namespace prbd_2324_a02.ViewModel
                 return participant.CanRemoveParticipant;
             }
             return false;
-        }
-
-
-        private bool IsUserInvolvedInExpenses(User user) {
-            return Tricount.Operations.Any(o => o.InitiatorId == user.UserId);
         }
     }
 }

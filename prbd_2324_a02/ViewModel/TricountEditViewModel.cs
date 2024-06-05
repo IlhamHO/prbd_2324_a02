@@ -36,11 +36,18 @@ namespace prbd_2324_a02.ViewModel
 
         private DateTime _selectedDateTime;
         public DateTime SelectedDateTime {
-            get => _selectedDateTime = Tricount.CreateAtTricount;
+            get => _selectedDateTime;
             set {
-                SetProperty(ref _selectedDateTime, value);
-                Validate();
+                if (_selectedDateTime != value) {
+                    _selectedDateTime = value;
+                    RaisePropertyChanged(nameof(SelectedDateTime));
+                }
             }
+        }
+        private DateTime _displayDateEnd;
+        public DateTime DisplayDateEnd {
+            get => _displayDateEnd;
+            set => SetProperty(ref _displayDateEnd, value);
         }
 
         public ObservableCollectionFast<Template> Templates { get; set; } = new();
@@ -64,6 +71,15 @@ namespace prbd_2324_a02.ViewModel
             LoadTemplates();
             NewTemplate = new Template();
             AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
+
+            // Initialize SelectedDateTime and DisplayDateEnd
+            if (IsNew) {
+                SelectedDateTime = DateTime.Now;
+                DisplayDateEnd = DateTime.Now;
+            } else {
+                SelectedDateTime = Tricount.CreateAtTricount;
+                DisplayDateEnd = GetFirstOperationDate() ?? DateTime.Now;
+            }
         }
        
 
@@ -95,7 +111,7 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private bool ValidateDate() {
-            if (SelectedDateTime > DateTime.Now || SelectedDateTime < Tricount.CreateAtTricount) {
+            if (SelectedDateTime > DateTime.Now) {
                 AddError(nameof(SelectedDateTime), "Bad Date");
             }
             return !HasErrors;
@@ -135,6 +151,50 @@ namespace prbd_2324_a02.ViewModel
 
         private string IsVisibleListViewTemplate() {
             return IsNew ? "Collapsed" : "Visible";
+        }
+
+        private DateTime? GetFirstOperationDate() {
+            // Vérifiez si le Tricount existe avant de faire la requête
+            if (Tricount == null || Tricount.TricountId <= 0) {
+                Console.WriteLine("Tricount is null or TricountId is invalid.");
+                return null;
+            }
+
+            Console.WriteLine($"Getting first operation date for TricountId: {Tricount.TricountId}");
+
+            // Vérifiez si les opérations existent pour ce Tricount
+            var firstOperation = App.Context.Operations
+                .Where(o => o.TricountId == Tricount.TricountId)
+                .OrderBy(o => o.OperationDate)
+                .FirstOrDefault();
+
+            if (firstOperation == null) {
+                Console.WriteLine("No operations found for this Tricount.");
+                return null;
+            }
+
+            Console.WriteLine($"First operation date: {firstOperation.OperationDate}");
+            return firstOperation.OperationDate;
+        }
+
+        public void SaveTricount() {
+            if (IsNew) {
+                Context.Add(Tricount);
+                Context.SaveChanges();
+
+                // Sauvegarder les opérations associées
+                foreach (var operation in Tricount.Operations) {
+                    operation.TricountId = Tricount.TricountId;
+                    Context.Add(operation);
+                }
+
+                Context.SaveChanges();
+            } else {
+                // Logique de mise à jour du Tricount existant si nécessaire
+            }
+
+            RaisePropertyChanged();
+            NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED);
         }
 
 

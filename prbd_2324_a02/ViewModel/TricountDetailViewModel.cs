@@ -108,10 +108,7 @@ namespace prbd_2324_a02.ViewModel
             Tricount = tricount;
             ViewTricountOperationBalanceViewModel = new ViewTricountOperationBalanceViewModel(Tricount);
             TricountEditVm = new TricountEditViewModel(tricount, isNew);
-            /*
-            TricountEditVm.EditModeChanged += mode => EditMode = mode;
-            TricountEditVm.ValueChanged += () => {
-            };*/
+       
             IsNew = isNew;
             IsEdit = isEdit;
             VisibilityTricountOperationBalanceView = "Visible";
@@ -124,7 +121,8 @@ namespace prbd_2324_a02.ViewModel
                 CancelTricountExecute();
             }));
             SaveTricountCommand = new RelayCommand(() => {
-                SaveTricountExecute();
+                CanSaveTricountExecute();
+                TricountEditVm.SaveTricount();
             });
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
@@ -167,14 +165,40 @@ namespace prbd_2324_a02.ViewModel
             }
             return "";
         }
+        /*
         private string SaveTricountExecute() {
             Console.WriteLine("Save");
             VisibilityTricountOperationBalanceView = "Visible";
             VisibilityTricountEditView = "Collapsed";
             return "";
+        }*/
+        private bool CanSaveTricountExecute() {
+            return !TricountEditVm.HasErrors;
         }
-        
-        
+
+        private void SaveTricountExecute() {
+            Console.WriteLine("Save");
+
+            if (TricountEditVm.Validate()) {
+                using (var transaction = Context.Database.BeginTransaction()) {
+                    try {
+                        if (IsNew) {
+                            Context.Tricounts.Add(Tricount);
+                        }
+                        Context.SaveChanges();
+                        transaction.Commit();
+                    } catch (Exception) {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+
+                VisibilityTricountOperationBalanceView = "Visible";
+                VisibilityTricountEditView = "Collapsed";
+                NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+            }
+        }
+
         private decimal _maxAbsoluteBalance;
         
         public decimal MaxAbsoluteBalance {
