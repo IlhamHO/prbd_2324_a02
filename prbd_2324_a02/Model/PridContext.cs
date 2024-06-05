@@ -48,6 +48,7 @@ public class PridContext : DbContextBase
             .WithOne(operation => operation.Tricount)
             .OnDelete(DeleteBehavior.ClientCascade);
 
+
         modelBuilder.Entity<User>()
             .HasMany(user => user.Repartitions)
             .WithOne(repartition => repartition.User)
@@ -67,7 +68,20 @@ public class PridContext : DbContextBase
           .HasMany(template => template.Template_Items)
           .WithOne(item => item.Template)
           .OnDelete(DeleteBehavior.ClientCascade);
+        // ***
+        modelBuilder.Entity<Template>()
+        .HasOne(template => template.TemplateTricount)
+        .WithMany(tricount => tricount.Templates)
+        .HasForeignKey(template => template.TemplateTricountId)
+        .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Template_Item>()
+        .HasOne(template_item => template_item.Template)
+        .WithMany(template => template.Template_Items)
+        .HasForeignKey(template_item => template_item.TemplateId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+        // ***
         modelBuilder.Entity<User>()
             .HasMany(user => user.OtherTricounts)
             .WithMany(tricount => tricount.Participants).

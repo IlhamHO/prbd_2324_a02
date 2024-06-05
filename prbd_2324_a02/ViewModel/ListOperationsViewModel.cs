@@ -34,7 +34,10 @@ namespace prbd_2324_a02.ViewModel
                 return _editOperationDC;
             }
         }
-        
+        public Boolean NoOperations { 
+            get => Operations.Count > 0;
+        }
+
         public ICommand EditOperationCommand { get; set; }
 
         public ListOperationsViewModel(Tricount tricount) {
@@ -42,7 +45,6 @@ namespace prbd_2324_a02.ViewModel
             LoadOperations();
             AddOperation = new RelayCommand(AddOperationExcute);
             EditOperationCommand = new RelayCommand<Operation>(EditOperationExecute);
-            
         }
 
         private void LoadOperations() {

@@ -17,6 +17,12 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
+        <Border Margin="2" Background="Transparent"  
+                Width="400" Height="80" 
+                VerticalAlignment="Top"
+                Visibility="{Binding NoOperations}">
+            <Label Content="No operations" />
+        </Border>
 
         <ListView x:Name="listView" Grid.Row="0"  BorderBrush="Transparent" VerticalAlignment="Top"  HorizontalAlignment="Center" ItemsSource="{Binding Operations}" SelectionMode="Single">
             <ListView.ItemsPanel>
