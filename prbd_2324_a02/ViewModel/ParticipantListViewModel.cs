@@ -54,11 +54,11 @@ namespace prbd_2324_a02.ViewModel
         private void LoadParticipants() {
             Participants.Clear();
             if (IsNew) {
-                Participants.Add(new ParticipantViewModel(CurrentUser, true)); // CurrentUser est le créateur
+                Participants.Add(new ParticipantViewModel(CurrentUser, true, Tricount, IsNew)); // CurrentUser est le créateur
             } else {
                 foreach (var participant in Tricount.Participants) {
                     bool isCreator = participant.UserId == Tricount.CreatorUserId;
-                    Participants.Add(new ParticipantViewModel(participant, isCreator));
+                    Participants.Add(new ParticipantViewModel(participant, isCreator, Tricount, IsNew));
                 }
             }
         }
@@ -77,7 +77,7 @@ namespace prbd_2324_a02.ViewModel
 
         private void AddParticipant() {
             if (SelectedUser != null) {
-                Participants.Add(new ParticipantViewModel(SelectedUser, false));
+                Participants.Add(new ParticipantViewModel(SelectedUser, false, Tricount, IsNew));
                 AvailableUsers.Remove(SelectedUser);
                 SelectedUser = null;
             }
@@ -89,7 +89,7 @@ namespace prbd_2324_a02.ViewModel
 
         private void AddMyself() {
             if (!Participants.Any(p => p.User == CurrentUser)) {
-                Participants.Add(new ParticipantViewModel(CurrentUser, false));
+                Participants.Add(new ParticipantViewModel(CurrentUser, false, Tricount, IsNew));
                 AvailableUsers.Remove(CurrentUser);
             }
         }
@@ -100,7 +100,7 @@ namespace prbd_2324_a02.ViewModel
 
         private void AddEverybody() {
             foreach (var user in AvailableUsers.ToList()) {
-                Participants.Add(new ParticipantViewModel(user, false));
+                Participants.Add(new ParticipantViewModel(user, false, Tricount, IsNew));
                 AvailableUsers.Remove(user);
             }
         }
@@ -108,6 +108,7 @@ namespace prbd_2324_a02.ViewModel
         private bool CanAddEverybody() {
             return AvailableUsers.Any();
         }
+        /*
 
         private void RemoveParticipant(ParticipantViewModel participantVm) {
             if (participantVm != null && participantVm.User != CurrentUser && !IsUserInvolvedInExpenses(participantVm.User)) {
@@ -117,8 +118,25 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private bool CanRemoveParticipant(ParticipantViewModel participantVm) {
-            return participantVm != null && participantVm.User != CurrentUser && !IsUserInvolvedInExpenses(participantVm.User);
+            return participantVm != null && participantVm.User != CurrentUser && (!IsUserInvolvedInExpenses(participantVm.User) );
+        }*/
+
+
+        private void RemoveParticipant(object parameter) {
+            if (parameter is ParticipantViewModel participant) {
+                Tricount.Participants.Remove(participant.User);
+                Participants.Remove(participant);
+                AvailableUsers.Add(participant.User);
+            }
         }
+
+        private bool CanRemoveParticipant(object parameter) {
+            if (parameter is ParticipantViewModel participant) {
+                return participant.CanRemoveParticipant;
+            }
+            return false;
+        }
+
 
         private bool IsUserInvolvedInExpenses(User user) {
             return Tricount.Operations.Any(o => o.InitiatorId == user.UserId);

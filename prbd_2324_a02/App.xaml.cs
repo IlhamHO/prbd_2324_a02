@@ -124,6 +124,41 @@ public partial class App : ApplicationBase<User,PridContext> {
             Console.WriteLine(operationTitle);
         }
 
+        //afficher le nombre d'opération auquel participe chaque user dans un tricount donnée:
+        int tricountId = 4; // ID du tricount spécifique
+
+        var result = from operation in Context.Operations
+                     join repartition in Context.Repartitions on operation.OperationId equals repartition.OperationId
+                     where operation.TricountId == tricountId // Filtrer par l'identifiant du tricount
+                     group operation by repartition.UserId into g
+                     select new {
+                         UserId = g.Key,
+                         OperationsCount = g.Count()
+                     };
+
+        // Maintenant, vous pouvez utiliser le résultat comme vous le souhaitez
+        foreach (var item in result) {
+            Console.WriteLine($"User {item.UserId} is involved in {item.OperationsCount} operations in tricount {tricountId}.");
+        }
+
+
+      
+        int participantId = 2; // ID du participant spécifique
+
+        var expensesPerParticipant = from operation in Context.Operations
+                     join repartition in Context.Repartitions on operation.OperationId equals repartition.OperationId
+                     where operation.TricountId == tricountId && repartition.UserId == participantId // Filtrer par l'identifiant du tricount et du participant
+                     group operation by repartition.UserId into g
+                     select new {
+                         UserId = g.Key,
+                         OperationsCount = g.Count(),
+                     };
+
+        // Maintenant, vous pouvez utiliser le résultat comme vous le souhaitez
+        foreach (var item in expensesPerParticipant) {
+            Console.WriteLine($"User {item.UserId} is involved in {item.OperationsCount} operations in tricount {tricountId}.");
+        }
+
 
     }
 }
