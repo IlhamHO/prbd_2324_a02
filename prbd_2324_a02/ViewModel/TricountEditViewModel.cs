@@ -41,7 +41,7 @@ namespace prbd_2324_a02.ViewModel
 
         private string _titleTricount;
         public string TitleTricount {
-            get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "" : Tricount.TitleTricount;
+            get => _titleTricount;
             set {
                 SetProperty(ref _titleTricount, value, () => Validate());
             }
@@ -66,10 +66,12 @@ namespace prbd_2324_a02.ViewModel
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
+            
             // OnRefreshData();
             LoadParticipants();
             LoadAvailableUsers();
             LoadTemplates();
+            TitleTricount = string.IsNullOrEmpty(Tricount.TitleTricount) ? "" : Tricount.TitleTricount;
             AddParticipantCommand = new RelayCommand(AddParticipant, CanAddParticipant);
             AddMyselfCommand = new RelayCommand(AddMyself, CanAddMyself);
             AddEverybodyCommand = new RelayCommand(AddEverybody, CanAddEverybody);
@@ -93,16 +95,25 @@ namespace prbd_2324_a02.ViewModel
 
         }
 
-
         private bool IsTitleDuplicate(string title) {
-            var creatorId = CurrentUser.UserId;
-            return App.Context.Tricounts.Any(t => t.TitleTricount.Equals(title, StringComparison.OrdinalIgnoreCase) && t.CreatorUserId == creatorId);
+            if (!string.IsNullOrWhiteSpace(title)) {
+                Console.WriteLine("Je vérifie l'unicité du titre");
+                var creatorId = CurrentUser.UserId;
+                var ToLowerTitle = title.ToLower();
+                Console.WriteLine("Le contenu du champ : " + ToLowerTitle + " et l'id utilisateur : " + creatorId) ;
+                var result = App.Context.Tricounts.Any(t => t.TitleTricount.ToLower() == ToLowerTitle && t.CreatorUserId == creatorId && IsNew == true);
+                Console.WriteLine("Le résultat est : " + result);
+                return result;
+            }
+            return false;
         }
 
+        
         private bool ValidateTitleTricount() {
             if (string.IsNullOrEmpty(TitleTricount)) {
                 AddError(nameof(TitleTricount), "required");
-            } else if (IsTitleDuplicate(TitleTricount)) {
+            } 
+            else if (IsTitleDuplicate(TitleTricount)) {
                 AddError(nameof(TitleTricount), "Title must be unique");
             }
             return !HasErrors;
