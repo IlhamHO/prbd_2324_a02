@@ -61,7 +61,9 @@
             <vw:ViewTricountOperationBalanceView 
                 DataContext="{Binding ViewTricountOperationBalanceViewModel}" 
                 Visibility="{Binding DataContext.VisibilityTricountOperationBalanceView, 
-                RelativeSource={RelativeSource AncestorType=vw:TricountDetailView}}"/>            
+                RelativeSource={RelativeSource AncestorType=vw:TricountDetailView}}"
+                HorizontalAlignment="Center"/>  
+                
             <!-- TricountEditView -->
             <vw:TricountEditView  
                 DataContext="{Binding TricountEditVm }" 
