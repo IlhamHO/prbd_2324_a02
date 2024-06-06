@@ -13,49 +13,78 @@ namespace prbd_2324_a02.ViewModel
     {
         // Attribut
         public Tricount Tricount { get; set; }
+        
         private bool _isNew;
+
         public bool IsNew {
             get => _isNew;
             set => SetProperty(ref _isNew, value);
         }
 
+        private bool _isFormChanged;
+
+        public bool isFormChanged {
+            get => _isFormChanged;
+            set => SetProperty(ref _isFormChanged, value);
+        }
+
         private string _titleTricount;
+        
         public string TitleTricount {
             get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "" : Tricount.TitleTricount;
             set => SetProperty(ref _titleTricount, value, () => {
+                isFormChanged = true;
                 Tricount.TitleTricount = value;
                 Validate();
             });
         }
 
         private string _description;
+        
         public string Description {
             get => string.IsNullOrEmpty(Tricount.Description) ? "" : Tricount.Description;
-            set => SetProperty(ref _description, value, () => Tricount.Description = value);
+            set {
+                isFormChanged = true;
+                SetProperty(ref _description, value, () => Tricount.Description = value);
+            }
         }
 
-        private DateTime _selectedDateTime;
+        private DateTime _selectedDateTime ;
+        
         public DateTime SelectedDateTime {
             get => _selectedDateTime;
             set {
+                
+                isFormChanged=true;
+                Tricount.CreateAtTricount = value;
                 if (_selectedDateTime != value) {
                     _selectedDateTime = value;
                     RaisePropertyChanged(nameof(SelectedDateTime));
+                    Validate();
                 }
             }
         }
+        
         private DateTime _displayDateEnd;
+
         public DateTime DisplayDateEnd {
             get => _displayDateEnd;
-            set => SetProperty(ref _displayDateEnd, value);
-        }
+            set {
+                Console.Clear();
+                Console.WriteLine("DisplayDateEnd set " + DisplayDateEnd);
+                isFormChanged = true;
+                SetProperty(ref _displayDateEnd, value);
+            }
+        } 
 
         public ObservableCollectionFast<Template> Templates { get; set; } = new();
    
         public string ListTemplateIsVisible => IsVisibleListViewTemplate();
+
         public ICommand AddTemplateCommand { get; set; }
 
         private Template _newTemplate;
+
         public Template NewTemplate {
             get => _newTemplate;
             set => SetProperty(ref _newTemplate, value);
@@ -74,15 +103,15 @@ namespace prbd_2324_a02.ViewModel
 
             // Initialize SelectedDateTime and DisplayDateEnd
             if (IsNew) {
-                SelectedDateTime = DateTime.Now;
-                DisplayDateEnd = DateTime.Now;
+                _selectedDateTime = DateTime.Now;
+                _displayDateEnd = DateTime.Now;
+                isFormChanged = false;
             } else {
                 SelectedDateTime = Tricount.CreateAtTricount;
                 DisplayDateEnd = GetFirstOperationDate() ?? DateTime.Now;
             }
         }
-       
-
+      
         private bool IsTitleDuplicate(string title) {
             if (!string.IsNullOrWhiteSpace(title)) {
                 Console.WriteLine("Je vérifie l'unicité du titre");
@@ -96,7 +125,6 @@ namespace prbd_2324_a02.ViewModel
             return false;
         }
 
-        
         private bool ValidateTitleTricount() {
             if (string.IsNullOrEmpty(TitleTricount)) {
                 AddError(nameof(TitleTricount), "required");
@@ -196,7 +224,6 @@ namespace prbd_2324_a02.ViewModel
             RaisePropertyChanged();
             NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED);
         }
-
 
     }
 

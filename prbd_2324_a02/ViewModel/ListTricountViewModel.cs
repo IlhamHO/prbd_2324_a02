@@ -51,12 +51,14 @@ namespace prbd_2324_a02.ViewModel
         //Méthodes
         private void ApplyFilterAction() {
             // SANS PRISE EN COMPTE DE LA CASSE
+            Console.WriteLine("ListTricountViewModel  MSG_TRICOUNT_CHANGED ApplyFilterAction " + CurrentUser.Role);
             var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
+            Console.WriteLine("tricounts count = " + tricounts.Count);
             var query = from tricount in tricounts
                 where tricount.TitleTricount.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
                       tricount.Description.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
                       tricount.Operations.Any(o => o.TitleOperation.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0) ||
-                      tricount.Participants.Any(p => p.FullName.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0)                        
+                      tricount.Participants.Any(p => p.FullName.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0)                
                 orderby tricount.Operations.Any() ? tricount.Operations.Max(o => o.OperationDate) : tricount.CreateAtTricount descending        
                 select tricount;
             Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));

@@ -13,6 +13,7 @@ namespace prbd_2324_a02.Model
     public class Tricount : EntityBase<PridContext>
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // auto-increment
         public int TricountId { get; set; }
 
         [Required]

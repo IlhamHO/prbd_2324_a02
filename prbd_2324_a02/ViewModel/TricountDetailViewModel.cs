@@ -11,8 +11,7 @@ using System.Windows.Input;
 using Microsoft.EntityFrameworkCore;
 namespace prbd_2324_a02.ViewModel
 {
-    public class TricountDetailViewModel : ViewModelCommon
-    {
+    public class TricountDetailViewModel : ViewModelCommon {
         //Attribut
         private bool _editMode;
         public bool EditMode {
@@ -27,11 +26,11 @@ namespace prbd_2324_a02.ViewModel
             get => _tricount;
             set => SetProperty(ref _tricount, value);
         }
-        
-        public string TotalExpenses => TotalExpensesView(Tricount.Operations);
-        
-        public string ExpensesNbr => Expenses(Tricount);
 
+        public string TotalExpenses => TotalExpensesView(Tricount.Operations);
+
+        public string ExpensesNbr => Expenses(Tricount);
+                
         private string TotalExpensesView(ICollection<Operation> collection) {
             double total = collection.Sum(ope => ope.Amount);
             return total.ToString("0.00") + " €";
@@ -62,15 +61,19 @@ namespace prbd_2324_a02.ViewModel
         public string TitleTricount {
             get => string.IsNullOrEmpty(Tricount.TitleTricount) ? "<New Tricount>" : Tricount.TitleTricount;
         }
+        
         public string Description {
             get => string.IsNullOrEmpty(Tricount.Description) ? "no description" : Tricount.Description;
         }
+        
         public string CreatorFullName {
             get => Tricount.Creator != null ? Tricount.Creator.FullName : CurrentUser.FullName;
         }
+        
         public string CreateAtTricount => Tricount.CreateAtTricount.ToString("dd/MM/yyyy");
 
         private string _colorBGRight;
+        
         public string ColorBGRight {
             get => _colorBGRight;
             set => SetProperty(ref _colorBGRight, value);
@@ -90,7 +93,9 @@ namespace prbd_2324_a02.ViewModel
             get => _visibilityTricountEditView; 
             set => SetProperty(ref _visibilityTricountEditView, value);
         }
+        
         private string _visibilityTricountOperationBalanceView;
+        
         public string VisibilityTricountOperationBalanceView {
             get => _visibilityTricountOperationBalanceView;
             set => SetProperty(ref _visibilityTricountOperationBalanceView, value);
@@ -121,7 +126,7 @@ namespace prbd_2324_a02.ViewModel
             CancelTricountCommand = new RelayCommand((() => {
                 CancelTricountExecute();
             }));
-             SaveTricountCommand = new RelayCommand(SaveTricountExecute, CanSaveTricountExecute);
+            SaveTricountCommand = new RelayCommand(SaveTricountExecute, CanSaveTricountExecute);
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
             });
@@ -140,22 +145,28 @@ namespace prbd_2324_a02.ViewModel
             VisibilityTricountEditView = "Visible";
             return "";
         }
+        
         private void CancelTricountExecute() {
-            Console.WriteLine("Cancel");
-            NotifyColleagues(App.Messages.MSG_CLOSE_TAB, Tricount.TitleTricount);
+           //Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
+            Console.WriteLine("Cancel " );
+            RequestClose?.Invoke();
+            //NotifyColleagues(App.Messages.MSG_CLOSE_TAB, tempTricount.TitleTricount);
         }
+       
         private string DeleteTricountExecute() {
-            Console.WriteLine("Delete");
+            Console.Clear();
+            Console.WriteLine("Delete " + Tricount.TricountId);
             MessageBoxResult result = MessageBox.Show("You are about to delete this tricount. \n Do you confirm ?", "Confirmation", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
-                Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
-                tempTricount.RemoveTemplates();
+                Tricount tempTricount = Tricount; // ViewTricountOperationBalanceViewModel.getCurrentTricount();
+                String title = tempTricount.TitleTricount;
+                //tempTricount.RemoveTemplates();
                 Context.Tricounts.Remove(tempTricount);
                 Context.SaveChanges();
                 Console.WriteLine("Tricount supprimée !");
+                NotifyColleagues(App.Messages.MSG_CLOSE_TAB, title);
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
-                RequestClose?.Invoke();
             }
             else
             {
@@ -171,37 +182,50 @@ namespace prbd_2324_a02.ViewModel
             return "";
         }*/
         private bool CanSaveTricountExecute() {
+            if (!TricountEditVm.isFormChanged)
+                return false;
             return !TricountEditVm.HasErrors;
         }
 
         private void SaveTricountExecute() {
+            Tricount tempTricount;
             Console.WriteLine("Save");
 
             // Vérifiez si le Tricount existe déjà pour l'utilisateur actuel
-            Tricount existingTricount = Context.Tricounts.FirstOrDefault(t => t.CreatorUserId == CurrentUser.UserId && t.TricountId == Tricount.TricountId);
+            tempTricount = Context.Tricounts.FirstOrDefault(t => t.CreatorUserId == CurrentUser.UserId && t.TricountId == Tricount.TricountId);
 
-            if (existingTricount != null) {
+            if (tempTricount != null) {
                 // Mettre à jour les propriétés du Tricount existant
-                existingTricount.TitleTricount = TricountEditVm.TitleTricount;
-                existingTricount.Description = TricountEditVm.Description;
-                existingTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
-
-                Context.Entry(existingTricount).State = EntityState.Modified;
+                Console.WriteLine("Tricount existant");
+                tempTricount.TitleTricount = TricountEditVm.TitleTricount;
+                tempTricount.Description = TricountEditVm.Description;
+                tempTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
+                Context.Entry(tempTricount).State = EntityState.Modified;
             } else {
                 // Créer un nouveau Tricount
-                Tricount newTricount = new Tricount {
+                Console.WriteLine("Tricount nouveau");
+                tempTricount = new Tricount {
                     TitleTricount = TricountEditVm.TitleTricount,
                     Description = TricountEditVm.Description,
                     CreateAtTricount = TricountEditVm.SelectedDateTime,
                     CreatorUserId = CurrentUser.UserId
                 };
-
-                Context.Add(newTricount);
+                Context.Add(tempTricount);
             }
 
             try {
                 Context.SaveChanges();
-                Console.WriteLine("Tricount sauvegardé avec succès!");
+                foreach (var Participant in TricountEditVm.ParticipantListVm.Participants) {
+                    Subscription subscription = new Subscription();
+                    subscription.TricountId = tempTricount.TricountId;
+                    subscription.UserId = Participant.User.UserId;
+                    Context.Add(subscription);
+                    Context.SaveChanges();
+                }
+
+                
+                Tricount = tempTricount;
+                Console.WriteLine("Tricount sauvegardé avec succès! " + tempTricount.TricountId);
 
                 // Mettre à jour les propriétés de l'interface utilisateur
                 RaisePropertyChanged(nameof(Tricount));
@@ -209,10 +233,10 @@ namespace prbd_2324_a02.ViewModel
                 RaisePropertyChanged(nameof(Description));
                 RaisePropertyChanged(nameof(CreatorFullName));
                 RaisePropertyChanged(nameof(CreateAtTricount));
-
+                //RaisePropertyChanged();
                 VisibilityTricountOperationBalanceView = "Visible";
                 VisibilityTricountEditView = "Collapsed";
-
+                NotifyColleagues(App.Messages.MSG_TITLETRICOUNT_CHANGED, Tricount);
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
             } catch (DbUpdateException ex) {
                 Console.WriteLine("Erreur lors de la sauvegarde du Tricount: " + ex.Message);
@@ -255,7 +279,7 @@ namespace prbd_2324_a02.ViewModel
             base.Dispose();
         }
 
-
+        
 
     }
 }
