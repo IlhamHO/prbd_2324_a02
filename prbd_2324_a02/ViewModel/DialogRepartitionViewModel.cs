@@ -83,6 +83,7 @@ namespace prbd_2324_a02.ViewModel
         }
 
         public DialogRepartitionViewModel(User participant, Operation operation, bool isNew, int weight, bool isNewTemplate) : this(participant, operation, isNew, weight) {
+            Operation = operation;
             IsNewTemplate = isNewTemplate;
         }
         

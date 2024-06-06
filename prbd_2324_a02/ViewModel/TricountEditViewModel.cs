@@ -89,18 +89,14 @@ namespace prbd_2324_a02.ViewModel
             get => _newTemplate;
             set => SetProperty(ref _newTemplate, value);
         }
-    
-        public ParticipantListViewModel ParticipantListVm { get; }
+
 
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
             ParticipantListVm = new ParticipantListViewModel(tricount, isNew);
+            TemplateListVm = new TemplateListViewModel(tricount, isNew);
            
-            LoadTemplates();
-            NewTemplate = new Template();
-            AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
-
             // Initialize SelectedDateTime and DisplayDateEnd
             if (IsNew) {
                 _selectedDateTime = DateTime.Now;
@@ -151,34 +147,6 @@ namespace prbd_2324_a02.ViewModel
             ValidateDate();
             RaisePropertyChanged(nameof(HasErrors));
             return !HasErrors;
-        }
-
-        private void LoadTemplates() {
-            if (IsNew) {
-                Templates.Clear();
-
-            } else {
-                Templates.Clear();
-                foreach (var template in Tricount.Templates) {
-                    Templates.Add(template);
-                }
-            }
-        }
-
-        private void AddTemplate() {
-            if (NewTemplate != null && !string.IsNullOrWhiteSpace(NewTemplate.TitleTemplate)) {
-                Templates.Add(NewTemplate);
-                Tricount.Templates.Add(NewTemplate);
-                NewTemplate = new Template();  // Reset the new template
-            }
-        }
-
-        private bool CanAddTemplate() {
-            return IsNew ? false : true; 
-        }
-
-        private string IsVisibleListViewTemplate() {
-            return IsNew ? "Collapsed" : "Visible";
         }
 
         private DateTime? GetFirstOperationDate() {

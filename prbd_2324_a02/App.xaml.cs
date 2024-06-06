@@ -159,6 +159,28 @@ public partial class App : ApplicationBase<User,PridContext> {
             Console.WriteLine($"User {item.UserId} is involved in {item.OperationsCount} operations in tricount {tricountId}.");
         }
 
+        //Participants dans une template d'un tricount donnée:
+        int givenTricountId = 4; // Id du Tricount donné
+        int givenTemplateId = 1; // Id du Template donné
+
+        var query = from ti in Context.Template_Items
+                    join t in Context.Templates on ti.TemplateId equals t.TemplateId
+                    join u in Context.Users on ti.UserId equals u.UserId
+                    where t.TemplateTricountId == givenTricountId && t.TemplateId == givenTemplateId
+                    select new {
+                        UserId = u.UserId,
+                        UserEmail = u.Email,
+                        UserFullName = u.FullName,
+                        TemplateId = t.TemplateId,
+                        TemplateTitle = t.TitleTemplate,
+                        TricountId = t.TemplateTricountId,
+                        Weight = ti.Weight
+                    };
+
+        foreach (var u in query) {
+            Console.WriteLine(u.UserFullName);
+        }
+
 
     }
 }
