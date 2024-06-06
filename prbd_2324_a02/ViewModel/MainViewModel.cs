@@ -25,7 +25,8 @@ public class MainViewModel : ViewModelCommon
             Console.Write("Cold starting database... ");
             Context.Users.Find(1);
             Console.WriteLine("done");
-            NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
+            //NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
+            NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, null);
             OnRefreshData();
         });
     }

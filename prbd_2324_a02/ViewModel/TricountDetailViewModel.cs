@@ -223,7 +223,6 @@ namespace prbd_2324_a02.ViewModel
                     Context.SaveChanges();
                 }
 
-                
                 Tricount = tempTricount;
                 Console.WriteLine("Tricount sauvegardé avec succès! " + tempTricount.TricountId);
 
