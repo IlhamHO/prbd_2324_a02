@@ -22,11 +22,11 @@ public class MainViewModel : ViewModelCommon
             Context.Database.EnsureDeleted();
             Context.Database.EnsureCreated();
             App.ClearContext();
-            Console.Write("Cold starting database... ");
-            Context.Users.Find(1);
-            Console.WriteLine("done");
-            //NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
-            NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, null);
+            Console.Clear();
+            Console.WriteLine("Cold starting database... ");
+            Context.Users.Find(CurrentUser.UserId);
+            Console.WriteLine("done" + CurrentUser.FullName);
+            NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
             OnRefreshData();
         });
     }

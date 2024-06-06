@@ -2,6 +2,7 @@
 using PRBD_Framework;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace prbd_2324_a02.ViewModel
 {
@@ -31,7 +32,6 @@ namespace prbd_2324_a02.ViewModel
 
         public ListTricountViewModel() : base() {
             ApplyFilterAction();
-
             ClearFilter = new RelayCommand(() => Filter = "");
             NewTricount = new RelayCommand(() => {
                 NotifyColleagues(App.Messages.MSG_NEWTRICOUNT, new Tricount());
@@ -45,15 +45,13 @@ namespace prbd_2324_a02.ViewModel
             Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
                 ApplyFilterAction();
             });
-
         }
-
+       
         //Méthodes
         private void ApplyFilterAction() {
             // SANS PRISE EN COMPTE DE LA CASSE
-            Console.WriteLine("ListTricountViewModel  MSG_TRICOUNT_CHANGED ApplyFilterAction " + CurrentUser.Role);
+            Console.WriteLine("ApplyFilterAction " + CurrentUser.FullName);
             var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
-            Console.WriteLine("tricounts count = " + tricounts.Count);
             var query = from tricount in tricounts
                 where tricount.TitleTricount.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
                       tricount.Description.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -62,20 +60,12 @@ namespace prbd_2324_a02.ViewModel
                 orderby tricount.Operations.Any() ? tricount.Operations.Max(o => o.OperationDate) : tricount.CreateAtTricount descending        
                 select tricount;
             Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
-            
-            // AVEC LA CASSE
-            // var query = from tricount in CurrentUser.OtherTricounts where
-            //             tricount.TitleTricount.Contains(Filter) ||
-            //             tricount.Description.Contains(Filter) ||
-            //             tricount.Operations.Any(o => o.TitleOperation.Contains(Filter)) ||
-            //             tricount.Participants.Any(p => p.FullName.Contains(Filter))                        
-            //     orderby tricount.Operations.Any() ? tricount.Operations.Max(o => o.OperationDate) : tricount.CreateAtTricount descending        
-            //     select tricount;
-            // Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
         }
 
         protected override void OnRefreshData() {
+            Console.WriteLine("OnRefreshData " + CurrentUser.Role);
             //plus tard
+            ApplyFilterAction();
         }
     }
 

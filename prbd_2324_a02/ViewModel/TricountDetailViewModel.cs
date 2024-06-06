@@ -130,6 +130,10 @@ namespace prbd_2324_a02.ViewModel
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
             });
+
+            Register(ApplicationBaseMessages.MSG_REFRESH_DATA, () => {
+                RequestClose?.Invoke();
+            });
         }
         /*
         private void RefreshOperation() {
