@@ -8,6 +8,7 @@ using prbd_2324_a02.Model;
 using prbd_2324_a02.View;
 using System.Windows;
 using System.Windows.Input;
+using Microsoft.EntityFrameworkCore;
 namespace prbd_2324_a02.ViewModel
 {
     public class TricountDetailViewModel : ViewModelCommon
@@ -120,10 +121,7 @@ namespace prbd_2324_a02.ViewModel
             CancelTricountCommand = new RelayCommand((() => {
                 CancelTricountExecute();
             }));
-            SaveTricountCommand = new RelayCommand(() => {
-                CanSaveTricountExecute();
-                TricountEditVm.SaveTricount();
-            });
+             SaveTricountCommand = new RelayCommand(SaveTricountExecute, CanSaveTricountExecute);
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
             });
@@ -152,7 +150,7 @@ namespace prbd_2324_a02.ViewModel
             if (result == MessageBoxResult.Yes)
             {
                 Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
-                //tempTricount.RemoveTemplates();
+                tempTricount.RemoveTemplates();
                 Context.Tricounts.Remove(tempTricount);
                 Context.SaveChanges();
                 Console.WriteLine("Tricount supprimée !");
@@ -179,23 +177,45 @@ namespace prbd_2324_a02.ViewModel
         private void SaveTricountExecute() {
             Console.WriteLine("Save");
 
-            if (TricountEditVm.Validate()) {
-                using (var transaction = Context.Database.BeginTransaction()) {
-                    try {
-                        if (IsNew) {
-                            Context.Tricounts.Add(Tricount);
-                        }
-                        Context.SaveChanges();
-                        transaction.Commit();
-                    } catch (Exception) {
-                        transaction.Rollback();
-                        throw;
-                    }
-                }
+            // Vérifiez si le Tricount existe déjà pour l'utilisateur actuel
+            Tricount existingTricount = Context.Tricounts.FirstOrDefault(t => t.CreatorUserId == CurrentUser.UserId && t.TricountId == Tricount.TricountId);
+
+            if (existingTricount != null) {
+                // Mettre à jour les propriétés du Tricount existant
+                existingTricount.TitleTricount = TricountEditVm.TitleTricount;
+                existingTricount.Description = TricountEditVm.Description;
+                existingTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
+
+                Context.Entry(existingTricount).State = EntityState.Modified;
+            } else {
+                // Créer un nouveau Tricount
+                Tricount newTricount = new Tricount {
+                    TitleTricount = TricountEditVm.TitleTricount,
+                    Description = TricountEditVm.Description,
+                    CreateAtTricount = TricountEditVm.SelectedDateTime,
+                    CreatorUserId = CurrentUser.UserId
+                };
+
+                Context.Add(newTricount);
+            }
+
+            try {
+                Context.SaveChanges();
+                Console.WriteLine("Tricount sauvegardé avec succès!");
+
+                // Mettre à jour les propriétés de l'interface utilisateur
+                RaisePropertyChanged(nameof(Tricount));
+                RaisePropertyChanged(nameof(TitleTricount));
+                RaisePropertyChanged(nameof(Description));
+                RaisePropertyChanged(nameof(CreatorFullName));
+                RaisePropertyChanged(nameof(CreateAtTricount));
 
                 VisibilityTricountOperationBalanceView = "Visible";
                 VisibilityTricountEditView = "Collapsed";
+
                 NotifyColleagues(App.Messages.MSG_TRICOUNT_CHANGED, Tricount);
+            } catch (DbUpdateException ex) {
+                Console.WriteLine("Erreur lors de la sauvegarde du Tricount: " + ex.Message);
             }
         }
 
