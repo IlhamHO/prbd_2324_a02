@@ -49,29 +49,28 @@ namespace prbd_2324_a02.ViewModel
             get => _displayDateEnd;
             set => SetProperty(ref _displayDateEnd, value);
         }
-
-        public ObservableCollectionFast<Template> Templates { get; set; } = new();
-   
-        public string ListTemplateIsVisible => IsVisibleListViewTemplate();
-        public ICommand AddTemplateCommand { get; set; }
-
-        private Template _newTemplate;
-        public Template NewTemplate {
-            get => _newTemplate;
-            set => SetProperty(ref _newTemplate, value);
-        }
-    
+         
         public ParticipantListViewModel ParticipantListVm { get; }
+        public TemplateListViewModel TemplateListVm { get; set; }
+
+        private bool _isEditingParticipants;
+        public bool IsEditingParticipants {
+            get { return _isEditingParticipants; }
+            set { SetProperty(ref _isEditingParticipants, value); }
+        }
+        private bool _isEditingTemplates;
+        public bool IsEditingTemplates {
+            get { return _isEditingTemplates; }
+            set { SetProperty(ref _isEditingTemplates, value); }
+        }
+
 
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
             ParticipantListVm = new ParticipantListViewModel(tricount, isNew);
+            TemplateListVm = new TemplateListViewModel(tricount, isNew);
            
-            LoadTemplates();
-            NewTemplate = new Template();
-            AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
-
             // Initialize SelectedDateTime and DisplayDateEnd
             if (IsNew) {
                 SelectedDateTime = DateTime.Now;
@@ -81,7 +80,17 @@ namespace prbd_2324_a02.ViewModel
                 DisplayDateEnd = GetFirstOperationDate() ?? DateTime.Now;
             }
         }
-       
+
+        private void OnParticipantChanged() {
+            IsEditingParticipants = true;
+            IsEditingTemplates = false;
+        }
+
+        private void OnTemplateChanged() {
+            IsEditingTemplates = true;
+            IsEditingParticipants = false;
+        }
+
 
         private bool IsTitleDuplicate(string title) {
             if (!string.IsNullOrWhiteSpace(title)) {
@@ -123,34 +132,6 @@ namespace prbd_2324_a02.ViewModel
             ValidateDate();
             RaisePropertyChanged(nameof(HasErrors));
             return !HasErrors;
-        }
-
-        private void LoadTemplates() {
-            if (IsNew) {
-                Templates.Clear();
-
-            } else {
-                Templates.Clear();
-                foreach (var template in Tricount.Templates) {
-                    Templates.Add(template);
-                }
-            }
-        }
-
-        private void AddTemplate() {
-            if (NewTemplate != null && !string.IsNullOrWhiteSpace(NewTemplate.TitleTemplate)) {
-                Templates.Add(NewTemplate);
-                Tricount.Templates.Add(NewTemplate);
-                NewTemplate = new Template();  // Reset the new template
-            }
-        }
-
-        private bool CanAddTemplate() {
-            return IsNew ? false : true; 
-        }
-
-        private string IsVisibleListViewTemplate() {
-            return IsNew ? "Collapsed" : "Visible";
         }
 
         private DateTime? GetFirstOperationDate() {
