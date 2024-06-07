@@ -49,7 +49,6 @@ namespace prbd_2324_a02.ViewModel
             Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
                 Tricount = tricount;
             });
-           
         }
 
         private void LoadOperations() {

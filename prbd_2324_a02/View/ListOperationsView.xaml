@@ -21,7 +21,7 @@
                 Width="400" Height="80" 
                 VerticalAlignment="Top"
                 Visibility="{Binding NoOperations}">
-            <Label Content="No operations" />
+            <Label Content="No operations" HorizontalAlignment="Center" />
         </Border>
 
         <ListView x:Name="listView" Grid.Row="0"  BorderBrush="Transparent" VerticalAlignment="Top"  HorizontalAlignment="Center" ItemsSource="{Binding Operations}" SelectionMode="Single">
