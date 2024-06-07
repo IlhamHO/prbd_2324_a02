@@ -56,7 +56,7 @@ namespace prbd_2324_a02.ViewModel
         if (balance > 0)
             return "LightGreen";
         else if (balance < 0)
-            return "LightYellow";
+            return "LightPink";
         else return "LightGray";
     }
     private string NbrOperationsView(Tricount tricount) {

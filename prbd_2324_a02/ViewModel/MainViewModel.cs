@@ -19,8 +19,8 @@ public class MainViewModel : ViewModelCommon
             NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
         });
         ResetDataCommand = new RelayCommand(() => {
-            _ = Context.Database.EnsureDeleted();
-            _ = Context.Database.EnsureCreated();
+              Context.Database.EnsureDeleted();
+              Context.Database.EnsureCreated();
             App.ClearContext();            
             Context.Users.Find(CurrentUser.UserId);
             NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);

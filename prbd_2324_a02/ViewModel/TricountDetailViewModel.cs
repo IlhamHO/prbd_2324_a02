@@ -150,7 +150,8 @@ namespace prbd_2324_a02.ViewModel
         }
         
         private void CancelTricountExecute() {
-           //Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
+            //Tricount tempTricount = ViewTricountOperationBalanceViewModel.getCurrentTricount();
+            Context.Entry(Tricount).Reload();
             Console.WriteLine("Cancel " );
             RequestClose?.Invoke();
             //NotifyColleagues(App.Messages.MSG_CLOSE_TAB, tempTricount.TitleTricount);
