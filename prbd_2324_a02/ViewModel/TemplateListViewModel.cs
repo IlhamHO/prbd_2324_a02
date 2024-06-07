@@ -10,13 +10,14 @@ using Microsoft.EntityFrameworkCore;
 using prbd_2324_a02.Model;
 using Microsoft.EntityFrameworkCore.Metadata;
 using prbd_2324_a02.View;
+using Avalonia.Markup.Xaml.Templates;
 
 namespace prbd_2324_a02.ViewModel
 {
     public class TemplateListViewModel : ViewModelCommon
     {
-        private ObservableCollectionFast<Template> _templates;
-        public ObservableCollectionFast<Template> Templates {
+        private ObservableCollectionFast<Model.Template> _templates;
+        public ObservableCollectionFast<Model.Template> Templates {
             get { return _templates; }
             set { SetProperty(ref _templates, value); }
         }
@@ -31,8 +32,8 @@ namespace prbd_2324_a02.ViewModel
             set => SetProperty(ref _isNew, value);
         }
 
-        private Template _newTemplate;
-        public Template NewTemplate {
+        private Model.Template _newTemplate;
+        public Model.Template NewTemplate {
             get { return _newTemplate; }
             set { SetProperty(ref _newTemplate, value); }
         }
@@ -47,28 +48,30 @@ namespace prbd_2324_a02.ViewModel
             IsNew = isNew;
             CurrentUser = tricount.Creator;
             Participants = new ObservableCollectionFast<DialogRepartitionViewModel>();
-            Templates = new ObservableCollectionFast<Template>();
-            NewTemplate = new Template();
+            Templates = new ObservableCollectionFast<Model.Template>();
+            NewTemplate = new Model.Template();
             LoadTemplates();
             AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
-            RemoveTemplateCommand = new RelayCommand<Template>(RemoveTemplate);
-            EditTemplateCommand = new RelayCommand<Template>(EditTemplate);
+            RemoveTemplateCommand = new RelayCommand<Model.Template>(RemoveTemplate);
+            EditTemplateCommand = new RelayCommand<Model.Template>(EditTemplate);
         }
 
-        private void AddTemplate() { 
-            var dialog = new DialogAddTemplatesView(Tricount, CurrentUser, Participants, true);
+        private void AddTemplate() {
+            var newTemplate = new Model.Template();
+            var dialogViewModel = new DialogAddTemplatesViewModel(Tricount, CurrentUser, new ObservableCollectionFast<DialogRepartitionViewModel>(), true, newTemplate);
+            var dialog = new DialogAddTemplatesView(Tricount, CurrentUser, Participants, true, newTemplate) {
+                DataContext = dialogViewModel
+            };
             dialog.ShowDialog();
         }
 
-        private void RemoveTemplate(Template template) {
+        private void RemoveTemplate(Model.Template template) {
             Templates.Remove(template);
         }
 
-        private void EditTemplate(Template template) {
-            var dialogViewModel = new DialogAddTemplatesViewModel(Tricount, CurrentUser, Participants, false) {
-                Template = template
-            };
-            var dialog = new DialogAddTemplatesView(Tricount, CurrentUser, Participants, false) {
+        private void EditTemplate(Model.Template template) {
+            var dialogViewModel = new DialogAddTemplatesViewModel(Tricount, CurrentUser, Participants, false, template); // Passer le template actuel
+            var dialog = new DialogAddTemplatesView(Tricount, CurrentUser, Participants, false, template) {
                 DataContext = dialogViewModel
             };
             dialog.ShowDialog();
@@ -80,7 +83,8 @@ namespace prbd_2324_a02.ViewModel
             } else {
                 Templates.Clear();
                 foreach (var template in Tricount.Templates) {
-                    Templates.Add(template);
+                    NewTemplate = template;
+                    Templates.Add(NewTemplate);
                     // Récupérer les participants et leurs poids pour le template actuel
                     var participantsQuery = from ti in Context.Template_Items
                                             join u in Context.Users on ti.UserId equals u.UserId
@@ -94,21 +98,13 @@ namespace prbd_2324_a02.ViewModel
                     foreach (var p in participantsQuery) {
                         var participant = p.User;
                         var weight = p.Weight;
-                        //Déclenche Exception!!!!
-                     //   Participants.Add(new DialogRepartitionViewModel(participant,null,false,weight));
+                                           
+                       Participants.Add(new DialogRepartitionViewModel(participant,false,weight));
                     }
                 }
             }
         }
 
-        private void InitializeParticipants() {
-            if (Participants.Count == 0) {
-                foreach (var user in Tricount.Participants) {
-                    var dialogRepartitionViewModel = new DialogRepartitionViewModel(user, null, true, 1);
-                    Participants.Add(dialogRepartitionViewModel);
-                }
-            }
-        }
         private bool CanAddTemplate() {
             return IsNew ? false : true;
         }

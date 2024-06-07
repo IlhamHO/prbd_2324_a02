@@ -7,9 +7,9 @@ namespace prbd_2324_a02.View
 {
     public partial class DialogAddTemplatesView
     {
-        public DialogAddTemplatesView(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants, bool isNew) {
+        public DialogAddTemplatesView(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants, bool isNew, Template template) {
             InitializeComponent();
-            DataContext = new DialogAddTemplatesViewModel(tricount, currentUser,participants, isNew);
+            DataContext = new DialogAddTemplatesViewModel(tricount, currentUser,participants, isNew, template);
             titleTemplate.Focus();
             
         }

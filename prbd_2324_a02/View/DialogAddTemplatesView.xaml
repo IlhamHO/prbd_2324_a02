@@ -9,7 +9,7 @@
              xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
              xmlns:vw="clr-namespace:prbd_2324_a02.View"
              mc:Ignorable="d"
-             Title="Templates"
+              Title="{Binding WindowTitle}"
              d:DataContext="{d:DesignInstance vm:DialogAddTemplatesViewModel}" Height="300" Width="300"
              WindowStartupLocation="CenterScreen">
     <Window.DataContext>

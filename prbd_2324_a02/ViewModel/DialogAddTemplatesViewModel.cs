@@ -2,6 +2,7 @@
 using prbd_2324_a02.Model;
 using PRBD_Framework;
 using System.Windows;
+using Avalonia.Markup.Xaml.Templates;
 
 namespace prbd_2324_a02.ViewModel
 {
@@ -10,29 +11,83 @@ namespace prbd_2324_a02.ViewModel
         public bool IsNew { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; set; }
-        public Template Template { get; set; }
+        public Model.Template Template { get; set; }
         public ObservableCollectionFast<DialogRepartitionViewModel>Participants { get; set; }
+        
         private string _titleTemplate;
-
         public string TitleTemplate {
             get => _titleTemplate;
             set => SetProperty(ref _titleTemplate, value, () => Validate());
         }
+
+        private string _windowTitle;
+        public string WindowTitle {
+            get => _windowTitle;
+            set => SetProperty(ref _windowTitle, value);
+        }
+
         public ICommand CancelAddTemplateCommand { get; set; }
         public ICommand SaveTemplateCommand { get; set; }
 
-        public DialogAddTemplatesViewModel(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants ,bool isNew) {
+        public DialogAddTemplatesViewModel(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants ,bool isNew, Model.Template template
+            ) {
             IsNew = isNew;
             Tricount = tricount;
             CurrentUser = currentUser;
             Participants = participants;
-            Template = new Template();
-            TitleTemplate = "New Template";
+           // Template = new Template();
+           // TitleTemplate = "New Template";
             CollapseWeight(true);
+           
+            TitleTemplate = template.TitleTemplate;
+            WindowTitle = isNew ? "Add Template" : "Edit Template";
 
             CancelAddTemplateCommand = new RelayCommand(CancelTemplateCommand);
             SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
+
+            if (!IsNew && template != null) {
+                LoadTemplateData(template);
+            } else if (IsNew) {
+                LoadTemplateData(new Model.Template());
+                TitleTemplate = "New Template";
+            }
         }
+
+        private void LoadTemplateData(Model.Template template) {
+            TitleTemplate = template.TitleTemplate;
+
+            // Effacer les participants actuels pour éviter les doublons
+            Participants.Clear();
+
+            var allParticipants = Context.Users.ToList(); // Récupérer tous les utilisateurs
+
+            if (template.TemplateId != 0) // Template existant
+            {
+                var participantsQuery = from ti in Context.Template_Items
+                                        where ti.TemplateId == template.TemplateId
+                                        select new {
+                                            UserId = ti.UserId,
+                                            Weight = ti.Weight
+                                        };
+
+                var templateParticipants = participantsQuery.ToList();
+
+                foreach (var user in allParticipants) {
+                    var templateParticipant = templateParticipants.FirstOrDefault(tp => tp.UserId == user.UserId);
+                    var weight = templateParticipant != null ? templateParticipant.Weight : 0;
+                    var isChecked = templateParticipant != null; // Cocher uniquement les participants du template existant
+                    Participants.Add(new DialogRepartitionViewModel(user, false, weight) { IsCheckedWeight = isChecked });
+                }
+            } else // Nouveau template
+              {
+                foreach (var user in allParticipants) {
+                    Participants.Add(new DialogRepartitionViewModel(user, false, 1) { IsCheckedWeight = true });
+                }
+            }
+        }
+
+
+
 
         public DialogAddTemplatesViewModel() {}
 
@@ -61,6 +116,11 @@ namespace prbd_2324_a02.ViewModel
                 Console.WriteLine("L'id du nouveau template est : " + templateId);
                 Participants.ToList().ForEach(t => {
                     t.saveTemplateItem(templateId);
+                });
+            } else {
+                Context.Update(Template);
+                Participants.ToList().ForEach(t => {
+                    t.updateTemplateItem(Template.TemplateId);
                 });
             }
             Context.SaveChanges();

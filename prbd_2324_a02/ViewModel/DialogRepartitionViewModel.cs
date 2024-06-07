@@ -52,8 +52,13 @@ namespace prbd_2324_a02.ViewModel
         public ICommand CheckedWeightCommand { get; }
         public ICommand UpDownCommand { get; }
         public event Action<string> NotifyParent;
-        
+
         //Constructeur
+        public DialogRepartitionViewModel(User participant, bool isNew, int weight){
+            IsNew = isNew;
+            Participant = participant;
+            Weight = weight;
+        }
         public DialogRepartitionViewModel(User participant, Operation operation, bool isNew, int weight) {
             Repartition = new Repartition();
             IsNew = isNew;
@@ -137,6 +142,25 @@ namespace prbd_2324_a02.ViewModel
             Context.SaveChanges();
             RaisePropertyChanged();
             NotifyColleagues(App.Messages.MSG_TEMPLATE_CHANGED);
+        }
+
+        public void updateTemplateItem(int templateId) {
+            // Rechercher l'élément de template existant
+            var existingTemplateItem = Context.Template_Items.FirstOrDefault(t => t.UserId == Participant.UserId && t.TemplateId == templateId);
+
+            if (existingTemplateItem != null) {
+                // Mettre à jour les propriétés nécessaires
+                existingTemplateItem.Weight = Weight;
+                Context.Update(existingTemplateItem);
+            } else {
+                // Si l'élément de template n'existe pas, le créer
+                Template_Item newTemplateItem = new Template_Item() {
+                    TemplateId = templateId,
+                    UserId = Participant.UserId,
+                    Weight = Weight
+                };
+                Context.Add(newTemplateItem);
+            }
         }
     }
 }
