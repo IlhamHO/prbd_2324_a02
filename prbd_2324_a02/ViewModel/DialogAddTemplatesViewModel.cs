@@ -29,7 +29,21 @@ namespace prbd_2324_a02.ViewModel
         public ICommand CancelAddTemplateCommand { get; set; }
         public ICommand SaveTemplateCommand { get; set; }
 
-        public DialogAddTemplatesViewModel(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants ,bool isNew, Model.Template template
+        public DialogAddTemplatesViewModel(Tricount tricount, User currentUser, ObservableCollectionFast<DialogRepartitionViewModel> participants, bool isNew)
+           {
+            IsNew = isNew;
+            Tricount = tricount;
+            CurrentUser = currentUser;
+            Participants = participants;
+            Template = new Model.Template();
+            TitleTemplate = "New Template";
+            CollapseWeight(true);
+
+            CancelAddTemplateCommand = new RelayCommand(CancelTemplateCommand);
+            SaveTemplateCommand = new RelayCommand(SaveTemplate, CanSaveTemplate);
+        }
+
+        public DialogAddTemplatesViewModel(Tricount tricount, User currentUser,ObservableCollectionFast<DialogRepartitionViewModel>participants ,bool isNew, Model.Template template = null
             ) {
             IsNew = isNew;
             Tricount = tricount;
@@ -105,29 +119,39 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private void SaveTemplate() {
-            CollapseWeight(false);
-            Template.TemplateTricountId = Tricount.TricountId;
-            Template.TitleTemplate = TitleTemplate;
+            // Ensure Template is not null
+            if (Template != null) {
+                CollapseWeight(false);
+                Template.TemplateTricountId = Tricount.TricountId;
+                Template.TitleTemplate = TitleTemplate;
 
-            if (IsNew) {
-                Context.Add(Template);
+                if (IsNew) {
+                    Context.Add(Template);
+                    Context.SaveChanges();
+                    int templateId = Template.TemplateId;
+                    Console.WriteLine("L'id du nouveau template est : " + templateId);
+                    // Ensure Participants is not null
+                    if (Participants != null) {
+                        Participants.ToList().ForEach(t => {
+                            t.saveTemplateItem(templateId);
+                        });
+                    }
+                } else {
+                    Context.Update(Template);
+                    if (Participants != null) {
+                        Participants.ToList().ForEach(t => {
+                            t.updateTemplateItem(Template.TemplateId);
+                        });
+                    }
+                }
                 Context.SaveChanges();
-                int templateId = Template.TemplateId;
-                Console.WriteLine("L'id du nouveau template est : " + templateId);
-                Participants.ToList().ForEach(t => {
-                    t.saveTemplateItem(templateId);
-                });
+                RaisePropertyChanged();
+                NotifyColleagues(App.Messages.MSG_TEMPLATE_CHANGED);
+                DialogResult = Tricount;
             } else {
-                Context.Update(Template);
-                Participants.ToList().ForEach(t => {
-                    t.updateTemplateItem(Template.TemplateId);
-                });
+                // Handle null Template
+                Console.WriteLine("Template is null.");
             }
-            Context.SaveChanges();
-            RaisePropertyChanged();
-            NotifyColleagues(App.Messages.MSG_TEMPLATE_CHANGED);
-            DialogResult = Tricount;
-            
         }
 
         private bool CanSaveTemplate() {
