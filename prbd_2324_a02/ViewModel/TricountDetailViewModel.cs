@@ -14,10 +14,12 @@ namespace prbd_2324_a02.ViewModel
     public class TricountDetailViewModel : ViewModelCommon {
         //Attribut
         private bool _editMode;
+
         public bool EditMode {
             get => _editMode;
             set => SetProperty(ref _editMode, value);
         }
+
         public TricountEditViewModel TricountEditVm { get; }
 
         private Tricount _tricount;
@@ -127,6 +129,7 @@ namespace prbd_2324_a02.ViewModel
                 CancelTricountExecute();
             }));
             SaveTricountCommand = new RelayCommand(SaveTricountExecute, CanSaveTricountExecute);
+            
             DeleteTricountCommand = new RelayCommand(() => {
                 DeleteTricountExecute();
             });
@@ -178,13 +181,7 @@ namespace prbd_2324_a02.ViewModel
             }
             return "";
         }
-        /*
-        private string SaveTricountExecute() {
-            Console.WriteLine("Save");
-            VisibilityTricountOperationBalanceView = "Visible";
-            VisibilityTricountEditView = "Collapsed";
-            return "";
-        }*/
+       
         private bool CanSaveTricountExecute() {
             if (!TricountEditVm.isFormChanged)
                 return false;
@@ -224,7 +221,6 @@ namespace prbd_2324_a02.ViewModel
                     foreach (var subscription in subscriptionsToRemove) {
                         Context.Remove(subscription);
                     }
-
                     Context.SaveChanges();
                 } else {
                     // Créer un nouveau Tricount
@@ -246,9 +242,9 @@ namespace prbd_2324_a02.ViewModel
                         Context.SaveChanges();
                     }
                 }
-
                 Tricount = tempTricount;
-                Console.WriteLine("Tricount sauvegardé avec succès! " + tempTricount.TricountId);
+                
+                Console.WriteLine("Tricount sauvegardé avec succès! " + Tricount.Participants.Count);
 
                 // Mettre à jour les propriétés de l'interface utilisateur
                 RaisePropertyChanged(nameof(Tricount));

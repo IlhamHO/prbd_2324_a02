@@ -19,6 +19,9 @@ namespace prbd_2324_a02.ViewModel
             Tricount = tricount;
             ListParticipantBalanceViewModel = new ListParticipantBalanceViewModel(tricount);
             ListOperationsViewModel = new ListOperationsViewModel(tricount);
+            Register<Tricount>(App.Messages.MSG_NEWTRICOUNT, tricount => {
+                Tricount = tricount;
+            });
         }
 
         public Tricount getCurrentTricount() {

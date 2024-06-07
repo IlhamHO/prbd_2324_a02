@@ -33,7 +33,7 @@ public class MainViewModel : ViewModelCommon
             Console.WriteLine("");
             _ = Context.Database.EnsureDeleted();
             
-            
+
             Console.WriteLine("");
             Console.WriteLine("Context.Database.EnsureCreated");
             Console.WriteLine("");
@@ -55,13 +55,13 @@ public class MainViewModel : ViewModelCommon
             Console.WriteLine("");
 
             NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
-
+            
             Console.WriteLine("");
             Console.WriteLine("done" + CurrentUser.FullName);
             Console.WriteLine("");
             Console.WriteLine("<-");
             Console.WriteLine("<--------------------------------------------------------------");
-            Console.WriteLine("<------------- OnRefreshData MainViewModel---------------------");
+            Console.WriteLine("<------------- ResetDataCommand MainViewModel---------------------");
             Console.WriteLine("<--------------------------------------------------------------");
             Console.WriteLine("<-");
         });

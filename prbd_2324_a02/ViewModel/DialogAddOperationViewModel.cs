@@ -102,8 +102,23 @@ namespace prbd_2324_a02.ViewModel
                 Operation = Context.Operations.FirstOrDefault(o => o.OperationId == OperationId);
             }
 
+            Console.Clear();
+            Console.WriteLine("Tricount.Participants.Count" + tricount.TitleTricount );
+            if (Tricount.Participants.Count == 0) {
+                var subscriptions = Context.Subscriptions
+                        .Where(s => s.TricountId == tricount.TricountId)
+                        .ToList();
+                Console.WriteLine("subscriptions.Count" + subscriptions.Count);
+                foreach (var subscription in subscriptions) {
+                    var user = Context.Users.Find(subscription.UserId);
+                    if (user != null) {
+                        Tricount.Participants.Add(user);
+                    }
+                }
+            }
             Participants = new();
-
+            
+            Console.WriteLine("Tricount.Participants.Count" + Tricount.Participants.Count);
             sortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();
             if (sortedParticipants != null) {
                 Participants.RefreshFromModel(sortedParticipants.Select(p => {

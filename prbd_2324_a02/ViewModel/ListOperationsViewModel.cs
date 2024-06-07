@@ -34,6 +34,7 @@ namespace prbd_2324_a02.ViewModel
                 return _editOperationDC;
             }
         }
+        
         public Boolean NoOperations { 
             get => Operations.Count > 0;
         }
@@ -45,6 +46,10 @@ namespace prbd_2324_a02.ViewModel
             LoadOperations();
             AddOperation = new RelayCommand(AddOperationExcute);
             EditOperationCommand = new RelayCommand<Operation>(EditOperationExecute);
+            Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
+                Tricount = tricount;
+            });
+           
         }
 
         private void LoadOperations() {

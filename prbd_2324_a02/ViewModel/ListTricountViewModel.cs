@@ -38,7 +38,7 @@ namespace prbd_2324_a02.ViewModel
             
             ClearFilter = new RelayCommand(() => Filter = "");
             
-            NewTricount = new RelayCommand(() => {
+            NewTricount = new RelayCommand(() => {               
                 NotifyColleagues(App.Messages.MSG_NEWTRICOUNT, new Tricount());
                 Console.WriteLine("New tricount"); 
             });
@@ -50,10 +50,34 @@ namespace prbd_2324_a02.ViewModel
             });
             
             Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
+                Console.WriteLine(">- ");
+                Console.WriteLine(">---------------------------------------------------------------------------");
+                Console.WriteLine(">--------------------- Messages.MSG_TRICOUNT_CHANGED ListTricountViewModel-------------- Tricounts-" + (Tricounts != null ? Tricounts.Count : "null"));
+                Console.WriteLine(">---------------------------------------------------------------------------");
+                Console.WriteLine(">-");
                 ApplyFilterAction();
+                Console.WriteLine("<-");
+                Console.WriteLine("<---------------------------------------------------------------------------");
+                Console.WriteLine("<--------------------- Messages.MSG_TRICOUNT_CHANGED ListTricountViewModel-------------- Tricounts= " + (Tricounts != null ? Tricounts.Count : "null"));
+                Console.WriteLine("<---------------------------------------------------------------------------");
+                Console.WriteLine("<-");
             });
 
-            //Register(ApplicationBaseMessages.MSG_REFRESH_DATA, ApplyFilterAction);
+            Register(ApplicationBaseMessages.MSG_REFRESH_DATA, () =>{
+                Console.WriteLine(">-");
+                Console.WriteLine(">--------------------------------------------------------------");
+                Console.WriteLine(">------------- MSG_REFRESH_DATA ListTricountViewModel ------------ Tricounts =" + (Tricounts != null ? Tricounts.Count : "null"));
+                Console.WriteLine(">--------------------------------------------------------------");
+                Console.WriteLine(">-");
+
+                var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
+
+                Console.WriteLine("<-");
+                Console.WriteLine("<--------------------------------------------------------------");
+                Console.WriteLine("<------------- MSG_REFRESH_DATA ListTricountViewModel ------------ Tricounts =" + (Tricounts != null ? Tricounts.Count : "null"));
+                Console.WriteLine("<--------------------------------------------------------------");
+                Console.WriteLine("<-");
+            });
         }
        
         //Méthodes
@@ -61,7 +85,7 @@ namespace prbd_2324_a02.ViewModel
             // SANS PRISE EN COMPTE DE LA CASSE
             Console.WriteLine(">- ");
             Console.WriteLine(">---------------------------------------------------------------------------");
-            Console.WriteLine(">--------------------- ApplyFilterAction ListTricountViewModel--------------");
+            Console.WriteLine(">--------------------- ApplyFilterAction ListTricountViewModel-------------- Tricounts-" + (Tricounts!=null? Tricounts.Count:"null"));
             Console.WriteLine(">---------------------------------------------------------------------------");
             Console.WriteLine(">-");
             var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
@@ -75,7 +99,7 @@ namespace prbd_2324_a02.ViewModel
             Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
             Console.WriteLine("<-");
             Console.WriteLine("<---------------------------------------------------------------------------");
-            Console.WriteLine("<--------------------- ApplyFilterAction ListTricountViewModel--------------");
+            Console.WriteLine("<--------------------- ApplyFilterAction ListTricountViewModel-------------- Tricounts= " + (Tricounts != null ? Tricounts.Count : "null"));
             Console.WriteLine("<---------------------------------------------------------------------------");
             Console.WriteLine("<-");
         }
@@ -83,16 +107,16 @@ namespace prbd_2324_a02.ViewModel
         protected override void OnRefreshData() {
             Console.WriteLine(">-");
             Console.WriteLine(">--------------------------------------------------------------");
-            Console.WriteLine(">------------- OnRefreshData ListTricountViewModel ------------");
+            Console.WriteLine(">------------- OnRefreshData ListTricountViewModel ------------ Tricounts =" + (Tricounts != null ? Tricounts.Count : "null"));
             Console.WriteLine(">--------------------------------------------------------------");
             Console.WriteLine(">-");
             //plus tard
             base.OnRefreshData();
-            Filter = "";
+           // Filter = "";
             ApplyFilterAction();
             Console.WriteLine("<-");
             Console.WriteLine("<--------------------------------------------------------------");
-            Console.WriteLine("<------------- OnRefreshData ListTricountViewModel ------------");
+            Console.WriteLine("<------------- OnRefreshData ListTricountViewModel ------------ Tricounts =" +( Tricounts != null ? Tricounts.Count : "null"));
             Console.WriteLine("<--------------------------------------------------------------");
             Console.WriteLine("<-");
         }
