@@ -1,0 +1,57 @@
+﻿<f:UserControlBase x:Class="prbd_2324_a02.View.TricountCardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
+             xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
+             xmlns:vw="clr-namespace:prbd_2324_a02.View"
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:TricountCardViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="280" d:DesignWidth="220"
+             MouseDoubleClick="TricountCardView_OnMouseDoubleClick">
+    <!-- <i:Interaction.Triggers> -->
+    <!--     <i:EventTrigger EventName="MouseDoubleClick"> -->
+    <!--         <i:InvokeCommandAction Command="{Binding  DisplayTricountDetails}"/> -->
+    <!--     </i:EventTrigger> -->
+    <!-- </i:Interaction.Triggers> -->
+    <Border BorderBrush="Black" BorderThickness="1" CornerRadius="8" Padding="5" Width="200" Height="220" Background="{Binding BackgroundColorCardView}">
+        <StackPanel>
+            <TextBlock Text="{Binding TitleTricount}" FontSize="16" FontWeight="Bold" TextAlignment="Center"/>
+            <TextBlock Text="{Binding Description}" FontSize="14" FontStyle="Italic" TextAlignment="Center" Margin="0,0,0,10"/>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.4*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" TextAlignment="Right" Margin="0,0,3,0">Created by </TextBlock>
+                <TextBlock Grid.Column="1" TextAlignment="Left" Text="{Binding CreatorFullName}" FontWeight="Bold"/>
+            </Grid>
+            <TextBlock Text="{Binding CreateAtTricount}" TextAlignment="Center" Margin="0,0,0,10" />
+            <TextBlock Text="{Binding LastDateTime}" TextAlignment="Center" Margin="0,0,0,10" Visibility="{Binding VisibilityLastDate}"/>
+            <TextBlock Text="{Binding NbrFriends}" TextAlignment="Center"/>
+            <TextBlock Text="{Binding NbrOperations}" TextAlignment="Center" Margin="0,0,0,10"/>
+            <Grid Visibility="{Binding VisibilityLastDate}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="5,0,0,0">Total Expenses : </TextBlock>
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0,0,0">My Expenses : </TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="0" FontWeight="Bold" Margin="5,0,0,0">My Balance : </TextBlock>
+                <TextBlock Grid.Row="0" Grid.Column="1" TextAlignment="Right" Text="{Binding TotalExpenses}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" TextAlignment="Right" Text="{Binding ExpensesNbr}"></TextBlock>
+                <TextBlock Grid.Row="2" Grid.Column="1" TextAlignment="Right" Text="{Binding BalanceNbr}"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</f:UserControlBase>

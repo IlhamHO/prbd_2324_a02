@@ -1,0 +1,93 @@
+﻿<f:DialogWindowBase x:Class="prbd_2324_a02.View.DialogAddOperationView"
+                    x:Name="uc"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:f="clr-namespace:PRBD_Framework;assembly=PRBD_Framework"
+             xmlns:vm="clr-namespace:prbd_2324_a02.ViewModel"
+             xmlns:vw="clr-namespace:prbd_2324_a02.View"
+             mc:Ignorable="d"
+             Title="{Binding TitleDialog}" Height="480" Width="400"
+             d:DataContext="{d:DesignInstance vm:DialogAddOperationViewModel}"
+             WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:DialogAddOperationViewModel/>
+    </Window.DataContext>
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Column="0" Grid.Row="0" VerticalAlignment="Center" Padding="10">Title: </Label>
+        <Label Grid.Column="0" Grid.Row="1" VerticalAlignment="Center" Padding="10">Amount: </Label>
+        <Label Grid.Column="0" Grid.Row="2" VerticalAlignment="Center" Padding="10">Initiator: </Label>
+        <Label Grid.Column="0" Grid.Row="3" VerticalAlignment="Center" Padding="10">Date: </Label>
+        <Label Grid.Column="0" Grid.Row="4" VerticalAlignment="Center" Padding="10">Template: </Label>
+        <TextBox x:Name="titleOperation" Grid.Column="1" Grid.Row="0" 
+                 Padding="2,2,2,2"
+                 Text="{Binding TitleOperation, UpdateSourceTrigger=PropertyChanged}" 
+                 TextWrapping="Wrap" VerticalAlignment="Center"/>
+        <TextBox x:Name="amount" Grid.Column="1" Grid.Row="1"
+                 Padding="2,2,2,2"
+                 Text="{Binding AmountOperation, UpdateSourceTrigger=PropertyChanged}"
+                 TextWrapping="Wrap" VerticalAlignment="Center"/>
+        <ComboBox x:Name="initiator" Grid.Column="1" Grid.Row="2" 
+                  ItemsSource="{Binding SortedParticipants}"
+                  DisplayMemberPath="FullName"
+                  SelectedItem="{Binding SelectedUser}"
+                  VerticalAlignment="Center"/>
+        <DatePicker x:Name="date" Grid.Column="1" Grid.Row="3" 
+                    SelectedDate="{Binding SelectedDateTime, UpdateSourceTrigger=PropertyChanged}"
+                    DisplayDateStart="{Binding Tricount.CreateAtTricount }"
+                    DisplayDateEnd="{x:Static sys:DateTime.Now}"
+                    FirstDayOfWeek="Monday"
+                    VerticalAlignment="Center"/>  
+        <Grid Grid.Row="4" Grid.Column="1" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ComboBox x:Name="template" Grid.Column="0" Grid.Row="4" Margin="0,5,15,5" 
+                      ItemsSource="{Binding Templates, UpdateSourceTrigger=PropertyChanged}"
+                      DisplayMemberPath="TitleTemplate"
+                      SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Grid.Column="1" Width="60" Height="22" Content="Apply" Command="{Binding ApplyTemplateCommand}"/>
+        </Grid>
+        <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="15,10,15,10">
+            <ListView x:Name="participants" BorderThickness="0" ItemsSource="{Binding Participants}">
+                <ListView.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:DialogAddOperationViewModel}">
+                        <vw:DialogRepartitionView IsEnabled="{Binding isValid, ElementName=uc}"/> 
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Content="Save ad New Template" Padding="0,2,0,2" Margin="15,5,15,5"
+                Command="{Binding SaveTemplateCommand}"/>
+        <DockPanel Grid.Row="7" Grid.Column="1"  HorizontalAlignment="Right">
+            <Button Content="Delete" Command="{Binding DeleteOperationCommand}" Width="50" Margin="0,5,15,5" Padding="0,5,0,5"
+                    Visibility="{Binding DeleteIsVisible}"/>
+
+            <Button Content="{Binding labelButton}" Command="{Binding AddOperationCommand}"  
+                    Width="50" IsDefault="True" Margin="0,5,15,5" Padding="0,5,0,5"/>
+          
+            <Button Content="Cancel" Command="{Binding CancelAddOperationCommand}" Width="50" IsCancel="True" Margin="0,5,15,5"/>
+        </DockPanel>
+    </Grid>
+    
+</f:DialogWindowBase>
