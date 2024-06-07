@@ -59,7 +59,7 @@ namespace prbd_2324_a02.ViewModel
         //Méthodes
         private void ApplyFilterAction() {
             // SANS PRISE EN COMPTE DE LA CASSE
-            Console.WriteLine(">-");
+            Console.WriteLine(">- ");
             Console.WriteLine(">---------------------------------------------------------------------------");
             Console.WriteLine(">--------------------- ApplyFilterAction ListTricountViewModel--------------");
             Console.WriteLine(">---------------------------------------------------------------------------");
@@ -88,6 +88,7 @@ namespace prbd_2324_a02.ViewModel
             Console.WriteLine(">-");
             //plus tard
             base.OnRefreshData();
+            Filter = "";
             ApplyFilterAction();
             Console.WriteLine("<-");
             Console.WriteLine("<--------------------------------------------------------------");

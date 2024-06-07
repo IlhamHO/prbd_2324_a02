@@ -196,35 +196,36 @@ namespace prbd_2324_a02.ViewModel
             Console.WriteLine("Save");
 
             // Vérifiez si le Tricount existe déjà pour l'utilisateur actuel
-            tempTricount = Context.Tricounts.FirstOrDefault(t => t.CreatorUserId == CurrentUser.UserId && t.TricountId == Tricount.TricountId);
-
-            if (tempTricount != null) {
-                // Mettre à jour les propriétés du Tricount existant
-                Console.WriteLine("Tricount existant");
-                tempTricount.TitleTricount = TricountEditVm.TitleTricount;
-                tempTricount.Description = TricountEditVm.Description;
-                tempTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
-                Context.Entry(tempTricount).State = EntityState.Modified;
-            } else {
-                // Créer un nouveau Tricount
-                Console.WriteLine("Tricount nouveau");
-                tempTricount = new Tricount {
-                    TitleTricount = TricountEditVm.TitleTricount,
-                    Description = TricountEditVm.Description,
-                    CreateAtTricount = TricountEditVm.SelectedDateTime,
-                    CreatorUserId = CurrentUser.UserId
-                };
-                Context.Add(tempTricount);
-            }
+            tempTricount = Context.Tricounts.FirstOrDefault(t => t.TricountId == Tricount.TricountId);
+            tempTricount.Description = "poppo";
 
             try {
-                Context.SaveChanges();
-                foreach (var Participant in TricountEditVm.ParticipantListVm.Participants) {
-                    Subscription subscription = new Subscription();
-                    subscription.TricountId = tempTricount.TricountId;
-                    subscription.UserId = Participant.User.UserId;
-                    Context.Add(subscription);
+                if (tempTricount != null) {
+                    // Mettre à jour les propriétés du Tricount existant
+                    Console.WriteLine("Tricount existant");
+                    tempTricount.TitleTricount = TricountEditVm.TitleTricount;
+                    tempTricount.Description = TricountEditVm.Description;
+                    tempTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
+                    Context.Entry(tempTricount).State = EntityState.Modified;
                     Context.SaveChanges();
+                } else {
+                    // Créer un nouveau Tricount
+                    Console.WriteLine("Tricount nouveau");
+                    tempTricount = new Tricount {
+                        TitleTricount = TricountEditVm.TitleTricount,
+                        Description = TricountEditVm.Description,
+                        CreateAtTricount = TricountEditVm.SelectedDateTime,
+                        CreatorUserId = CurrentUser.UserId
+                    };
+                    Context.Add(tempTricount);
+                    Context.SaveChanges();
+                    foreach (var Participant in TricountEditVm.ParticipantListVm.Participants) {
+                        Subscription subscription = new Subscription();
+                        subscription.TricountId = tempTricount.TricountId;
+                        subscription.UserId = Participant.User.UserId;
+                        Context.Add(subscription);
+                        Context.SaveChanges();
+                    }
                 }
 
                 Tricount = tempTricount;
