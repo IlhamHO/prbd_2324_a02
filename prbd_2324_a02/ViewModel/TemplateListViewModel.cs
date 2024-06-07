@@ -22,8 +22,6 @@ namespace prbd_2324_a02.ViewModel
             set { SetProperty(ref _templates, value); }
         }
         public ObservableCollectionFast<DialogRepartitionViewModel> Participants { get; set; }
-
-        //  public ObservableCollectionFast<DialogRepartitionViewModel> Participants { get; set; }
         public Tricount Tricount { get; set; }
         public User CurrentUser { get; set; }
         private bool _isNew;
@@ -78,14 +76,12 @@ namespace prbd_2324_a02.ViewModel
         }
 
         private void LoadTemplates() {
-            if (IsNew) {
-                Templates.Clear();
-            } else {
-                Templates.Clear();
+            if (!IsNew && Tricount != null && Tricount.Templates != null && Tricount.Templates.Any()) {
+                Templates.Clear(); // Ne pas vider la collection à chaque fois
                 foreach (var template in Tricount.Templates) {
-                    NewTemplate = template;
-                    Templates.Add(NewTemplate);
-                    // Récupérer les participants et leurs poids pour le template actuel
+                    // Ajouter le template directement à la collection
+                    Templates.Add(template);
+                    // Le reste du code pour charger les participants peut rester tel quel
                     var participantsQuery = from ti in Context.Template_Items
                                             join u in Context.Users on ti.UserId equals u.UserId
                                             where ti.TemplateId == template.TemplateId
@@ -98,20 +94,23 @@ namespace prbd_2324_a02.ViewModel
                     foreach (var p in participantsQuery) {
                         var participant = p.User;
                         var weight = p.Weight;
-                                           
-                       Participants.Add(new DialogRepartitionViewModel(participant,false,weight));
+                        Participants.Add(new DialogRepartitionViewModel(participant, false, weight));
                     }
                 }
             }
         }
 
+        private string IsVisibleListViewTemplate() {
+            return IsNew ? "Collapsed" : "Visible";
+        }
+
+
+
         private bool CanAddTemplate() {
             return IsNew ? false : true;
         }
 
-        private string IsVisibleListViewTemplate() {
-            return IsNew ? "Collapsed" : "Visible";
-        }
+      
     }
 }
 

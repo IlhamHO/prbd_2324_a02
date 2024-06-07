@@ -76,9 +76,9 @@ namespace prbd_2324_a02.ViewModel
             }
         } 
 
-        public ObservableCollectionFast<Template> Templates { get; set; } = new();
+      //  public ObservableCollectionFast<Template> Templates { get; set; } = new();
    
-        public string ListTemplateIsVisible => IsVisibleListViewTemplate();
+       // public string ListTemplateIsVisible => IsVisibleListViewTemplate();
 
         public ICommand AddTemplateCommand { get; set; }
 
@@ -90,15 +90,17 @@ namespace prbd_2324_a02.ViewModel
         }
     
         public ParticipantListViewModel ParticipantListVm { get; }
+        public TemplateListViewModel  TemplateListVm { get; set; }
 
         public TricountEditViewModel(Tricount tricount, bool isNew) {
             Tricount = tricount;
             IsNew = isNew;
             ParticipantListVm = new ParticipantListViewModel(tricount, isNew);
+            TemplateListVm = new TemplateListViewModel(tricount, isNew);
            
-            LoadTemplates();
-            NewTemplate = new Template();
-            AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
+         //   LoadTemplates();
+        //    NewTemplate = new Template();
+          //  AddTemplateCommand = new RelayCommand(AddTemplate, CanAddTemplate);
 
             // Initialize SelectedDateTime and DisplayDateEnd
             if (IsNew) {
@@ -151,7 +153,7 @@ namespace prbd_2324_a02.ViewModel
             RaisePropertyChanged(nameof(HasErrors));
             return !HasErrors;
         }
-
+        /*
         private void LoadTemplates() {
             if (IsNew) {
                 Templates.Clear();
@@ -178,7 +180,7 @@ namespace prbd_2324_a02.ViewModel
 
         private string IsVisibleListViewTemplate() {
             return IsNew ? "Collapsed" : "Visible";
-        }
+        }*/
 
         private DateTime? GetFirstOperationDate() {
             // Vérifiez si le Tricount existe avant de faire la requête
