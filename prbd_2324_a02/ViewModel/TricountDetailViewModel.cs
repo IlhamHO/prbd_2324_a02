@@ -125,9 +125,11 @@ namespace prbd_2324_a02.ViewModel
             EditTricountCommand = new RelayCommand(() => {
                 EditTricountExecute();
             });
+
             CancelTricountCommand = new RelayCommand((() => {
                 CancelTricountExecute();
             }));
+
             SaveTricountCommand = new RelayCommand(SaveTricountExecute, CanSaveTricountExecute);
             
             DeleteTricountCommand = new RelayCommand(() => {
@@ -136,15 +138,9 @@ namespace prbd_2324_a02.ViewModel
 
             Register(ApplicationBaseMessages.MSG_REFRESH_DATA, () => {
                 RequestClose?.Invoke();
+                NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
             });
         }
-        /*
-        private void RefreshOperation() {
-            // to review !!!!
-            ListOperationsViewModel.RefreshOperation();
-            //Operations = Tricount.Operations.OrderBy(o => o.OperationDate).ThenByDescending(o => o.OperationId).ToList();
-        }
-        */
         
         public string EditTricountExecute() {
             Console.WriteLine("Edit");

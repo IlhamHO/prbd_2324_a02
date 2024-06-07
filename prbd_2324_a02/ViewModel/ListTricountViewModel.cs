@@ -70,7 +70,9 @@ namespace prbd_2324_a02.ViewModel
                 Console.WriteLine(">--------------------------------------------------------------");
                 Console.WriteLine(">-");
 
-                var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
+
+                App.ClearContext();
+                ApplyFilterAction();
 
                 Console.WriteLine("<-");
                 Console.WriteLine("<--------------------------------------------------------------");

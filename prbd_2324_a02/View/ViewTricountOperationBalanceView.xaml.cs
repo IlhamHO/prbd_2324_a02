@@ -7,5 +7,9 @@ namespace prbd_2324_a02.View
         public ViewTricountOperationBalanceView() {
             InitializeComponent();
         }
+
+        private void ListOperationsView_Loaded(object sender, System.Windows.RoutedEventArgs e) {
+
+        }
     }
 }
