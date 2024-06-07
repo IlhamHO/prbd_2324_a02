@@ -14,7 +14,7 @@ namespace prbd_2324_a02.View
             titleTemplate.Focus();
         }
 
-        // Constructeur sans le paramètre template, qui appelle le constructeur avec template avec la valeur par défaut null pour le paramètre template
+       
         public DialogAddTemplatesView(Tricount tricount, User currentUser, ObservableCollectionFast<DialogRepartitionViewModel> participants, bool isNew)
         {
             InitializeComponent();
