@@ -197,7 +197,6 @@ namespace prbd_2324_a02.ViewModel
 
             // Vérifiez si le Tricount existe déjà pour l'utilisateur actuel
             tempTricount = Context.Tricounts.FirstOrDefault(t => t.TricountId == Tricount.TricountId);
-            tempTricount.Description = "poppo";
 
             try {
                 if (tempTricount != null) {
@@ -207,6 +206,25 @@ namespace prbd_2324_a02.ViewModel
                     tempTricount.Description = TricountEditVm.Description;
                     tempTricount.CreateAtTricount = TricountEditVm.SelectedDateTime;
                     Context.Entry(tempTricount).State = EntityState.Modified;
+                    Context.SaveChanges();
+                    foreach (var Participant in TricountEditVm.ParticipantListVm.Participants) {
+                        Subscription subscription = Context.Subscriptions.FirstOrDefault(s => s.TricountId == Tricount.TricountId && s.UserId == Participant.User.UserId);
+                        if (subscription == null) {
+                            subscription = new Subscription();
+                            subscription.TricountId = tempTricount.TricountId;
+                            subscription.UserId = Participant.User.UserId;
+                            Context.Add(subscription);
+                            Context.SaveChanges();
+                        }
+                    }
+                    var currentParticipantIds = TricountEditVm.ParticipantListVm.Participants.Select(p => p.User.UserId).ToList();
+                    var subscriptionsToRemove = Context.Subscriptions
+                        .Where(s => s.TricountId == tempTricount.TricountId && !currentParticipantIds.Contains(s.UserId))
+                        .ToList();
+                    foreach (var subscription in subscriptionsToRemove) {
+                        Context.Remove(subscription);
+                    }
+
                     Context.SaveChanges();
                 } else {
                     // Créer un nouveau Tricount
@@ -218,6 +236,7 @@ namespace prbd_2324_a02.ViewModel
                         CreatorUserId = CurrentUser.UserId
                     };
                     Context.Add(tempTricount);
+                    Context.Entry(tempTricount).State = EntityState.Added;
                     Context.SaveChanges();
                     foreach (var Participant in TricountEditVm.ParticipantListVm.Participants) {
                         Subscription subscription = new Subscription();
