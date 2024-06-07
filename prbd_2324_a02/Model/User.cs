@@ -37,7 +37,7 @@ public class User : EntityBase<PridContext>
     }
 
 
-    //code pour calculer expense (les depenses)
+    //code pour calculer expense (les depenses)...
 
     public double TricountExpenses(Tricount tricount) {
         double myExpenses = 0.0;
@@ -100,23 +100,23 @@ public class User : EntityBase<PridContext>
         return value;
     }
     //la balnce de l'utilisateur
-    
-    public double? MyBalance() {
 
+    public double? MyBalance() {
+        Console.WriteLine("MyBalance");
         double? sumBalance = null;
         foreach (Tricount tricount in MyTricounts) {
             double? balance = this.TricountBalance(tricount);
             if (balance != null) {
-                sumBalance += this.TricountBalance(tricount); 
-            } 
+                sumBalance += this.TricountBalance(tricount);
+            }
         }
-        
+
         return sumBalance;
     }
-    //Override
+    //Override.
     public override string ToString() {
         return $"<User: Id = {UserId}, FullName = {FullName}, Role = {Role}";
     }
-
+    
 }
 
