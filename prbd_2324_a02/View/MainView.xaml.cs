@@ -31,17 +31,20 @@ public partial class MainView : WindowBase
             tabControl.Items.Remove(tab);
         }
     }
+
     private void DoDisplayTricount(Tricount tricount, bool isNew, bool isEdit) {
         if (tricount != null) {
             OpenTab(isNew ? "<New Tricount>" : tricount.TitleTricount, tricount.TitleTricount, () => new TricountDetailView(tricount, isNew, isEdit));
         }
     }
+    
     private void DoRenameTab(string header) {
         if (tabControl.SelectedItem is TabItem tab) {
             MyTabControl.RenameTab(tab, header);
             tab.Tag = header;
         }
     }
+    
     private void OpenTab(string header, string tag, Func<UserControlBase> createView) {
         var tab = tabControl.FindByTag(tag);
         if (tab == null)
@@ -49,7 +52,6 @@ public partial class MainView : WindowBase
         else
             tabControl.SetFocus(tab);
     }
-
 
     private void MenuLogout_Click(object sender, System.Windows.RoutedEventArgs e) {
         NotifyColleagues(App.Messages.MSG_LOGOUT);

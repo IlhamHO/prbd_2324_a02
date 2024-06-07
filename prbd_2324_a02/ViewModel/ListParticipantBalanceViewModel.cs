@@ -41,7 +41,7 @@ namespace prbd_2324_a02.ViewModel
             });
         }
 
-        //Méthodes
+        //Méthodes.
         protected override void OnRefreshData() {
             
             SortedParticipants = Tricount.Participants.OrderBy(p => p.FullName).ToList();

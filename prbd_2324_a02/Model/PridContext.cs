@@ -43,6 +43,12 @@ public class PridContext : DbContextBase
         .WithOne(tricount => tricount.Creator)
         .OnDelete(DeleteBehavior.ClientCascade);
 
+        //-> auto-increment
+        modelBuilder.Entity<Tricount>()
+            .Property(tricount => tricount.TricountId)
+            .ValueGeneratedOnAdd();
+        //<-
+
         modelBuilder.Entity<Tricount>()
             .HasMany(tricount => tricount.Operations)
             .WithOne(operation => operation.Tricount)
@@ -86,14 +92,14 @@ public class PridContext : DbContextBase
             .HasMany(user => user.OtherTricounts)
             .WithMany(tricount => tricount.Participants).
             UsingEntity<Subscription>(
-
                 right => right.HasOne(f => f.Tricount).WithMany().HasForeignKey(nameof(Tricount.TricountId))
                 .OnDelete(DeleteBehavior.ClientCascade),
                  left => left.HasOne(f => f.User).WithMany().HasForeignKey(nameof(User.UserId))
                 .OnDelete(DeleteBehavior.ClientCascade),
                 joinEntity => {
                     joinEntity.HasKey(f => new { f.UserId, f.TricountId });
-                });
+                }
+            );
 
         modelBuilder.Entity<Repartition>().HasKey(Repartition => new { Repartition.UserId, Repartition.OperationId });
         modelBuilder.Entity<Template_Item>().HasKey(Template_Item => new { Template_Item.UserId, Template_Item.TemplateId });
@@ -137,7 +143,6 @@ public class PridContext : DbContextBase
         };
         modelBuilder.Entity<User>().HasData(boris, benoit, xavier, michel, admin, bruno );
         
-        
         modelBuilder.Entity<Tricount>()
             .HasData(
                 new Tricount {
@@ -178,6 +183,7 @@ public class PridContext : DbContextBase
 
 
             );
+        
         modelBuilder.Entity<Subscription>()
             .HasData(
                 new Subscription {
@@ -477,6 +483,7 @@ public class PridContext : DbContextBase
                     TemplateTricountId = 4,
                 }
             );
+        
         modelBuilder.Entity<Template_Item>()
               .HasData(
                   new Template_Item {
@@ -505,16 +512,19 @@ public class PridContext : DbContextBase
                       Weight = 1,
                   }
             );
-
-
-
     }
 
     public DbSet<User> Users => Set<User>();
+
     public DbSet<Tricount> Tricounts => Set<Tricount>();
+
     public DbSet<Operation> Operations => Set<Operation>();
+
     public DbSet<Subscription> Subscriptions => Set<Subscription>();
+
     public DbSet<Template> Templates => Set<Template>();
+
     public DbSet<Repartition> Repartitions => Set<Repartition>();
+
     public DbSet<Template_Item> Template_Items => Set<Template_Item>();
 }

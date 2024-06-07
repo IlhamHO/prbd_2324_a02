@@ -77,7 +77,10 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Save" Command="{Binding SaveTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountEditView}"/>
+            <Button Grid.Column="0" Content="Save" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" 
+                    Command="{Binding SaveTricountCommand}"
+                    Visibility="{Binding VisibilityTricountEditView}"
+            />
             <Button Grid.Column="1" Content="Cancel" Command="{Binding CancelTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountEditView}"/>
             <Button Grid.Column="2" Content="Edit" Command="{Binding EditTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountOperationBalanceView}"/>
             <Button Grid.Column="3" Content="Delete" Command="{Binding DeleteTricountCommand}" Margin="0,0,5,0" Padding="5,5,5,5" Width="80" Visibility="{Binding VisibilityTricountOperationBalanceView}"/>

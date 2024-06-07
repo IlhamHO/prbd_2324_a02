@@ -19,14 +19,51 @@ public class MainViewModel : ViewModelCommon
             NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
         });
         ResetDataCommand = new RelayCommand(() => {
-            Context.Database.EnsureDeleted();
-            Context.Database.EnsureCreated();
+            Console.Clear();
+            Console.WriteLine(">- Console.Clear");
+            Console.WriteLine(">--------------------------------------------------------------");
+            Console.WriteLine(">------------- ResetDataCommand MainViewModel------------------");
+            Console.WriteLine(">--------------------------------------------------------------");
+            Console.WriteLine(">-");
+            Console.WriteLine("");
+            Console.WriteLine("Cold starting database... ");
+            Console.WriteLine("");
+
+            Console.WriteLine("Context.Database.EnsureDeleted");
+            Console.WriteLine("");
+            _ = Context.Database.EnsureDeleted();
+            
+            
+            Console.WriteLine("");
+            Console.WriteLine("Context.Database.EnsureCreated");
+            Console.WriteLine("");
+            _ = Context.Database.EnsureCreated();
+
+            Console.WriteLine("");
+            Console.WriteLine("ClearContext");
+            Console.WriteLine("");
+            
             App.ClearContext();
-            Console.Write("Cold starting database... ");
-            Context.Users.Find(1);
-            Console.WriteLine("done");
+
+            Console.WriteLine("");
+            Console.WriteLine("Context.Users.Find(CurrentUser.UserId)");
+            Console.WriteLine("");
+            Context.Users.Find(CurrentUser.UserId);
+
+            Console.WriteLine("");
+            Console.WriteLine("NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA)");
+            Console.WriteLine("");
+
             NotifyColleagues(ApplicationBaseMessages.MSG_REFRESH_DATA);
-            OnRefreshData();
+
+            Console.WriteLine("");
+            Console.WriteLine("done" + CurrentUser.FullName);
+            Console.WriteLine("");
+            Console.WriteLine("<-");
+            Console.WriteLine("<--------------------------------------------------------------");
+            Console.WriteLine("<------------- OnRefreshData MainViewModel---------------------");
+            Console.WriteLine("<--------------------------------------------------------------");
+            Console.WriteLine("<-");
         });
     }
     public static string Title {
@@ -35,6 +72,16 @@ public class MainViewModel : ViewModelCommon
  
     protected override void OnRefreshData() {
         // pour plus tard
+        Console.WriteLine(">-");
+        Console.WriteLine(">--------------------------------------------------------------");
+        Console.WriteLine(">------------- OnRefreshData MainViewModel---------------------");
+        Console.WriteLine(">--------------------------------------------------------------");
+        Console.WriteLine(">-");
         base.OnRefreshData();
+        Console.WriteLine("<-");
+        Console.WriteLine("<--------------------------------------------------------------");
+        Console.WriteLine("<------------- OnRefreshData MainViewModel---------------------");
+        Console.WriteLine("<--------------------------------------------------------------");
+        Console.WriteLine("<-");
     }
 }
