@@ -13,7 +13,9 @@ namespace prbd_2324_a02.ViewModel
 
         public ObservableCollection<TricountCardViewModel> Tricounts {
             get => _tricounts;
-            set=> SetProperty(ref _tricounts, value);
+            set {
+                SetProperty(ref _tricounts, value);
+            }
         }
 
         private string _filter = "";
@@ -31,26 +33,37 @@ namespace prbd_2324_a02.ViewModel
         //Constructeur
 
         public ListTricountViewModel() : base() {
+            
             ApplyFilterAction();
+            
             ClearFilter = new RelayCommand(() => Filter = "");
+            
             NewTricount = new RelayCommand(() => {
                 NotifyColleagues(App.Messages.MSG_NEWTRICOUNT, new Tricount());
                 Console.WriteLine("New tricount"); 
             });
+            
             DisplayTricountDetails = new RelayCommand<TricountCardViewModel>(vm => {
                 if (vm?.Tricount != null) {
                     NotifyColleagues(App.Messages.MSG_DISPLAY_TRICOUNT, vm.Tricount);
                 }
             });
+            
             Register<Tricount>(App.Messages.MSG_TRICOUNT_CHANGED, tricount => {
                 ApplyFilterAction();
             });
+
+            //Register(ApplicationBaseMessages.MSG_REFRESH_DATA, ApplyFilterAction);
         }
        
         //Méthodes
         private void ApplyFilterAction() {
             // SANS PRISE EN COMPTE DE LA CASSE
-            Console.WriteLine("ApplyFilterAction " + CurrentUser.FullName);
+            Console.WriteLine(">-");
+            Console.WriteLine(">---------------------------------------------------------------------------");
+            Console.WriteLine(">--------------------- ApplyFilterAction ListTricountViewModel--------------");
+            Console.WriteLine(">---------------------------------------------------------------------------");
+            Console.WriteLine(">-");
             var tricounts = CurrentUser.Role == Role.Administrator ? Context.Tricounts.ToList() : CurrentUser.OtherTricounts.ToList();
             var query = from tricount in tricounts
                 where tricount.TitleTricount.IndexOf(Filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -60,13 +73,30 @@ namespace prbd_2324_a02.ViewModel
                 orderby tricount.Operations.Any() ? tricount.Operations.Max(o => o.OperationDate) : tricount.CreateAtTricount descending        
                 select tricount;
             Tricounts = new ObservableCollection<TricountCardViewModel>(query.Select(t => new TricountCardViewModel(t)));
+            Console.WriteLine("<-");
+            Console.WriteLine("<---------------------------------------------------------------------------");
+            Console.WriteLine("<--------------------- ApplyFilterAction ListTricountViewModel--------------");
+            Console.WriteLine("<---------------------------------------------------------------------------");
+            Console.WriteLine("<-");
         }
 
         protected override void OnRefreshData() {
-            Console.WriteLine("OnRefreshData " + CurrentUser.Role);
+            Console.WriteLine(">-");
+            Console.WriteLine(">--------------------------------------------------------------");
+            Console.WriteLine(">------------- OnRefreshData ListTricountViewModel ------------");
+            Console.WriteLine(">--------------------------------------------------------------");
+            Console.WriteLine(">-");
             //plus tard
+            base.OnRefreshData();
             ApplyFilterAction();
+            Console.WriteLine("<-");
+            Console.WriteLine("<--------------------------------------------------------------");
+            Console.WriteLine("<------------- OnRefreshData ListTricountViewModel ------------");
+            Console.WriteLine("<--------------------------------------------------------------");
+            Console.WriteLine("<-");
         }
+
+        
     }
 
     
